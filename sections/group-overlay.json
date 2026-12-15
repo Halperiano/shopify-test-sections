@@ -10,47 +10,6 @@
 {
   "type": "aside",
   "name": "Overlay",
-  "sections": {
-    "cart": {
-      "type": "cart",
-      "settings": {
-        "title": "Su carrito",
-        "text-products": "Products",
-        "empty": "Su carrito está vacío",
-        "btn-text-checkout": "COMPRA SEGURA"
-      }
-    },
-    "sidecart_bar_PHpPxf": {
-      "type": "sidecart-bar",
-      "blocks": {
-        "tier_XUD86P": {
-          "type": "tier",
-          "settings": {
-            "title": "¡Envío GRATIS!",
-            "goal": 100,
-            "icon": "icon-free-shipping",
-            "feature_product": "",
-            "replace_product": ""
-          }
-        }
-      },
-      "block_order": [
-        "tier_XUD86P"
-      ],
-      "settings": {}
-    },
-    "whatsapp_WMFnEN": {
-      "type": "whatsapp",
-      "name": "Custom Whatsapp",
-      "settings": {
-        "whatsapp-number": "573103747721",
-        "message": "Estoy revisando el sitio web y me gustaría que me ayudes a resolver una inquietud"
-      }
-    }
-  },
-  "order": [
-    "cart",
-    "sidecart_bar_PHpPxf",
-    "whatsapp_WMFnEN"
-  ]
+  "sections": {},
+  "order": []
 }
