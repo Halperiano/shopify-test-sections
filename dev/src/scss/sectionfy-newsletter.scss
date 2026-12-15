@@ -1,0 +1,201 @@
+.sfy-newsletter
+{
+    .sfy-float-btn
+    {
+        position: fixed;
+        bottom: 0;
+        left: var(--global-space);
+        z-index: 100;
+        cursor: pointer;
+        width: 200px;
+        height: 45px;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+        font-size: 20px;
+        font-weight: 600;
+        text-transform: uppercase;
+        @media screen and (max-width: 768px)
+        {
+            height: 35px;
+            font-size: 16px;
+        }
+    }    
+}    
+.sfy-newsletter-window
+{
+    position: fixed;
+    left: 0;
+    top: 0;
+    background-color: rgba(0,0,0,0.7);
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    cursor: pointer;
+    div::-webkit-scrollbar 
+    {
+        width: 0.1em;
+    } 
+    .back-section
+    {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .back-section
+    {
+        .text
+        {
+            width: auto;
+            max-width: 200px;
+            font-size: 80px;
+            line-height: 70px;
+            text-transform: uppercase;
+            color: #fff;
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            font-weight: 800;        
+            text-shadow: 0px 4px 1px rgba(0,0,0,0.2);
+            @media screen and (max-width: 768px)
+            {
+                font-size: 40px;
+                line-height: 35px;
+                max-width: 149px;
+            }
+        }
+    }
+    .content
+    {
+        cursor: auto;
+        box-sizing: border-box;
+        padding:0;
+        min-width: 200px;
+        max-width: 1000px;
+        height: auto;
+        min-height: 450px;
+        max-height:90%;
+        border-radius: 45px;
+        display: flex;
+        flex-wrap: wrap;
+        @media screen and (max-width: 768px)
+        {
+            max-width:calc( 100% - 30px);
+            min-width: calc(100% - 30px);
+            min-height: unset;
+            max-height:90%;   
+            overflow-y: auto;         
+        }
+        .icon-close
+        {
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            z-index: 100;
+            background: #fff;
+            border-radius: 100%;
+            padding: 14px;
+            box-sizing: content-box;
+            cursor: pointer;
+            border: 1px dashed #282828;  
+            @media screen and (max-width: 768px)  
+            {
+                top: -22px;
+                right: 4px;                
+            }    
+        }
+    }
+    .sfy-right
+    {
+        padding: 26px;
+        display: flex;
+        align-content: center;
+        justify-content: flex-start;
+        align-items: center;        
+        .disclaimer
+        {
+            width: 100%;
+            justify-content: center;
+            align-items: flex-start;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start; 
+        }
+        form
+        {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;            
+            input
+            {
+                margin: 30px 0;
+                width: 100%;
+                border-bottom: solid 1px black;
+                border-radius: 0;
+            }
+        }
+        .action
+        {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            button
+            {
+                width: 100%;
+                height: 45px;
+                font-weight: 600;
+                font-size: 18px;                
+                &.sign-up
+                {
+                    color: white;
+                }    
+                @media screen and (max-width: 768px)
+                {
+                    font-size: 14px;
+                    height: 35px;
+                }        
+            }
+        }
+    }
+    .sfy-left
+    {
+        img
+        {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;            
+        }
+        @media screen and (max-width: 768px)
+        {
+            height: 300px;
+            img
+            {
+                object-position: center;
+            }
+        }
+    }
+    .sfy-right
+    {
+        width: 100%;         
+    }
+    .sfy-left
+    {
+        overflow: auto; 
+    }
+    .sfy-left,
+    .sfy-left + .sfy-right
+    {
+        width: 50%;
+        position: relative;
+        @media screen and (max-width: 768px)
+        {
+            width: 100%;
+        }
+    }
+}

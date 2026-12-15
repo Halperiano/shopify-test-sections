@@ -1,0 +1,202 @@
+{{ 'sectionfy-looping-words.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+<div class="looping-words">
+  <div class="looping-words__containers">
+    <ul data-looping-words-list class="looping-words__list">
+      {%- for block in section.blocks -%}
+        <li class="looping-words__item">
+          <p>{{ block.settings.title }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  <div class="looping-words__fade"></div>
+
+  <div data-looping-words-selector class="looping-words__selector">
+    <div class="looping-words__edge"></div>
+    <div class="looping-words__edge is--2"></div>
+    <div class="looping-words__edge is--3"></div>
+    <div class="looping-words__edge is--4"></div>
+  </div>
+</div>
+
+
+<style>
+{{ id }} 
+{
+	background-color: {{ set["background-color"] }};
+	color: {{ set.text-color }};	
+	padding: {{set["padding"]}};
+	font-size: {{set["font-size"]}};
+	min-height: 100svh;
+	height: 100dvh;
+}
+{{ id }} .looping-words__edge 
+{
+	border-top: .035em solid {{ set["selector-border-color"] }};
+	border-left: .035em solid {{ set["selector-border-color"] }};
+}
+{{ id }} .looping-words__fade 
+{
+	background-image: linear-gradient( 180deg,{{ set["background-color"] }} 5%, transparent 40%, transparent 60%, {{ set["background-color"] }} 95% );
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => 
+{
+	const section = document.querySelector('{{ id }}');
+	if (!section) return;
+
+	const wordList = section.querySelector('[data-looping-words-list]');
+	const selector = section.querySelector('[data-looping-words-selector]');
+	if (!wordList || !selector) return;
+
+	const getWords = () => wordList.children;
+	let totalWords = getWords().length;
+
+	// Fallback seguro
+	if (totalWords < 2) return;
+
+	let currentIndex = 0;
+	let listWidth = wordList.getBoundingClientRect().width;
+	const wordHeight = 100 / totalWords;
+	const DURATION = 1200;
+	const DELAY = 3200;
+
+	function updateEdgeWidth() {
+		const words = getWords();
+		const centerIndex = (currentIndex + 1) % words.length;
+		const wordWidth = words[centerIndex].getBoundingClientRect().width;
+		selector.style.width = `${(wordWidth / listWidth) * 100}%`;
+	}
+
+	function moveWords() {
+		currentIndex++;
+		wordList.style.transform = `translateY(-${wordHeight * currentIndex}%)`;
+		updateEdgeWidth();
+
+		setTimeout(() => {
+		if (currentIndex >= totalWords - 3) {
+			wordList.appendChild(wordList.children[0]);
+			currentIndex--;
+
+			wordList.style.transition = 'none';
+			wordList.style.transform = `translateY(-${wordHeight * currentIndex}%)`;
+
+			// reflow controlado
+			void wordList.offsetHeight;
+
+			wordList.style.transition =
+			'transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+		}
+		}, DURATION);
+	}
+
+	function loop() {
+		moveWords();
+		setTimeout(loop, DELAY);
+	}
+
+	window.addEventListener('resize', () => {
+		listWidth = wordList.getBoundingClientRect().width;
+		updateEdgeWidth();
+	});
+
+	updateEdgeWidth();
+	loop();
+});
+</script>
+
+
+{%- schema -%}
+{
+	"name": "Looping words",
+	"tag": "section",
+	"class": "sfy-looping-words",
+	"settings": 
+	[
+		{
+			"type": "text",
+			"id": "font-size",
+			"label": "Font size",
+			"default": "clamp(16px, 1vw, 22px)"
+		},			
+		{
+			"type": "text",
+			"id": "padding",
+			"label": "Padding",
+			"default": "2em"
+		},		
+		{
+			"type": "header",
+			"content": "📌Style configuration"
+		},
+        {
+            "type": "color",
+            "id": "background-color",
+            "label": "Background color",
+            "default": "#e3e1de"
+        },
+        {
+            "type": "color",
+            "id": "text-color",
+            "label": "Word color",
+            "default": "#131313"
+        },   		
+        {
+            "type": "color",
+            "id": "selector-border-color",
+            "label": "Selector border color",
+            "default": "#ff4c24"
+        }    				
+	],
+  	"blocks": 
+	[
+		{
+			"name": "Word",
+			"type": "word",
+			"settings": 
+			[
+				{
+					"type": "text",
+					"id": "title",
+					"label": "Word text"
+				}
+			]
+		}
+	],
+	"presets": 
+	[
+		{
+		"name": "Sfy Looping words", 
+		"category": "sectionfy.us",
+		"blocks": 
+		[
+			{
+				"type": "word",
+				"settings": { "title": "SECTIONFY" }
+			},
+			{
+				"type": "word",
+				"settings": { "title": "Looping" }
+			},
+			{
+				"type": "word",
+				"settings": { "title": "Words" }
+			},
+			{
+				"type": "word",
+				"settings": { "title": "Selector" }
+			},
+			{
+				"type": "word",
+				"settings": { "title": "Made with" }
+			}
+		]
+		}
+	]
+}
+{%- endschema -%}

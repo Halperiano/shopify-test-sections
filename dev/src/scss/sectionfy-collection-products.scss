@@ -1,0 +1,158 @@
+@use 'vars' as *;
+.sectionfy-collection-products
+{
+    max-width: var(--global-max-width);
+    padding: 50px var(--global-space);
+    margin: 0 auto;    
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;      
+    @media screen and (max-width: 768px)
+    {
+        padding: 50px var(--global-space) 50px var(--global-space);
+    }
+    .sfy-card-img 
+    {
+        transition: opacity 0.15s ease-in-out;
+        will-change: opacity;
+    }    
+    .content
+    {
+        width: 100%;
+        h2,h1
+        {
+            margin-bottom: 20px;
+        }
+    }
+    .sfy-card
+    {
+        display: flex;
+        width: calc(25% - 10px);
+        max-width: 288px;
+        position: relative;
+        flex-direction: column;  
+        @media screen and (max-width: 1200px)
+        {
+            width: calc(50% - 5px);
+        }
+        &.card-transparent
+        {
+            picture
+            {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                img
+                {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }                            
+            }
+            .sfy-info
+            {
+
+                display: flex;
+                flex-wrap: wrap;
+                align-content: flex-start;
+                height: 100%;
+                padding: 15px 15px 15px 0px;
+                justify-content: space-between;
+                align-items: stretch;
+                flex-direction: column;
+                button
+                {
+                    font-size: 14px;
+                    display: flex;
+                    width: 100%;
+                    max-width: 235px;
+                    align-content: center;
+                    margin: 20px 0;
+                    background: black;
+                    color: white;
+                    padding: 10px 20px;
+                    border-radius: 34px;  
+                    @media screen and (max-width: 768px)
+                    {
+                        font-size: 12px;
+                    }                
+                }
+                h3,.h3
+                {
+                    color: #000;
+                    font-weight: 400;
+                    font-size: 14px;
+                    width: 100%; 
+                    letter-spacing: unset;
+                    word-spacing: unset;
+                    max-width: unset;
+                    line-height: unset;                             
+                }
+            }          
+        }                                     
+    }
+    .sfy-header
+    {
+        width: 100%;
+        min-height: 300px;
+        height: 200px;
+        object-fit: cover;
+        border-top-right-radius: 12px;
+        border-top-left-radius: 12px;
+        position: relative;
+        background: #ff595a;
+        background: linear-gradient(180deg, rgba(225, 237, 234, 1) 40%, #f8f9fa 70%);  
+        @media screen and (max-width: 768px)
+        {
+            min-height: 250px;
+            height: 250px;
+        }
+    }
+    h1,h2
+    {
+        letter-spacing: -1px;
+        word-spacing: 5px;
+        color: #000;
+        font-weight: 300;
+        max-width: 600px;
+        font-size: 27px;  
+        line-height: 1.2;
+        @media screen and (max-width: 768px)
+        {
+           font-size: 22px;   
+        }          
+    }
+    p
+    {
+        max-width: 600px;
+        color: #000;
+        font-size: 14px;
+        margin-bottom: 30px;
+        @media screen and (max-width: 768px)
+        {
+            font-size: 12px;
+        }        
+    }
+    s
+    {
+        font-size: 12px;
+        font-weight: 600;
+        color:#3b3b3b;
+        margin-right: 8px;
+    }
+    var
+    {
+        color: #000;
+        font-weight: 600;
+        font-size: 14px;
+        margin-top: 8px;
+        img
+        {
+            width: 15px;
+            height: 15px;
+            object-fit:contain;
+        }          
+    }
+  
+}

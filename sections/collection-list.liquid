@@ -1,0 +1,11 @@
+{%- assign collections = collections | sort: "title" -%}
+
+{%- for collection in collections -%}
+
+    <h2>{{ collection.title | escape }}</h2>
+    "description": "{{ collection.description | escape }}",
+    <img src="{{ collection.image | default: 'https://via.placeholder.com/200x120' }}">
+    <a href="{{ collection.url }}" target="_blank">aqui</a>
+    
+{% unless forloop.last %},{% endunless %}
+{% endfor %}

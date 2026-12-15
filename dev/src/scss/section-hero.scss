@@ -1,0 +1,194 @@
+$botton:200px;
+$w:55%;
+.hero
+{
+    position: relative;
+    img[bg-total]
+    {        
+        width: 100%;
+        height: 100%;
+        object-position: left;
+        object-fit: cover;    
+        opacity: 0.6;       
+    }    
+    img[flying]
+    {
+        width: 40%;
+        height: 70%;
+        position: absolute;
+        right: 0;
+        object-fit: contain;
+        top: 10%;   
+    }
+    img[bg]
+    {
+
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        object-fit: cover; 
+    }
+    img[product]
+    {
+        width: 90%;
+        height: 90%;
+        object-fit: cover; 
+        z-index: 2;    
+        position: relative;
+    }
+    .progress
+    {
+        width: 100%;
+        height: 5px;
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 100;
+        background-color: transparent;        
+        .bar
+        {
+            background-color: #efad34;
+            height: 100%;
+            width: 0%;            
+        }
+    }
+    .content-cards
+    {
+        height: calc( 100% - $botton );
+        max-height:300px;
+        width: $w;
+        position: absolute;
+        bottom: $botton;
+        right: 0;       
+        padding: 16px 0 16px 8px;
+        z-index: 2;
+    }
+    .content-text
+    {
+        position: absolute;
+        left: 0;
+        top: 0;
+        background-color: transparent;
+        padding: 0 50px 0 50px;
+        height: 100%;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        flex-wrap: wrap;
+        width: calc( 100% - $w );   
+        align-content: center;  
+        color: white; 
+        z-index: 10;
+    }
+    .title
+    {
+        width: 100%;
+        margin-bottom: 10px;
+        font-weight: 900;
+        font-style: normal;        
+        font-size: 45px;      
+    }
+    .description
+    {
+        width: 100%;
+    }
+    .description p,
+    .title p
+    {
+        max-width: 350px;
+    }
+    .custom-black
+    {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba($color: #282828, $alpha: 0.1);
+        z-index: 2;
+    }
+    /*--------------{ swiper ]-----------------*/
+    .fami-swiper-cards
+    {
+        height: 100%; 
+        position: relative; 
+        .swiper-slide
+        {            
+            cursor: pointer;            
+        }                
+    }    
+    .fami-swiper-bg .swiper-slide
+    {
+        background-color: #282828;
+    }
+    .content-image
+    {
+        width: 100%;
+        height: calc(100% - 20px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        max-width: 100%;
+        overflow: hidden;
+        max-height: 100%;
+        position: relative;   
+    }
+    .fami-swiper-bg
+    {
+        position: relative;
+        z-index: 1;       
+    }    
+    .controls
+    {
+        width: 100%;
+        height: 100px;
+        color: white;
+        position: relative;
+        user-select: none;
+    }
+    .swiper-button-prev,
+    .swiper-button-next
+    {
+        width: 50px;
+        height: 50px;
+        border-radius: 100%;
+        left: 0;
+        right: unset;
+        border:solid 1px white;
+        &:after
+        {
+            font-size: 25px;
+            color: white;
+        }
+    }
+    .swiper-button-next
+    {
+        left: 80px;
+    }
+    .swiper-pagination
+    {
+        height: 100%;
+        font-size: 40px;
+        font-weight:900;
+        color: #fff;
+        width: calc( 100% - 150px );
+        padding-right: 50px;
+        margin-left: auto;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        position: relative;
+        &::before
+        {
+            content: " ";
+            width: calc( 100% - 70px );
+            margin-right: auto;
+            background-color: white;
+            height: 1px;
+        }
+    }
+}

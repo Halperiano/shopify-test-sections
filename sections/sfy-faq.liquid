@@ -1,0 +1,234 @@
+{{ 'section-sfy-faq.min.css' | asset_url | stylesheet_tag }}
+
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+
+
+    <div class="sfy-faq__wrapper">
+
+        {% if set.title != blank %}
+            <h2 class="sfy-faq__title">
+                {{ set.title }}
+            </h2>
+        {% endif %}
+
+        <div class="sfy-faq__items">
+
+            {% for block in section.blocks %}
+                <div class="sfy-faq__item" {{ block.shopify_attributes }}>
+                    
+                    <button class="sfy-faq__question" type="button">
+                        <span>{{ block.settings.question }}</span>
+                        <span class="sfy-faq__icon"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 128 128" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path d="M64 88a3.988 3.988 0 0 1-2.828-1.172l-40-40c-1.563-1.563-1.563-4.094 0-5.656s4.094-1.563 5.656 0L64 78.344l37.172-37.172c1.563-1.563 4.094-1.563 5.656 0s1.563 4.094 0 5.656l-40 40A3.988 3.988 0 0 1 64 88z" fill="#282828" opacity="1" data-original="#282828"></path></g></svg></span>
+                    </button>
+
+                    <div class="sfy-faq__answer">
+                        {{ block.settings.answer }}
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+<script>
+(function() 
+{
+    let section = document.querySelector("{{id}}");
+
+    if(!section) return;
+
+    let items = section.querySelectorAll(".sfy-faq__item");
+
+    items.forEach((item)=>
+    {
+        let button = item.querySelector(".sfy-faq__question");
+
+        button.addEventListener("click",()=>
+        {
+            item.classList.toggle("active");
+        });
+    });
+})();
+</script>
+
+<style>
+{{id}} .sfy-faq__title
+{
+    text-align:center;
+    margin:0 0 40px 0;
+}
+
+{{id}} .sfy-faq__items
+{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+{{id}} .sfy-faq__icon
+{
+    font-size:28px;
+    line-height:1;
+    transition:0.3s;
+}
+{{id}} .sfy-faq__icon svg
+{
+    width: 28px;
+    height: 28px;
+}
+{{id}} .sfy-faq__answer
+{
+    display:none;
+    padding:0 24px 24px 24px;
+
+    color:{{set.color}};
+    line-height:1.7;
+    font-size:16px;
+}
+{{id}} .sfy-faq__answer ul
+{
+    margin:0 0 15px 20px;
+}
+
+{{id}} .sfy-faq__item.active .sfy-faq__answer
+{
+    display:block;
+}
+
+{{id}} .sfy-faq__item.active .sfy-faq__icon
+{
+    transform:rotate(180deg);
+}
+
+@media screen and (max-width: 768px) 
+{
+
+
+    {{id}} .sfy-faq__question
+    {
+        padding:20px;
+        font-size:12px;
+    }
+    {{id}} .sfy-faq__question svg
+    {
+        width: 16px;
+        height: 16px;
+    }
+    {{id}} .sfy-faq__answer
+    {
+        padding:0 20px 20px 20px;
+        font-size:15px;
+    }
+}
+</style>
+{%- if section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": ["FAQPage", "WebPage"],
+    "@id": {{ shop.url | append: "#faq-" | append: section.id | json }},
+    "url": {{ shop.url | append: request.path | json }},
+    "name": {{ set.title | default: "Preguntas frecuentes" | strip_html | json }},
+    "inLanguage": "es-ES",
+
+    "isPartOf": {
+        "@type": "WebSite",
+        "@id": {{ shop.url | append: "#website" | json }},
+        "url": {{ shop.url | json }},
+        "name": {{ shop.name | json }}
+    },
+
+    "mainEntity": [
+        {%- for block in section.blocks -%}
+        {
+            "@type": "Question",
+            "@id": {{ shop.url | append: "#faq-" | append: section.id | append: "-" | append: forloop.index | json }},
+            "name": {{ block.settings.question | strip_html | json }},
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "@id": {{ shop.url | append: "#faq-answer-" | append: section.id | append: "-" | append: forloop.index | json }},
+                "text": {{ block.settings.answer | strip_html | json }}
+            }
+        }
+        {%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+    ]
+}
+</script>
+{%- endif -%}
+{%- schema -%}
+{
+    "name":"⭐Sfy FAQ",
+    "class":"sfy-faq",
+    "tag":"section",
+    "settings":
+    [
+        {
+            "type":"text",
+            "id":"title",
+            "label":"Title",
+            "default":"Preguntas Frecuentes"
+        }
+    ],
+
+    "blocks":
+    [
+        {
+            "type":"faq",
+            "name":"FAQ Item",
+            "settings":
+            [
+                {
+                    "type":"text",
+                    "id":"question",
+                    "label":"Question",
+                    "default":"Pregunta FAQ"
+                },
+                {
+                    "type":"richtext",
+                    "id":"answer",
+                    "label":"Answer",
+                    "default":"<p>Respuesta FAQ</p>"
+                }
+            ]
+        }
+    ],
+
+    "presets":
+    [
+        {
+            "name":"⭐Sfy FAQ",
+            "category":"Sectionfy",
+            "blocks":
+            [
+                {
+                    "type":"faq",
+                    "settings":
+                    {
+                        "question":"¿Utopick | Insumos y Acrílicos Profesionales para Uñas realmente funciona para la caída del cabello?",
+                        "answer":"<p>Sí. Utopick | Insumos y Acrílicos Profesionales para Uñas está formulado para actuar directamente en el folículo capilar, ayudando a reducir la caída y estimular el crecimiento desde la raíz.</p><p>A diferencia de productos cosméticos tradicionales, combina biotecnología capilar con ingredientes naturales que fortalecen el cabello de forma progresiva.</p><p>Los resultados suelen observarse en fases: primero disminuye la caída y luego mejora la densidad y el crecimiento.</p>"
+                    }
+                },
+                {
+                    "type":"faq",
+                    "settings":
+                    {
+                        "question":"¿En cuánto tiempo se ven resultados?",
+                        "answer":"<p>El tiempo puede variar según cada persona, pero generalmente:</p><ul><li>Entre 2 y 4 semanas: disminución de la caída</li><li>A partir de 8 semanas: mejora en densidad y crecimiento</li></ul><p>Es importante entender que el cabello sigue ciclos naturales, por lo que la constancia es clave para obtener resultados visibles y duraderos.</p>"
+                    }
+                },
+                {
+                    "type":"faq",
+                    "settings":
+                    {
+                        "question":"¿Funciona si mi caída del cabello es genética?",
+                        "answer":"<p>Utopick | Insumos y Acrílicos Profesionales para Uñas puede ayudar incluso en casos de caída genética, ya que fortalece el folículo capilar y estimula su actividad.</p><p>Aunque no cambia la genética, sí puede contribuir a ralentizar la caída y mejorar la calidad del cabello existente.</p>"
+                    }
+                }
+            ]
+        }
+    ]
+}
+{%- endschema -%}

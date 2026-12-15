@@ -1,0 +1,86 @@
+<!---json-ld-product--->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  {%- if product.featured_media -%}
+    "image": [
+      {{ product.featured_media | image_url: width: 1920 | prepend: "https:" | json }}
+    ],
+  {%- endif -%}
+  "description": {{ product.description | strip_html | json }},
+  "sku": {% if product.selected_or_first_available_variant.sku != blank %}{{ product.selected_or_first_available_variant.id | json }}{% else %}{{ product.selected_or_first_available_variant.id | json }}{% endif %},
+  "brand": {
+    "@type": "Brand",
+    "name": {{ product.vendor | default: shop.name | json }}
+  },
+  {%- assign rating_value = blank -%}
+  {%- assign rating_count = blank -%}
+  {%- if product.metafields.judgeme.badge != blank -%}
+    {%- assign badge_html = product.metafields.judgeme.badge | string -%}
+    {%- if badge_html contains "data-average-rating='" -%}
+      {%- assign rating_value = badge_html | split: "data-average-rating='" | last | split: "'" | first -%}
+    {%- endif -%}
+    {%- if badge_html contains "data-number-of-reviews='" -%}
+      {%- assign rating_count = badge_html | split: "data-number-of-reviews='" | last | split: "'" | first -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if rating_value != blank and rating_count != blank and rating_count != '0' and rating_count != 0 -%}
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ rating_value | json }},
+    "reviewCount": {{ rating_count | json }}
+  },
+  {%- endif -%}
+  "offers": [
+    {%- for variant in product.variants -%}
+      {
+        "@type": "Offer",
+        "sku": {% if variant.sku != blank %}{{ variant.id | json }}{% else %}{{ variant.id | json }}{% endif %},
+        "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+        "price": {{ variant.price | divided_by: 100.00 | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "url": {{ shop.url | append: variant.url | json }},
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0.00",
+            "currency": {{ cart.currency.iso_code | json }}
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "CO"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 1,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 2,
+              "maxValue": 4,
+              "unitCode": "DAY"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "CO",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+        }
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>

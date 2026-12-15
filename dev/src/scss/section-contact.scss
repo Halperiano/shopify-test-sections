@@ -1,0 +1,68 @@
+.contact
+{
+    max-width: var(--global-max-width);
+    padding: 0 var(--global-space); 
+    margin: 0 auto;    
+    h1
+    {
+        width: 100%;
+        padding: 40px;
+    }
+    ul
+    {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        @media screen and (max-width: 768px)
+        {
+            gap: 20px;               
+        }           
+        li
+        {
+            border: solid 2px var(--primary);
+            border-radius: 12px;
+            width: 200px;
+            height: 200px;
+            @media screen and (max-width: 768px)
+            {
+                width: 100px;
+                height: 100px;                
+            }                
+            h2
+            {
+                font-size: 20px;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 8px;
+                @media screen and (max-width: 768px)
+                {
+                    font-size: 16px;                
+                }                 
+            }
+            a
+            {
+                width: 100%;
+                height: 100%;
+                flex-wrap: wrap;
+                color: var(--primary);
+            }
+            img,
+            svg
+            {
+                width: 40px;
+                height: 40px;
+                object-fit: contain;
+            }
+            .filleable
+            {
+                fill: var(--primary);
+            }
+            &:hover
+            {
+                opacity: 0.8;
+                cursor: pointer;
+            }
+        }
+    }
+}

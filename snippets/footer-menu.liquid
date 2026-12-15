@@ -1,0 +1,13 @@
+{%- assign id = "menu" | append: block.id -%}{%- assign set = block.settings -%}
+<style>
+#{{id}} a
+{
+	color:{{set["color"]}};
+}	
+</style>
+<ul id="{{id}}" class="footer-menu">
+	<li class="header">{{set["title"]}}</li>
+	{% for link in linklists[set["menu"]]["links"] %}
+		<li><a href="{{ link.url }}">{{ link.title }}</a></li>
+	{% endfor %}	
+</ul>

@@ -1,0 +1,8 @@
+<!doctype html>
+<html class="no-js" data-iso="{{ cart.currency.iso_code }}" lang="{{ request.locale.iso_code }}" dir="{{ settings.text_direction }}">
+	<head>{%- render 'head' -%}{{ content_for_header }}</head>	
+	<body theme="{{settings.theme}}" class="sticky" data-template="{{template.name}}" data-suffix="{{template.suffix}}">
+		<main>{{ content_for_layout }}</main>                
+		{%- render   'global-footer' -%}		
+  	</body>
+</html>

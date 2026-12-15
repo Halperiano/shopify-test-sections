@@ -1,0 +1,92 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "1789478533e5f06402": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu_fXqRBh": {
+          "type": "menu",
+          "settings": {
+            "title": "Menu",
+            "menu": "main-menu",
+            "color": "#fdfff5"
+          }
+        },
+        "menu_hhMKYa": {
+          "type": "menu",
+          "settings": {
+            "title": "LEGAL INFORMATION",
+            "menu": "footer",
+            "color": "#fdfff5"
+          }
+        },
+        "copyright_NVkcDe": {
+          "type": "copyright",
+          "settings": {
+            "color": "#fdfff5",
+            "background-color": "rgba(0,0,0,0)",
+            "margin-top": "20px",
+            "mobile-margin-top": "20px",
+            "margin-bottom": "0",
+            "mobile-margin-bottom": "0"
+          }
+        }
+      },
+      "block_order": [
+        "menu_fXqRBh",
+        "menu_hhMKYa",
+        "copyright_NVkcDe"
+      ],
+      "settings": {
+        "footer-text": "Líderes en insumos profesionales para el cuidado y diseño de uñas. Eleva tu arte con nuestros acrílicos, geles y herramientas de primera calidad. Tu salón, equipado con lo mejor.",
+        "facebook": "https://www.facebook.com/utopickcolombia",
+        "instagram": "https://www.instagram.com/u_topick",
+        "tiktok": "",
+        "height-section": "auto",
+        "background-color": "#ff595a",
+        "color": "#fdfff5",
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "justify-content": "space-between",
+        "align-items": "flex-start",
+        "align-content": "normal",
+        "padding-top": 40,
+        "mobile-padding-top": 40,
+        "padding-bottom": 50,
+        "mobile-padding-bottom": 50,
+        "padding-right": 40,
+        "mobile-padding-right": 16,
+        "padding-left": 40,
+        "mobile-padding-left": 16,
+        "margin-top": "0",
+        "mobile-margin-top": "0",
+        "margin-bottom": "0",
+        "mobile-margin-bottom": "0",
+        "margin-right": "auto",
+        "mobile-margin-right": "auto",
+        "margin-left": "auto",
+        "mobile-margin-left": "auto"
+      }
+    }
+  },
+  "order": [
+    "1789478533e5f06402",
+    "footer"
+  ]
+}

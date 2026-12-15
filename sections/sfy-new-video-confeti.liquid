@@ -1,0 +1,177 @@
+<button data-play-pause="toggle" class="play-pause-button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 25" fill="none" class="play-pause-icon">
+    <path d="M3.5 5L3.50049 3.9468C3.50049 3.177 4.33382 2.69588 5.00049 3.08078L20.0005 11.741C20.6672 12.1259 20.6672 13.0882 20.0005 13.4731L17.2388 15.1412L17.0055 15.2759M3.50049 8L3.50049 21.2673C3.50049 22.0371 4.33382 22.5182 5.00049 22.1333L14.1192 16.9423L14.4074 16.7759"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-miterlimit="16"
+          data-play-icon style="opacity: 1; transition: opacity 0.4s ease;" />
+    <path d="M15.5004 4.05859V5.0638V5.58691V8.58691V15.5869V19.5869V21.2549M8.5 3.96094V10.3721V17V19L8.5 21"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-miterlimit="16"
+          data-pause-icon style="opacity: 0; transition: opacity 0.4s ease;" />
+  </svg>
+</button>
+<style>
+.play-pause-button:active {
+  transform: scale(0.95);
+  transition: transform 0.2s ease;
+}
+
+.dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+/* ------- Osmo [https://osmo.supply/] ------- */
+
+body {
+  background-color: #25122d;
+  color: #efeeec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  flex-direction: column;
+  overflow: clip;
+  font-size: 1vw;
+  cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b239d7aeb290a31ac5_cursor-default%402x.svg")
+      2 0,
+    auto;
+}
+
+a,
+button {
+  cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b212e6b71494aa67ff_cursor-pointer%402x.svg")
+      12 0,
+    pointer;
+}
+
+.play-pause-button {
+  background-color: transparent;
+  border: none;
+  justify-content: center;
+  align-items: center;
+  width: max(7.5rem, 15vw);
+  height: max(7.5rem, 15vw);
+  padding: 0;
+  display: flex;
+  color: currentColor;
+}
+
+.play-pause-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.dot {
+  position: absolute;
+  background-color: #0ae448;
+  width: 2vw;
+  height: 2vw;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.osmo-credits {
+  z-index: 999;
+  pointer-events: none;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 4em;
+  padding: 1em;
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+}
+
+.osmo-credits__p {
+  pointer-events: auto;
+  color: #efeeec80;
+  text-align: center;
+  margin: 0;
+  font-size: 1.125em;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.osmo-credits__p-a {
+  color: #efeeec;
+}
+
+</style>
+<script>
+function initPlayPauseToggleVanilla() {
+  const toggleButton = document.querySelector('[data-play-pause="toggle"]');
+  const playIcon = toggleButton.querySelector('[data-play-icon]');
+  const pauseIcon = toggleButton.querySelector('[data-pause-icon]');
+  let isPlaying = false;
+
+  toggleButton.addEventListener("click", () => {
+    playIcon.style.opacity = isPlaying ? "1" : "0";
+    pauseIcon.style.opacity = isPlaying ? "0" : "1";
+    isPlaying = !isPlaying;
+  });
+}
+
+function initConfettiClick() {
+  document.addEventListener("click", (event) => {
+    const dotCount = Math.floor(Math.random() * 15) + 15;
+    const colors = ["#0ae448", "#abff84", "#fffce1"];
+
+    for (let i = 0; i < dotCount; i++) {
+      const dot = document.createElement("div");
+      dot.className = "dot";
+      dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      dot.style.left = `${event.clientX}px`;
+      dot.style.top = `${event.clientY}px`;
+      dot.style.transform = `scale(0)`;
+      dot.style.opacity = "1";
+      document.body.appendChild(dot);
+
+      // Pop-in
+      setTimeout(() => {
+        dot.style.transition = "transform 0.3s ease-out";
+        dot.style.transform = `scale(${(Math.random() * 0.7 + 0.3).toFixed(2)})`;
+      }, 10);
+
+      // Physics
+      const angle = Math.random() * 2 * Math.PI;
+      const velocity = Math.random() * 500 + 500;
+      const gravity = 1500;
+      let vx = Math.cos(angle) * velocity;
+      let vy = Math.sin(angle) * velocity;
+      let x = event.clientX;
+      let y = event.clientY;
+      let start = performance.now();
+
+      function animateDot(time) {
+        const t = (time - start) / 1000;
+        const px = x + vx * t;
+        const py = y + vy * t + 0.5 * gravity * t * t;
+
+        dot.style.left = `${px}px`;
+        dot.style.top = `${py}px`;
+        dot.style.opacity = `${1 - t / 2}`;
+
+        if (t < 2) {
+          requestAnimationFrame(animateDot);
+        } else {
+          dot.remove();
+        }
+      }
+
+      requestAnimationFrame(animateDot);
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initPlayPauseToggleVanilla();
+  initConfettiClick();
+});
+</script>
+[#newsection]

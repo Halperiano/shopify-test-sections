@@ -1,0 +1,74 @@
+{{ 'section-list-images.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+
+<div class="header">{{- set['top'] -}}</div>
+<ul>
+    
+    {%- for block in section.blocks -%}
+        {%- assign blockset = block.settings -%}
+        <li>
+            <img src="{{ blockset['background'] | image_url: width: 400 }}">
+            <div class="content-text">{{- blockset['footer'] -}}</div>  
+        </li>     
+    {%- endfor -%}    
+</ul>
+{% if set["product"] != blank %}
+    {%- assign product = all_products[set["product"]] -%}
+    <div class="actions all-center"><a class="all-center" href="{{product.url}}">{{set["btn-text"]}}</a></div>
+{% endif %}
+
+{%- schema -%}
+{
+	"name":"List images",
+	"class": "list-images",
+    "tag":"section",
+	"settings":
+	[
+        {
+            "type": "richtext",
+            "id": "top",
+            "label":"Header text"
+        },
+        {
+            "type": "product",
+            "id": "product",
+            "label": "Feature product"
+        },
+        {
+            "type": "text",
+            "id": "btn-text",
+            "label":"Button text",
+            "default":"SHOP NOW"
+        }                
+    ],
+    "blocks":
+    [
+        {
+            "name":"Card image",
+            "type":"card",
+            "settings":
+            [
+                {
+                    "type": "image_picker",
+                    "id": "background",
+                    "label": "image"
+                },
+                {
+                    "type": "richtext",
+                    "id": "footer",
+                    "label":"Footer text"
+                }                
+                     
+            ]            
+        }
+    ],    
+    "presets":
+    [
+        {
+            "name":"List images"
+        }    
+    ]
+}
+{%- endschema -%}

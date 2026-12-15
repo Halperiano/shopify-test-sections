@@ -1,0 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "pdf_section_6NdP9x": {
+      "type": "pdf-section",
+      "name": "Visor de PDF Utopick",
+      "settings": {
+        "pdf_url": "https://cdn.shopify.com/s/files/1/0553/8653/8164/files/CATALOGO_2026_7b53f7bb-4f3d-44ce-8675-c082c3e8fb40.pdf?v=1792010103"
+      }
+    }
+  },
+  "order": [
+    "pdf_section_6NdP9x"
+  ]
+}

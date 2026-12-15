@@ -1,0 +1,408 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "404": {
+      "page_title": "Page not found",
+      "intro": "Lo sentimos, pero no se pudo encontrar la página que estás buscando.",
+      "return_links_html": "Regrese a nuestra {{home_page_link}} o vea nuestra gama de {{products_link}}.",
+      "home_page_link": "Página de inicio",
+      "products_link": "Productos"
+    },
+    "search": {
+      "products": "Productos",
+      "articles": "Artículos",
+      "no_results": "No results",
+      "results_for": "Results for",
+      "search": "Buscar",
+      "placeholder": "Busqueda en tienda",
+      "search_again": "Buscar de nuevo",
+      "view_all": "ver todo"
+    },
+    "breadcrumbs": {
+      "home": "Inicio",
+      "collections": "Colecciones",
+      "products": "Productos",
+      "account": "Cuenta",
+      "register": "Registro",
+      "addresses": "Dirección",
+      "activate_account": "Activar cuenta"
+    },
+    "close": "Cerrar",
+    "menu": "Menu",
+    "skip_link": "Skip to main content",
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "page": "",
+      "of": ""
+    },
+    "social": {
+      "facebook": {
+        "share": "Compartir en Facebook"
+      },
+      "twitter": {
+        "share": "Compartir en Twitter"
+      },
+      "pinterest": {
+        "share": "Compartir en Pinterest"
+      }
+    },
+    "mailing_list": {
+      "placeholder": "Email",
+      "button": "Enter",
+      "success_message": "Gracias por registrarte!"
+    },
+    "password": {
+      "title": "En construcción",
+      "sub_title": "Este es un mensaje para sus visitantes, lo edita en su administrador.",
+      "login_link": "Login",
+      "login_title": "Ingrese a la tienda usando contraseña:",
+      "login_button": "Enter",
+      "login_cancel": "go back",
+      "shopify_info": "Create your own online store with Shopify",
+      "powered_by_shopify_html": "This shop will be powered by {{ shopify }}"
+    },
+    "language": {
+      "dropdown_label": "Language selector"
+    },
+    "currency": {
+      "dropdown_label": "Currency selector"
+    }
+  },
+  "cart": {
+    "your_cart": "Tu Carrito",
+    "price": "Precio",
+    "quantity": "Cantidad",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "remove": "Eliminar",
+    "minus": "Menos",
+    "plus": "Más",
+    "order_notes": "Deja una nota con tu pedido",
+    "shipping_taxes_notification": "Gastos de envío e impuestos calculados al finalizar la compra",
+    "continue": "Seguir comprando",
+    "checkout": "Pagar ",
+    "empty_html": "<span data-item = 'rte-content'> Su carrito está vacío actualmente. <br/> <a href='{{ collections_url }}'> Haga clic aquí para continuar comprando </a>. </span>"
+  },
+  "contact_page": {
+    "email": "Correo",
+    "phone": "Numero Telefonico",
+    "message": "Mensaje",
+    "button": "Enviar",
+    "name": "Nombre",
+    "error_feedback": "No pudimos enviar su mensaje, corrija lo siguiente:",
+    "success_feedback": "¡Gracias por contactarnos! Nos comunicaremos contigo lo antes posible."
+  },
+  "layout": {
+    "header": {
+      "account_view_link": "Ver cuenta",
+      "cart": "Carro",
+      "search": "Buscar",
+      "account": "Cuenta",
+      "back": "atrás"
+    },
+    "footer": {
+      "navigation": "Navegación",
+      "newsletter_placeholder": "Tu correo electrónico",
+      "newsletter_button": "ok",
+      "newsletter_email_blank": "El campo de correo electrónico está en blanco"
+    }
+  },
+  "home": {
+    "onboarding": {
+      "featured_collection": "Colección destacada",
+      "collection_title": "Título de la colección",
+      "num_items": "50 artículos",
+      "no_content": "Actualmente, esta sección no incluye ningún contenido. Agrega contenido a esta sección usando la barra lateral.",
+      "product_title": "Titulo del producto",
+      "vendor": "Nombre del vendedor",
+      "price": "$34.99",
+      "compare_price": "$50.00",
+      "description": "Descripción del Producto"
+    },
+    "map": {
+      "open_in_maps": "Open in maps"
+    },
+    "featured_blog": {
+      "item_title": "Entrada en el blog",
+      "date": "Hace 2 horas",
+      "excerpt": "Aquí es donde se mostrará el extracto del artículo.",
+      "continue_reading": "sigue leyendo"
+    },
+    "newsletter": {
+      "email_placeholder": "Tu correo electrónico",
+      "success": "Gracias por suscribirte",
+      "button": "Suscribir"
+    }
+  },
+  "collections": {
+    "page_title": "Collections",
+    "tags_title": "Ordenar por etiquetas |",
+    "tags_show_all": "Todas",
+    "no_products_feedback": "Aún no tienes ningún producto.",
+    "no_products_link": "Haga clic aquí para agregar algunos.",
+    "product": "Producto",
+    "products": "Productos"
+  },
+  "products": {
+    "add_to_cart": "Añadir al carrito",
+    "color": "Color",
+    "empty_page_content_html": "Aún no has vinculado una página. Para configurar esto, deberá ir a la sección {{size_chart_path}}.",
+    "from": "Desde",
+    "next_item": "Proximo articulo",
+    "previous_item": "Artículo anterior",
+    "product_media": "Medios de producto",
+    "quantity": "Cantidad",
+    "sale": "Venta",
+    "low_in_stock": {
+      "one": "",
+      "other": ""
+    },
+    "share_this": "",
+    "size_chart": "",
+    "size_chart_path": "",
+    "out_of_stock": "",
+    "sold_out": {
+      "form_notification": "",
+      "form_description": "",
+      "feedback_invalid_email": "",
+      "email_placeholder": "",
+      "email_description": "",
+      "button": ""
+    },
+    "pickup": {
+      "other_pickup_locations": "",
+      "map": "",
+      "pick_up_available": "",
+      "pick_up_available_at_html": "",
+      "pick_up_unavailable": "",
+      "pick_up_unavailable_at_html": "",
+      "return": "",
+      "view_store_info": ""
+    },
+    "view_ar": ""
+  },
+  "blog": {
+    "title": "",
+    "filter": "",
+    "all": "",
+    "placeholder_title": "",
+    "placeholder_timesince": "",
+    "placeholder_excerpt": "",
+    "no_articles": "",
+    "rss": "",
+    "article": {
+      "written_by": "",
+      "comments": "",
+      "comment": "",
+      "no_comments": "",
+      "continue_reading": "",
+      "tagged_in": "",
+      "featured": "",
+      "back_to_blog": "",
+      "time_since_posted": {
+        "days": {
+          "one": "",
+          "other": ""
+        },
+        "hours": {
+          "one": "",
+          "other": ""
+        },
+        "minutes": {
+          "one": "",
+          "other": ""
+        }
+      }
+    },
+    "comment": {
+      "title": "",
+      "moderated_notice": "",
+      "moderated_feedback": "",
+      "success_feedback": "",
+      "error": "",
+      "name": "",
+      "email": "",
+      "button": ""
+    }
+  },
+  "customer": {
+    "account": {
+      "page_title": "",
+      "orders": "",
+      "order": "",
+      "date": "",
+      "payment_status": "",
+      "fulfillment_status": "",
+      "total": "",
+      "no_orders": "",
+      "view_addresses": "",
+      "logout": ""
+    },
+    "activate_account": {
+      "page_title": "",
+      "subtext": "",
+      "password": "",
+      "password_confirm": "",
+      "submit": "",
+      "cancel": ""
+    },
+    "addresses": {
+      "page_title": "",
+      "default": "",
+      "add_new": "",
+      "first_name": "",
+      "last_name": "",
+      "company": "",
+      "address1": "",
+      "address2": "",
+      "city": "",
+      "country": "",
+      "province": "Departamento",
+      "zip": "",
+      "phone": "",
+      "set_default": "",
+      "add": "",
+      "update": "",
+      "cancel": "",
+      "edit": "",
+      "delete": ""
+    },
+    "login": {
+      "page_title": "",
+      "email": "",
+      "password": "",
+      "forgot_password": "",
+      "new_account": "",
+      "reset_password": "",
+      "reset_instructions": "",
+      "submit": "",
+      "sign_in": "",
+      "cancel": "",
+      "guest_title": "",
+      "guest_continue": ""
+    },
+    "order": {
+      "page_title": "",
+      "cancelled": "",
+      "billing_address": "",
+      "payment_status": "",
+      "shipping_address": "",
+      "fulfillment_status": "",
+      "item": "",
+      "sku": "",
+      "price": "",
+      "quantity": "",
+      "total": "",
+      "fulfilled_at": "",
+      "subtotal": "",
+      "fulfilled": "",
+      "unfulfilled": "",
+      "paid": "",
+      "pending": "",
+      "authorized": "",
+      "abandoned": "",
+      "refunded": "",
+      "discount": "",
+      "voided": "",
+      "track_shipment": "",
+      "tracking_company": "",
+      "tracking_number": ""
+    },
+    "register": {
+      "page_title": "",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "password": "",
+      "submit": "",
+      "login": ""
+    },
+    "reset_password": {
+      "page_title": "",
+      "password": "",
+      "password_confirmation": "",
+      "submit": ""
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "",
+      "subtext": "",
+      "disabled": "",
+      "expired": "",
+      "active": "",
+      "redeem": "",
+      "shop_link": "",
+      "print": ""
+    }
+  },
+  "shopify": {
+    "checkout": {
+      "contact": {
+        "company_label": "Cédula o NIT",
+        "optional_company_label": "Cédula o NIT",
+        "province_label": "Departamento",
+        "province_placeholder": "Departamento",
+        "email_or_phone_label": "Correo electrónico",
+        "email_or_phone_placeholder": "Correo electrónico"
+      },
+      "field_errors": {
+        "address_company_blank": "Introduce un nombre de Cédula o NIT"
+      }
+    }
+  },
+  "pagefly": {
+    "products": {
+      "product": {
+        "regular_price": "Regular price",
+        "sold_out": "Sold out",
+        "unavailable": "Unavailable",
+        "on_sale": "Sale",
+        "quantity": "Quantity",
+        "add_to_cart": "Add to cart",
+        "back_to_collection": "Back to {{ title }}",
+        "view_details": "View details"
+      }
+    },
+    "article": {
+      "tags": "Tags:",
+      "all_topics": "All topics",
+      "by_author": "by {{ author }}",
+      "posted_in": "Posted in",
+      "read_more": "Read more",
+      "back_to_blog": "Back to {{ title }}"
+    },
+    "comments": {
+      "title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "post": "Post comment",
+      "moderated": "Please note, comments must be approved before they are published",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
+      "success": "Your comment was posted successfully! Thank you!",
+      "comments_with_count": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      }
+    },
+    "password_page": {
+      "login_form_message": "Enter store using password:",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "signup_form_email_label": "Email",
+      "signup_form_success": "We will send you an email right before we open!",
+      "password_link": "Enter using password"
+    }
+  }
+}

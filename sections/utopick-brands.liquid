@@ -1,0 +1,773 @@
+{{ 'utopick-lab.css' | asset_url | stylesheet_tag }}
+
+<div class="ul-wrap">
+  <section class="ul-section ul-brands" id="marcas">
+    <div class="ul-container">
+
+      <!-- Encabezado de la sección -->
+      <div class="ul-brands__intro">
+        <span class="ul-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2>{{ section.settings.title }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p>{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+
+      <!-- Cuadrícula de Testimonios Dinámicos -->
+      <div class="ul-testimonials__grid">
+        {%- for block in section.blocks -%}
+          <div class="ul-testimonial-card" {{ block.shopify_attributes }}>
+            
+            <!-- Calificación (Estrellas) -->
+            <div class="ul-testimonial__stars">
+              {%- assign stars = block.settings.rating | plus: 0 -%}
+              {%- for i in (1..stars) -%}
+                <span class="ul-testimonial__star">★</span>
+              {%- endfor -%}
+            </div>
+            
+            <!-- Opinión / Testimonio -->
+            <p class="ul-testimonial__quote">“{{ block.settings.quote }}”</p>
+            
+            <!-- Perfil del Cliente / Autor -->
+            <div class="ul-testimonial__author">
+              <div class="ul-testimonial__avatar">
+                {%- if block.settings.logo != blank -%}
+                  <img
+                    src="{{ block.settings.logo | image_url: width: 100 }}"
+                    alt="{{ block.settings.name | escape }}"
+                    loading="lazy"
+                    width="100" height="100">
+                {%- else -%}
+                  <span class="ul-testimonial__initial">{{ block.settings.name | slice: 0 }}</span>
+                {%- endif -%}
+              </div>
+              <div class="ul-testimonial__meta">
+                <span class="ul-testimonial__name">{{ block.settings.name }}</span>
+                <span class="ul-testimonial__role">{{ block.settings.role }}</span>
+              </div>
+            </div>
+
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- ===== FORMULARIO DE CONTACTO ===== -->
+      <div class="ul-cta-form">
+        <div class="ul-cta-form__text">
+          <h2 class="ul-cta-form__title">
+            Enfócate en <em>Crecer.</em><br>
+            Nosotros en <em>Crear.</em>
+          </h2>
+          <p class="ul-cta-form__subtitle" style="color: #fdfff5 !important;">
+            Convierte tu idea en una marca real con el respaldo de un laboratorio experto.
+          </p>
+        </div>
+
+        <form class="ul-cta-form__form" id="ul-agenda-form" novalidate>
+          <div class="ul-form-group">
+            <label for="ul-nombre">Nombre completo</label>
+            <input
+              type="text"
+              id="ul-nombre"
+              name="nombre"
+              placeholder="Tu nombre"
+              required
+              autocomplete="name">
+          </div>
+
+          <div class="ul-form-group">
+            <label for="ul-email">Correo electrónico</label>
+            <input
+              type="email"
+              id="ul-email"
+              name="email"
+              placeholder="tucorreo@ejemplo.com"
+              required
+              autocomplete="email">
+          </div>
+
+          <div class="ul-form-group">
+            <label for="ul-telefono">Número de teléfono</label>
+            <div class="ul-phone-field">
+              <select id="ul-indicativo" name="indicativo" class="ul-phone-select" aria-label="Indicativo del país">
+                <option value="+57">🇨🇴 +57</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+52">🇲🇽 +52</option>
+                <option value="+54">🇦🇷 +54</option>
+                <option value="+56">🇨🇱 +56</option>
+                <option value="+51">🇵🇪 +51</option>
+                <option value="+58">🇻🇪 +58</option>
+                <option value="+593">🇪🇨 +593</option>
+                <option value="+591">🇧🇴 +591</option>
+                <option value="+595">🇵🇾 +595</option>
+                <option value="+598">🇺🇾 +598</option>
+                <option value="+34">🇪🇸 +34</option>
+                <option value="+55">🇧🇷 +55</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+39">🇮🇹 +39</option>
+              </select>
+              <input
+                type="tel"
+                id="ul-telefono"
+                name="telefono"
+                placeholder="300 123 4567"
+                required
+                autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="ul-form-status" id="ul-form-status" aria-live="polite"></div>
+
+          <button type="submit" class="ul-btn-agenda" id="ul-btn-submit">
+            <span class="ul-btn-agenda__text">AGENDA AHORA</span>
+            <span class="ul-btn-agenda__icon">&#8594;</span>
+          </button>
+        </form>
+      </div>
+      <!-- ===== FIN FORMULARIO ===== -->
+
+    </div>
+  </section>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+  /* ── 0. Eliminar padding y margin de la sección ── */
+  .ul-brands,
+  #shopify-section-{{ section.id }} {
+    padding-top: 5px !important;
+    padding-bottom: 10px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* ── 1. Contenedor ── */
+  .ul-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── 2. Intro ── */
+  .ul-brands__intro {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .ul-brands__intro h2 {
+    
+    font-size: 36px;
+    color: #111827;
+    margin-bottom: 12px;
+  }
+
+  .ul-brands__intro p {
+    color: #6b7280;
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .ul-eyebrow {
+    display: block;
+    color: #8a2be2;
+    
+    font-size: 12px;
+    font-weight:900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+  }
+
+  /* ── 3. Cuadrícula de Testimonios ── */
+  .ul-testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 64px;
+  }
+
+  .ul-testimonial-card {
+    background: #fdfff5;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    box-sizing: border-box;
+  }
+
+  /* Efecto Hover dinámico */
+  .ul-testimonial-card:hover {
+    transform: translateY(-6px);
+    border-color: #d1bdf2;
+    box-shadow: 0 20px 40px rgba(120, 53, 187, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+  }
+
+  /* Estrellas de puntuación */
+  .ul-testimonial__stars {
+    color: #f59e0b; /* Color oro/amarillo */
+    font-size: 16px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+
+  /* Cita del testimonio */
+  .ul-testimonial__quote {
+    
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4b5563;
+    font-style: italic;
+    margin: 0 0 28px 0;
+    flex-grow: 1;
+  }
+
+  /* Autor / Perfil */
+  .ul-testimonial__author {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #f3f4f6;
+    padding-top: 20px;
+    margin-top: auto;
+  }
+
+  .ul-testimonial__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #f3f4f6;
+    color: #7835BB;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 14px;
+    flex-shrink: 0;
+    border: 2px solid #e5e7eb;
+    transition: border-color 0.3s ease;
+  }
+
+  .ul-testimonial-card:hover .ul-testimonial__avatar {
+    border-color: #7835BB;
+  }
+
+  .ul-testimonial__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ul-testimonial__initial {
+    
+    font-size: 16px;
+    text-transform: uppercase;
+  }
+
+  .ul-testimonial__meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 14px;
+    flex-shrink: 0;
+    border: 2px solid #e5e7eb;
+    transition: border-color 0.3s ease;
+  }
+
+  .ul-testimonial-card:hover .ul-testimonial__avatar {
+    border-color: #7835BB;
+  }
+
+  .ul-testimonial__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ul-testimonial__initial {
+    
+    font-size: 16px;
+    text-transform: uppercase;
+  }
+
+  .ul-testimonial__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ul-testimonial__name {
+    
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .ul-testimonial__role {
+    
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  /* ── 4. Bloque CTA + Formulario ── */
+  .ul-cta-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    background: linear-gradient(135deg, #1a0033 0%, #3b0070 50%, #5c00a8 100%);
+    border-radius: 24px;
+    padding: 64px 56px;
+    margin-bottom: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decoración de fondo */
+  .ul-cta-form::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .ul-cta-form::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* ── 5. Texto del CTA ── */
+  .ul-cta-form__title {
+    
+    font-size: 42px;
+    line-height: 1.15;
+    color: #fdfff5;
+    margin-bottom: 20px;
+  }
+
+  .ul-cta-form__title em {
+    font-style: normal;
+    color: #c084fc;
+  }
+
+  .ul-cta-form__subtitle {
+    
+    font-size: 16px;
+    line-height: 1.6;
+    color: #fdfff5 !important;
+    margin: 0;
+  }
+
+  /* ── 6. Formulario ── */
+  .ul-cta-form__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ul-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ul-form-group label {
+    
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .ul-form-group input {
+    
+    font-size: 15px;
+    color: #fdfff5;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .ul-form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  .ul-form-group input:focus {
+    border-color: #c084fc;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  /* ── 7. Campo de teléfono con selector de indicativo ── */
+  .ul-phone-field {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ul-phone-select {
+    
+    font-size: 14px;
+    color: #fdfff5;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 13px 10px;
+    outline: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    width: 110px;
+    transition: border-color 0.2s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    text-align: center;
+  }
+
+  .ul-phone-select:focus {
+    border-color: #c084fc;
+  }
+
+  .ul-phone-select option {
+    background: #1a0033;
+    color: #fdfff5;
+  }
+
+  .ul-phone-field input {
+    flex: 1;
+  }
+
+  /* ── 8. Mensaje de estado ── */
+  .ul-form-status {
+    
+    font-size: 14px;
+    border-radius: 8px;
+    padding: 0;
+    transition: all 0.3s ease;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ul-form-status.success {
+    background: rgba(134, 239, 172, 0.15);
+    border: 1px solid rgba(134, 239, 172, 0.4);
+    color: #86efac;
+    padding: 12px 16px;
+  }
+
+  .ul-form-status.error {
+    background: rgba(252, 165, 165, 0.15);
+    border: 1px solid rgba(252, 165, 165, 0.4);
+    color: #fca5a5;
+    padding: 12px 16px;
+  }
+
+  /* ── 9. Botón ── */
+  .ul-btn-agenda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fdfff5;
+    color: #3b0070;
+    
+    font-size: 14px;
+    font-weight:900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 32px;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .ul-btn-agenda:hover {
+    background: #c084fc;
+    color: #fdfff5;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(192, 132, 252, 0.4);
+  }
+
+  .ul-btn-agenda:active {
+    transform: translateY(0);
+  }
+
+  .ul-btn-agenda:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .ul-btn-agenda__icon {
+    font-size: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  .ul-btn-agenda:hover .ul-btn-agenda__icon {
+    transform: translateX(4px);
+  }
+
+  /* ── 10. Responsivo ── */
+  @media (max-width: 900px) {
+    .ul-testimonials__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .ul-cta-form {
+      grid-template-columns: 1fr;
+      padding: 48px 32px;
+      gap: 40px;
+    }
+
+    .ul-cta-form__title {
+      font-size: 32px;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .ul-testimonials__grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .ul-testimonial-card {
+      padding: 24px;
+    }
+
+    .ul-cta-form {
+      padding: 40px 24px;
+    }
+
+    .ul-cta-form__title {
+      font-size: 28px;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var form = document.getElementById('ul-agenda-form');
+    var statusEl = document.getElementById('ul-form-status');
+    var btnSubmit = document.getElementById('ul-btn-submit');
+
+    // ══════════════════════════════════════════════════
+    // REEMPLAZA ESTA URL con la URL de tu Google Apps Script
+    // (Instrucciones abajo en los comentarios del schema)
+    // ══════════════════════════════════════════════════
+    var APPS_SCRIPT_URL = '{{ section.settings.apps_script_url }}';
+
+    if (!form) return;
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Validación básica
+      var nombre = form.querySelector('#ul-nombre').value.trim();
+      var email = form.querySelector('#ul-email').value.trim();
+      var indicativo = form.querySelector('#ul-indicativo').value;
+      var telefono = form.querySelector('#ul-telefono').value.trim();
+
+      if (!nombre || !email || !telefono) {
+        setStatus('error', 'Por favor completa todos los campos.');
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        setStatus('error', 'Por favor ingresa un correo electrónico válido.');
+        return;
+      }
+
+      // Estado de carga
+      btnSubmit.disabled = true;
+      btnSubmit.querySelector('.ul-btn-agenda__text').textContent = 'Enviando...';
+      setStatus('', '');
+
+      var payload = {
+        nombre: nombre,
+        email: email,
+        telefono: indicativo + ' ' + telefono,
+        fecha: new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' })
+      };
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === '') {
+        // Modo demo: simula envío exitoso si no hay URL configurada
+        setTimeout(function() {
+          setStatus('success', '¡Recibimos tu información! Te contactaremos muy pronto.');
+          form.reset();
+          btnSubmit.disabled = false;
+          btnSubmit.querySelector('.ul-btn-agenda__text').textContent = 'AGENDA AHORA';
+        }, 1000);
+        return;
+      }
+
+      // Envío real a Google Apps Script
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function() {
+        setStatus('success', '¡Recibimos tu información! Te contactaremos muy pronto.');
+        form.reset();
+      })
+      .catch(function() {
+        setStatus('error', 'Hubo un problema al enviar. Intenta de nuevo o escríbenos directamente.');
+      })
+      .finally(function() {
+        btnSubmit.disabled = false;
+        btnSubmit.querySelector('.ul-btn-agenda__text').textContent = 'AGENDA AHORA';
+      });
+    });
+
+    function setStatus(type, message) {
+      statusEl.className = 'ul-form-status' + (type ? ' ' + type : '');
+      statusEl.textContent = message;
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Utopick · Marcas",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "Testimonios"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Casos de éxito"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Descripción",
+      "default": "Cientos de marcas han nacido y crecido con nuestra maquila. Mira lo que dicen nuestros fundadores."
+    },
+    {
+      "type": "text",
+      "id": "apps_script_url",
+      "label": "URL del Google Apps Script (para guardar formularios)",
+      "info": "Pega aquí la URL de tu Web App de Google Apps Script."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonio",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo de la marca o Foto"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nombre del cliente",
+          "default": "María Camila"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Cargo / Nombre de marca",
+          "default": "Fundadora de Lumière"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Testimonio",
+          "default": "Excelente acompañamiento. Logré desarrollar mi marca de esmaltes con la calidad exacta que buscaba. ¡El registro sanitario fue rápido y el equipo me asesoró en todo momento!"
+        },
+        {
+          "type": "select",
+          "id": "rating",
+          "label": "Calificación (Estrellas)",
+          "options": [
+            { "value": "5", "label": "5 Estrellas" },
+            { "value": "4", "label": "4 Estrellas" },
+            { "value": "3", "label": "3 Estrellas" }
+          ],
+          "default": "5"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "Utopick · Marcas",
+      "blocks": [
+        { 
+          "type": "testimonial", 
+          "settings": { 
+            "name": "María Camila", 
+            "role": "Fundadora de Lumière",
+            "quote": "Excelente acompañamiento. Logré desarrollar mi marca de esmaltes con la calidad exacta que buscaba. ¡El registro sanitario fue rápido!",
+            "rating": "5"
+          } 
+        },
+        { 
+          "type": "testimonial", 
+          "settings": { 
+            "name": "Alejandra Gómez", 
+            "role": "Fundadora de Velvet",
+            "quote": "El equipo técnico resolvió todas mis dudas de formulación. Logramos un producto único y muy competitivo en el mercado.",
+            "rating": "5"
+          } 
+        },
+        { 
+          "type": "testimonial", 
+          "settings": { 
+            "name": "Natalia Restrepo", 
+            "role": "Fundadora de Aurora",
+            "quote": "Una experiencia increíble. Utopick Lab nos dio todo el soporte de producción y etiquetado para expandir nuestra línea sin estrés.",
+            "rating": "5"
+          } 
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

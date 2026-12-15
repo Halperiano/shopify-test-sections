@@ -1,0 +1,182 @@
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+<style>
+{{id}}
+{
+    width: {{set["width-section"]}};
+    min-height: {{set["height-section"]}};    
+    border-top-left-radius:{{set["border-top-left"]}};
+    border-top-right-radius:{{set["border-top-right"]}};
+    border-bottom-left-radius:{{set["border-bottom-left"]}};
+    border-bottom-right-radius:{{set["border-bottom-right"]}};          
+    margin:{{set["margin-top"]}} {{set["margin-right"]}} {{set["margin-bottom"]}} {{set["margin-left"]}};
+    {% if set["background-color"] != black %} background-color:{{set["background-color"]}}; {%- endif -%}
+    {% if set["image"] != blank %} background-image:url({{ set["image"] | image_url: width: 1600 }}); {%- endif -%}
+
+}   
+{%- if set["wave"] -%}
+    {{id}}   
+    {
+        background-color: #49000d;
+        background-image: url(data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1110' height='32' fill='none'%3E%3Cpath fill='%23F9F4EA' d='M0 17.096v14.89h1110v-14.89c-61.5-12.61-78.39-13.071-128.5-4.61-38.5 6.5-101.5 27.605-184 2.781C746.44-.096 679.197-8.223 585 12.227c-91 19.758-108.389 20.005-164 7.6C325-1.588 298-.07 213 15.774 118.511 33.385 47 28 0 17.096Z'/%3E%3C/svg%3E);
+        background-position: bottom -1px left;
+        background-repeat: repeat-x;
+        background-size: auto 22px;     
+    }    
+{%- endif -%}
+@media screen and (max-width: 768px) 
+{ 
+    {{id}}
+    { 
+        margin:{{set["mobile-margin-top"]}} {{set["mobile-margin-right"]}} {{set["mobile-margin-bottom"]}} {{set["mobile-margin-left"]}}
+    }    
+}  
+</style> 
+{% schema %}
+{
+    "name":"Separator",
+    "tag":"section",
+    "settings":
+    [
+        {
+            "type": "header",
+            "content": "⭐ Section configuration"
+        }, 
+        {
+            "type": "checkbox",
+            "id": "wave",
+            "label": "Active Wave"
+        },                                                                
+        {
+            "type": "text",
+            "id": "width-section",
+            "label": "Width section",
+            "default": "100%"
+        },  
+        {
+            "type": "text",
+            "id": "height-section",
+            "label": "Height section",
+            "default": "5px"
+        },
+        {
+            "type": "header",
+            "content": "⭐ Background configuration"
+        },        		
+        {
+            "type": "color",
+            "id": "background-color",
+            "label": "Background color",
+            "default": "transparent" 
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Background image" 
+        },          
+        {
+            "type": "header",
+            "content": "Margin configuration"
+        },      
+        {
+            "type": "header",
+            "content": "Basic top"
+        },            
+        {
+            "type": "text",
+            "id": "margin-top",
+            "label": "Margin top",
+            "default": "0px"  
+        },
+        {
+            "type": "text",
+            "id": "mobile-margin-top",
+            "label": "Margin top (mobile)",
+            "default": "0px"  
+        },      
+        {
+            "type": "header",
+            "content": "basic.bottom"
+        },            
+        {
+            "type": "text",
+            "id": "margin-bottom",
+            "label": "Margin bottom",
+            "default": "0px"  
+        },
+        {
+            "type": "text",
+            "id": "mobile-margin-bottom",
+            "label": "Margin bottom (mobile)",
+            "default": "0px"  
+        },  
+        {
+            "type": "header",
+            "content": "basic.right"
+        },                
+        {
+            "type": "text",
+            "id": "margin-right",
+            "label": "Margin right",
+            "default": "0px"  
+        },
+        {
+            "type": "text",
+            "id": "mobile-margin-right",
+            "label": "Margin right (mobile)",
+            "default": "0px"  
+        },       
+        {
+            "type": "header",
+            "content": "basic.left"
+        },     
+        {
+            "type": "text",
+            "id": "margin-left",
+            "label": "Margin left",
+            "default": "0px"  
+        },              
+        {
+            "type": "text",
+            "id": "mobile-margin-left",
+            "label": "Margin left (mobile)",
+            "default": "0px"  
+        },         
+        {
+            "type": "header",
+            "content": "⭐ Border configuration"
+        },        
+        {
+            "type": "text",
+            "id": "border-top-left",
+            "label": "Border top left",
+            "default": "0px"
+        },        
+        {
+            "type": "text",
+            "id": "border-top-right",
+            "label": "Border top right ",
+            "default": "0px"
+        } ,        
+        {
+            "type": "text",
+            "id": "border-bottom-left",
+            "label": "Border top right",
+            "default": "0px"
+        } ,        
+        {
+            "type": "text",
+            "id": "border-bottom-right",
+            "label": "Border bottom right",
+            "default": "0px"
+        }               
+    ],
+    "presets":
+    [
+        {
+            "name":"Separator"
+        }    
+    ]
+}
+{% endschema %}

@@ -1,0 +1,111 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "sfy_breadcrumbs_PcgJLW": {
+      "type": "sfy-breadcrumbs",
+      "name": "Breadcrumbs",
+      "settings": {
+        "separator": "/",
+        "bg_color": "transparent",
+        "link_color": "#121212",
+        "text_color": "#757575",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "main_product_zxNUjW": {
+      "type": "main-product",
+      "blocks": {
+        "gallery_slider_VE6pxp": {
+          "type": "gallery-slider",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "gallery_slider_VE6pxp"
+      ],
+      "name": "Main product",
+      "settings": {
+        "text-button": "Añadir al Carrito",
+        "width-section": "50%",
+        "width-section-mobile": "100%",
+        "height-section": "auto",
+        "background-color": "#f8f9fa",
+        "border-top-left": "0px",
+        "border-top-right": "0px",
+        "border-bottom-left": "0px",
+        "border-bottom-right": "0px"
+      }
+    },
+    "main_product_aRVn6t": {
+      "type": "main-product",
+      "blocks": {
+        "product_form_NMxHGj": {
+          "type": "product-form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "product_form_NMxHGj"
+      ],
+      "settings": {
+        "text-button": "Añadir al Carrito",
+        "width-section": "50%",
+        "width-section-mobile": "100%",
+        "height-section": "auto",
+        "background-color": "#f8f9fa",
+        "border-top-left": "0px",
+        "border-top-right": "0px",
+        "border-bottom-left": "0px",
+        "border-bottom-right": "0px"
+      }
+    },
+    "product_recommendations_gJVLhN": {
+      "type": "product-recommendations",
+      "name": "Product recommendations",
+      "settings": {
+        "heading": "Completa tu set",
+        "products_limit": 4,
+        "intent": "related",
+        "show_vendor": false,
+        "show_price": true,
+        "show_rating": false
+      }
+    },
+    "17885440738a98fafc": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_t3EJUE": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_t3EJUE"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "sfy_breadcrumbs_PcgJLW",
+    "main_product_zxNUjW",
+    "main_product_aRVn6t",
+    "product_recommendations_gJVLhN",
+    "17885440738a98fafc"
+  ]
+}

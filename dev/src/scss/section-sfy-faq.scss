@@ -1,0 +1,65 @@
+.sfy-faq
+{
+    max-width: var(--global-max-width);
+    padding: 0 var(--global-space);
+    margin: 50px auto;
+    h2
+    {
+        margin-bottom:30px;                
+    }
+    .sfy-faq__item
+    {
+        border:1px solid #e5e5e5;
+        border-radius:6px;
+        overflow:hidden;
+    }    
+    .sfy-faq__answer p
+    {
+        font-size: 12px;
+    }    
+    .sfy-faq__question
+    {
+        color: #959595;
+        background-color: #f6f6f6;
+        width:100%;
+        border:none;        
+        padding:24px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:20px;
+        cursor:pointer;
+        font-size:16px;
+        font-weight:600;
+        text-align:left;  
+        height: auto;      
+    }
+    .sfy-faq__item
+    {
+       background-color: #f6f6f6; 
+       &.active
+       {
+            .sfy-faq__question
+            {
+                color: black;
+                background:none;
+            } 
+       }
+    }   
+}
+
+/* 1. Elimina el recuadro azul al tocar en móviles (iOS/Android) */
+.faq-item, 
+.faq-question, 
+details summary { 
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 2. Opcional: Cambia el color del borde de enfoque (Focus) */
+/* Nota: Por accesibilidad, no se recomienda eliminarlo por completo, 
+   sino personalizarlo para que combine con tu marca. */
+.faq-question:focus, 
+details summary:focus {
+    outline: none; /* Esto elimina el borde azul de Windows/Chrome */
+    /* Puedes agregar un efecto más sutil aquí si deseas */
+}

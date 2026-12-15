@@ -1,0 +1,110 @@
+{{ 'section-main-article.min.css' | asset_url | stylesheet_tag }}
+
+{%- assign set = section.settings -%}
+{%- assign selected_blog = set.blog -%}
+
+<article class="index-content">
+  <header class="article-header">
+    {%- if article.image -%}
+      <img 
+        class="front" 
+        srcset="
+          {% if article.image.width >= 350 %}{{ article.image | image_url: width: 350 }} 350w,{% endif %}
+          {% if article.image.width >= 750 %}{{ article.image | image_url: width: 750 }} 750w,{% endif %}
+          {% if article.image.width >= 1100 %}{{ article.image | image_url: width: 1100 }} 1100w,{% endif %}
+          {% if article.image.width >= 1500 %}{{ article.image | image_url: width: 1500 }} 1500w,{% endif %}
+          {% if article.image.width >= 2200 %}{{ article.image | image_url: width: 2200 }} 2200w,{% endif %}
+          {% if article.image.width >= 3000 %}{{ article.image | image_url: width: 3000 }} 3000w,{% endif %}
+          {{ article.image | image_url }} {{ article.image.width }}w" 
+        sizes="(min-width: {{ settings.page_width | default: 1200 }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw" 
+        src="{{ article.image | image_url: width: 1100 }}" 
+        loading="eager" 
+        fetchpriority="high" 
+        width="{{ article.image.width }}" 
+        height="{{ article.image.height }}" 
+        alt="{{ article.image.alt | default: article.title | escape }}"
+      >
+    {%- endif -%}
+
+    <div class="content-bottom">
+      <h1>{{ article.title }}</h1>
+      <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+        {{ article.published_at | date: '%d %b %Y' }}
+      </time>
+    </div>
+  </header>
+
+  <div class="content rte">
+    {{ article.content }}
+  </div>    
+</article>
+
+{%- if selected_blog != blank and blogs[selected_blog].articles_count > 1 -%}
+  <aside class="related-articles">
+    <h2>Artículos relacionados</h2>
+    <ul class="articles">
+      {%- assign counter = 0 -%}
+      {%- for article_ in blogs[selected_blog].articles -%}
+        {%- if article_.id != article.id and counter < 4 -%}
+          <li>
+            {%- render 'article-card', article: article_, set: set -%}
+          </li>
+          {%- assign counter = counter | plus: 1 -%}
+        {%- endif -%}            
+      {%- endfor -%}    
+    </ul>    
+  </aside>
+{%- endif -%}
+<!---main-article---->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ article.title | json }},
+  "articleBody": {{ article.content | strip_html | json }},
+  {% if article.excerpt != blank %}
+    "description": {{ article.excerpt | strip_html | json }},
+  {% endif %}
+  {% if article.image %}
+    "image": [
+      {{ article.image | image_url: width: 1200 | prepend: "https:" | json }}
+    ],
+  {% endif %}
+  "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+  "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+  "author": {
+    "@type": "Person",
+    "name": {{ article.author | json }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ shop.name | json }}
+  }
+}
+</script>
+
+{%- schema -%}
+{
+  "name": "Main article",
+  "class": "main-article",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Texto del botón",
+      "default": "Leer más"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog para recomendados"
+    }        
+  ],
+  "presets": [
+    {
+      "name": "Main article"
+    }    
+  ]
+}
+{%- endschema -%}

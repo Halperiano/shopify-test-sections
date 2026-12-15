@@ -1,0 +1,13 @@
+<nav class="breadcrumb" role="navigation" aria-label="breadcrumbs">
+<ul>
+    <li><a href="{{ routes.root_url }}">{{set["home"]}}</a></li>
+    <li><span class="divider" aria-hidden="true">/</span></li>    
+    {%- case template.name -%}
+    {%- when "page" -%}
+        <li>{{ page.title }}</li>
+    {%- endcase -%}
+</ul>
+</nav>
+
+
+

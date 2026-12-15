@@ -1,0 +1,87 @@
+{%- unless template == 'index' or template == 'cart' or template == 'list-collections' -%}
+<style>.breadcrumbs__item { color: {{ section.settings.text_color }} } .breadcrumbs__item:not(:last-child)::after{ content: '{{ section.settings.separator }}'; color: {{ section.settings.text_color }}  } .breadcrumbs__link { color: {{ section.settings.link_color }} }</style>
+<style>.sfy-breadcrumbs{width:100%;padding:20px 0 0 0}@media screen and (max-width: 768px){.sfy-breadcrumbs{display:none}}.breadcrumbs-section{width:100%;display:flex;max-width:var(--global-max-width);padding:0 var(--global-space)}.breadcrumbs-section li{font-size:12px}.breadcrumbs__list{list-style-type:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;font-size:14px}.breadcrumbs__item{display:flex;align-items:center}.breadcrumbs__item:not(:last-child)::after{margin:0 10px;opacity:.6;font-size:12px}.breadcrumbs__item[aria-current=page]{font-weight:600}.breadcrumbs__link{text-decoration:none;transition:opacity .2s ease}.breadcrumbs__link:hover{opacity:.7}</style>
+
+<nav class="breadcrumbs-section" role="navigation" aria-label="breadcrumbs">
+  <div class="page-width"> <!-- Cambia esta clase si tu tema usa 'container' o 'wrapper' -->
+    <ol class="breadcrumbs__list">
+      <li class="breadcrumbs__item">
+        <a class="breadcrumbs__link" href="{{ routes.root_url }}">Home</a>
+      </li>
+      
+      {%- case template.name -%}
+        
+        {%- when 'page' -%}
+          <li class="breadcrumbs__item" aria-current="page">{{ page.title }}</li>
+          
+        {%- when 'product' -%}
+          {%- if collection.url -%}
+            <li class="breadcrumbs__item">
+              <a class="breadcrumbs__link" href="{{ collection.url }}">{{ collection.title }}</a>
+            </li>
+          {%- endif -%}
+          <li class="breadcrumbs__item" aria-current="page">{{ product.title }}</li>
+          
+        {%- when 'collection' -%}
+          {%- if collection.handle -%}
+            {%- if current_tags -%}
+              <li class="breadcrumbs__item">
+                <a class="breadcrumbs__link" href="{{ collection.url }}">{{ collection.title }}</a>
+              </li>
+              <li class="breadcrumbs__item" aria-current="page">{{ current_tags | join: " + " }}</li>
+            {%- else -%}
+              <li class="breadcrumbs__item" aria-current="page">{{ collection.title }}</li>
+            {%- endif -%}
+          {%- endif -%}
+          
+        {%- when 'blog' -%}
+          <li class="breadcrumbs__item" aria-current="page">{{ blog.title }}</li>
+          
+        {%- when 'article' -%}
+          <li class="breadcrumbs__item">
+            <a class="breadcrumbs__link" href="{{ blog.url }}">{{ blog.title }}</a>
+          </li>
+          <li class="breadcrumbs__item" aria-current="page">{{ article.title }}</li>
+          
+        {%- else -%}
+          <li class="breadcrumbs__item" aria-current="page">{{ page_title }}</li>
+          
+      {%- endcase -%}
+    </ol>
+  </div>
+</nav>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Breadcrumbs",
+  "class": "sfy-breadcrumbs",
+  "tag":"section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "Separator Character",
+      "default": "/",
+      "info": "Use symbols like /, >, or -"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Active Text Color",
+      "default": "#757575"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Breadcrumbs"
+    }
+  ]
+}
+{% endschema %}

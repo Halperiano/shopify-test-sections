@@ -1,0 +1,166 @@
+<style>.main-search{max-width:var(--global-max-width);padding-left:var(--global-space);padding-right:var(--global-space);margin:0 auto}.main-search .frecuentes{font-size:13px;color:#777;align-self:center}.main-search .skims-search{color:#282828}.main-search .skims-search__header{margin-bottom:32px;text-align:center}.main-search .skims-search__title{font-size:clamp(18px,4vw,28px);font-weight:700;text-transform:uppercase;margin:0 0 10px 0;line-height:1.1}.main-search .skims-search__form{max-width:600px;margin:0 auto 20px auto;display:flex;position:relative}.main-search .skims-search__input{width:100%;padding:12px 40px 12px 16px;border:1px solid #e5e5e5;background:rgba(0,0,0,0);font-size:16px;outline:none}.main-search .skims-search__input:focus{border-color:#282828}.main-search .skims-search__submit{position:absolute;right:0;top:0;height:100%;padding:0 16px;background:rgba(0,0,0,0);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center}.main-search .skims-search__tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}.main-search .skims-search__tag-pill{padding:6px 14px;background:#f0f0f0;border-radius:20px;font-size:13px;text-decoration:none;color:#333;transition:background .2s,color .2s}.main-search .skims-search__tag-pill:hover{background:#282828;color:#fdfff5}.main-search .skims-search__toolbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;margin-bottom:30px;font-size:13px;text-transform:uppercase;letter-spacing:.5px}.main-search .skims-search__count{font-weight:600;color:#777}.main-search .skims-search__grid{display:grid;gap:24px 16px}.main-search .skims-search__pagination{margin-top:40px;display:flex;justify-content:center;gap:8px}.main-search .skims-search__pagination a,.main-search .skims-search__pagination span{padding:8px 14px;border:1px solid #e5e5e5;text-decoration:none;color:inherit;font-size:13px}.main-search .skims-search__pagination .current{background:#282828;color:#fdfff5;border-color:#282828}.main-search .skims-search__empty-state{text-align:center;padding:60px 0}.main-search .skims-search__empty-state h2{font-size:20px;margin-bottom:10px}.main-search .skims-search__empty-state p{color:#777}.main-search .skims-search__empty-initial{text-align:center;padding:40px 0;color:#777}@media(max-width: 1024px){.main-search .skims-search__grid{grid-template-columns:repeat(3, 1fr)}}@media(max-width: 768px){.main-search .skims-search{padding:0 12px}.main-search .skims-search__grid{grid-template-columns:repeat(2, 1fr);gap:16px 8px}.main-search .frecuentes{width:100%}}</style>
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+
+<style>
+  {{ id }} {
+    background-color: {{ set["bg_color"] }};
+    padding-top: {{ set["padding_top"] }}px;
+    padding-bottom: {{ set["padding_bottom"] }}px;
+  }
+
+  {{ id }} .skims-search__grid {
+    grid-template-columns: repeat({{ set["cols_desktop"] }}, 1fr);
+  }
+</style>
+
+<div class="skims-search">
+  <!-- SEO HEADER -->
+  <header class="skims-search__header">
+    <h1 class="skims-search__title">
+      {%- if search.performed -%}
+        Resultados para "{{ search.terms | escape }}"
+      {%- else -%}
+        Buscador de Insumos Profesionales
+      {%- endif -%}
+    </h1>
+    
+    <!-- Formulario de Búsqueda Visible -->
+    <form action="{{ routes.search_url }}" method="get" role="search" class="skims-search__form">
+      <input type="hidden" name="type" value="product"> 
+      <input type="hidden" name="options[prefix]" value="last">
+      
+      <input 
+        class="skims-search__input"
+        type="search" 
+        name="q" 
+        value="{{ search.terms | escape }}" 
+        placeholder="¿Qué producto buscas para tus uñas?"
+        aria-label="Buscar en la tienda"
+      >
+      <button type="submit" class="skims-search__submit" aria-label="Enviar búsqueda">
+         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" version="1.1" viewBox="0 0 612.01 612.01"><g><path d="M606.209 578.714 448.198 423.228C489.576 378.272 515 318.817 515 253.393 514.98 113.439 399.704 0 257.493 0S.006 113.439.006 253.393s115.276 253.393 257.487 253.393c61.445 0 117.801-21.253 162.068-56.586l158.624 156.099c7.729 7.614 20.277 7.614 28.006 0a19.29 19.29 0 0 0 .018-27.585M257.493 467.8c-120.326 0-217.869-95.993-217.869-214.407S137.167 38.986 257.493 38.986c120.327 0 217.869 95.993 217.869 214.407S377.82 467.8 257.493 467.8" fill="#282828"></path></g></svg>
+      </button>
+    </form>
+
+    <!-- Píldoras de búsqueda rápida -->
+    <div class="skims-search__tags">
+      <span class="frecuentes">Búsquedas frecuentes:</span>
+      <a href="{{ routes.search_url }}?q=acrilico" class="skims-search__tag-pill">Acrílico</a>
+      <a href="{{ routes.search_url }}?q=gel" class="skims-search__tag-pill">Gel</a>
+      <a href="{{ routes.search_url }}?q=pincel" class="skims-search__tag-pill">Pinceles</a>
+      <a href="{{ routes.search_url }}?q=removedor" class="skims-search__tag-pill">Removedor</a>
+    </div>
+  </header>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by set["results_per_page"] -%}
+      
+      <!-- TOOLBAR (Contador) -->
+      <div class="skims-search__toolbar">
+        <div class="skims-search__count">
+          <span>{{ search.results_count }} {{ search.results_count | pluralize: 'Resultado', 'Resultados' }}</span>
+        </div>
+      </div>
+
+      <!-- GRID DE RESULTADOS -->
+      {%- if search.results_count > 0 -%}
+        <div class="skims-search__grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'card-product', product: item %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="skims-search__pagination">
+            {{ paginate | default_pagination }}
+          </nav>
+        {%- endif -%}
+
+      {%- else -%}
+        <!-- Estado Vacío cuando no hubo coincidencias -->
+        <div class="skims-search__empty-state">
+          <h2>No encontramos resultados para "{{ search.terms | escape }}"</h2>
+          <p>Revisa la ortografía o intenta con términos más generales.</p>
+        </div>
+      {%- endif -%}
+
+    {%- endpaginate -%}
+
+  {%- else -%}
+    <!-- ESTADO INICIAL: SIN BÚSQUEDA (Muestra Colección por Defecto) -->
+    {%- if set.default_collection != blank -%}
+      <div class="skims-search__grid">
+        {%- for product in set.default_collection.products limit: set.results_per_page -%}
+          {% render 'card-product', product: product %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="skims-search__empty-initial">
+        <p>Utiliza el buscador superior para encontrar los insumos que necesitas para tus uñas.</p>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{%- schema -%}
+{
+  "name": "Búsqueda Principal",
+  "tag": "section",
+  "class": "main-search",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "default_collection",
+      "label": "Colección por defecto (Sin búsqueda)",
+      "info": "Se mostrarán estos productos cuando el usuario entre a la página de búsqueda sin haber escrito nada aún."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Color de Fondo",
+      "default": "#fdfff5"
+    },
+    {
+      "type": "range",
+      "id": "results_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "label": "Resultados por página",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "cols_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Columnas en Escritorio",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Superior",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Inferior",
+      "default": 80
+    }
+  ]
+}
+{%- endschema -%}

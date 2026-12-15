@@ -1,0 +1,200 @@
+<style>.sfy-bento{max-width:var(--global-max-width);width:100%;padding:0 var(--global-space);margin:0 auto}.sfy-bento__header{margin-bottom:40px}.sfy-bento__eyebrow{font-size:14px;font-weight:600;text-transform:uppercase;margin-bottom:10px;display:block;color:#000}.sfy-bento__title{font-size:clamp(32px,4vw,64px);line-height:1.1;font-weight:800;margin:0;color:#282828}.sfy-bento__description{margin-top:10px;max-width:480px}.sfy-bento__description *{font-size:16px;margin:0;color:#282828}.sfy-bento__grid{display:grid;grid-template-columns:repeat(4, 1fr);gap:20px}@media(max-width: 768px){.sfy-bento__grid{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;padding-bottom:20px;gap:16px;-ms-overflow-style:none;scrollbar-width:none}.sfy-bento__grid::-webkit-scrollbar{display:none}}.sfy-bento__card{position:relative;border-radius:4px;overflow:hidden;min-height:400px;display:flex;flex-direction:column;justify-content:flex-start;text-decoration:none;color:#282828;background:#f7dadd;transition:transform .3s ease}.sfy-bento__card:hover{transform:translateY(-5px)}@media(max-width: 768px){.sfy-bento__card{flex:0 0 75vw;scroll-snap-align:start;min-height:380px}}.sfy-bento__bg{width:100%;height:280px;-o-object-fit:cover;object-fit:cover;z-index:1;-o-object-position:center;object-position:center}.sfy-bento__content{position:relative;z-index:3;padding:20px}@media(max-width: 768px){.sfy-bento__content{padding:20px 16px}}.sfy-bento__card-eyebrow{font-size:12px;text-transform:uppercase;margin-bottom:8px;color:#282828}.sfy-bento__card-title{font-size:24px;font-weight:700;margin-bottom:12px;line-height:1.2;color:#282828;min-height:60px}@media(max-width: 768px){.sfy-bento__card-title{font-size:18px;min-height:unset}}.sfy-bento__card-desc{font-size:12px;margin-bottom:24px;line-height:1.4;color:#282828;max-width:90%}.sfy-bento__btn{display:inline-block;background:#ff595a;color:#fff;padding:10px 24px;border-radius:50px;font-size:14px;font-weight:600;text-decoration:none;transition:background .3s ease}.sfy-bento__btn:hover{background:#fff;color:#ff595a}.sfy-bento__btn-link{display:inline-flex;align-items:center;color:#fff;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:2px}</style>
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+<style>
+{{ id }} 
+{
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+ 
+</style>
+
+  <div class="sfy-bento__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="sfy-bento__eyebrow">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="sfy-bento__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.description != blank -%}
+      <div class="sfy-bento__description">{{ section.settings.description }}</div>
+    {%- endif -%}	
+
+  </div>
+
+  <div class="sfy-bento__grid">
+    {%- for block in section.blocks -%}
+      {%- assign overlay_decimal = block.settings.overlay_opacity | divided_by: 100.0 -%}
+      
+      <a href="{{ block.settings.btn_link | default: '#' }}" class="sfy-bento__card" {{ block.shopify_attributes }}>
+        
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 1000 | image_tag: class: 'sfy-bento__bg', loading: 'lazy' }}
+        {%- else -%}
+          {{ 'collection-1' | placeholder_svg_tag: 'sfy-bento__bg' }}
+        {%- endif -%}
+
+        <div class="sfy-bento__content">
+          {%- if block.settings.eyebrow != blank -%}
+            <div class="sfy-bento__card-eyebrow">{{ block.settings.eyebrow }}</div>
+          {%- endif -%}
+          
+          {%- if block.settings.title != blank -%}
+            <h3 class="sfy-bento__card-title">{{ block.settings.title }}</h3>
+          {%- endif -%}
+
+          {%- if block.settings.description != blank -%}
+            <div class="sfy-bento__card-desc">{{ block.settings.description }}</div>
+          {%- endif -%}
+
+          {%- if block.settings.btn_label != blank -%}
+            {%- if block.settings.btn_style == 'pill' -%}
+              <span class="sfy-bento__btn">{{ block.settings.btn_label }}</span>
+            {%- else -%}
+              <span class="sfy-bento__btn-link">{{ block.settings.btn_label }} ↗</span>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+
+
+{% schema %}
+{
+  "name": "Category Grid",
+  "class": "sfy-bento",
+  "tag": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Color de fondo de sección",
+      "default": "#DFF2EA"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Subtítulo (Eyebrow)",
+      "default": "EL UNIVERSO UTOPICK"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Título Principal (H2)",
+      "default": "Todo lo que tu ritual necesita."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Ideas claras para retirar mejor, fortalecer con intención y construir una rutina que sí puedas sostener.</p>"
+    },    
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Espaciado Superior",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Espaciado Inferior",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Grid Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen de Fondo"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "label": "Opacidad del Overlay Oscuro",
+          "default": 40
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Texto pequeño superior",
+          "default": "01 / RETIRAR"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título de Tarjeta",
+          "default": "Removedores profesionales"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Descripción",
+          "default": "Removedores para uñas acrílicas, gel y semipermanente."
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Texto del Botón",
+          "default": "Explorar"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Enlace del Botón"
+        },
+        {
+          "type": "select",
+          "id": "btn_style",
+          "label": "Estilo del Botón",
+          "options": [
+            {
+              "value": "pill",
+              "label": "Botón Sólido (Píldora)"
+            },
+            {
+              "value": "link",
+              "label": "Texto con subrayado"
+            }
+          ],
+          "default": "pill"
+        }
+      ]
+    }
+  ],
+    "presets": 
+    [
+        {
+            "name": "Category Grid",
+            "category": "Sectionfy",
+            "blocks": 
+            [
+                { "type": "card" },
+                { "type": "card" },
+                { "type": "card" },
+                { "type": "card" }
+            ]
+        }
+    ]
+}
+{% endschema %}

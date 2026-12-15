@@ -1,0 +1,298 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "theme-lab",
+  "sections": {
+    "hero": {
+      "type": "utopick-hero", 
+      "blocks": {
+        "slide_WJxzVp": {
+          "type": "imagen",
+          "settings": {
+            "image": "shopify://shop_images/BANNER_01.jpg",
+            "title": "Laboratorio certificado",
+            "subtitle": "Investigación, desarrollo y formulación de cosméticos de alta calidad."
+          }
+        }
+      },
+      "block_order": [
+        "slide_WJxzVp"
+      ],
+      "settings": {
+        "logo_nav": "shopify://shop_images/3_HOR.png",
+        "logo_url": "",
+        "badge": "",
+        "cta1_text": "Ver categorias",
+        "cta1_link": "",
+        "cta2_text": "Cotiza tu marca",
+        "cta2_link": ""
+      }
+    },
+    "history": {
+      "type": "utopick-history",
+      "blocks": {
+        "stat_jwyfry": {
+          "type": "stat",
+          "settings": {
+            "number": "34",
+            "label": "Clientes activos"
+          }
+        },
+        "stat_iUVqBm": {
+          "type": "stat",
+          "settings": {
+            "number": "56+",
+            "label": "Marcas desarrolladas"
+          }
+        },
+        "stat_kLz4HU": {
+          "type": "stat",
+          "settings": {
+            "number": "300K",
+            "label": "Unidades / mes"
+          }
+        }
+      },
+      "block_order": [
+        "stat_jwyfry",
+        "stat_iUVqBm",
+        "stat_kLz4HU"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/MG_9072.jpg",
+        "eyebrow": "Quienes somos",
+        "title": "Tu marca de cosméticos, sin estrés",
+        "text": "<p>Somos un laboratorio cosmético especializado en el desarrollo y fabricación de productos para la industria de las uñas y el cuidado corporal. Acompañamos a emprendedores y marcas en la creación de productos de alta calidad con respaldo técnico, regulatorio y productivo.</p><p>Nuestro objetivo es acompañarte en todo el proceso para que puedas crear tu propia línea de productos con respaldo técnico y regulatorio,<strong> sin estrés.</strong></p>"
+      }
+    },
+    "utopick_process_pAJmy4": {
+      "type": "utopick-process",
+      "blocks": {
+        "step_BGyWTd": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/MG_0848.jpg",
+            "title": "Asesoría Inicial",
+            "text": "<p>Conocemos tu idea, definimos el producto, cantidades y objetivos del proyecto.</p>"
+          }
+        },
+        "step_t38yEi": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/MG_4003.jpg",
+            "title": "Desarrollo de Muestras",
+            "text": "<p>Creamos hasta 3 muestras para que selecciones la fórmula ideal.</p>"
+          }
+        },
+        "step_gmDtB9": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/MG_0905.jpg",
+            "title": "Registro INVIMA",
+            "text": "<p>Gestionamos el trámite sanitario necesario para comercializar tu producto.</p>"
+          }
+        },
+        "step_9UDxGK": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/MG_4011-Mejorado-NR.jpg",
+            "title": "Producción",
+            "text": "<p>Fabricamos, envasamos y preparamos tu producto para su lanzamiento.</p>"
+          }
+        },
+        "step_aFKGkw": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/MG_9063.jpg",
+            "title": "Entrega",
+            "text": "<p>Recibes tu línea lista para vender y hacer crecer tu marca.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_BGyWTd",
+        "step_t38yEi",
+        "step_gmDtB9",
+        "step_9UDxGK",
+        "step_aFKGkw"
+      ],
+      "name": "Utopick · Proceso",
+      "settings": {
+        "eyebrow": "Nuestro proceso",
+        "title": "",
+        "text": ""
+      }
+    },
+    "clients": {
+      "type": "utopick-clients",
+      "settings": {
+        "image": "shopify://shop_images/MG_0841.jpg",
+        "eyebrow": "Nuestros clientes",
+        "title": "Acompañamos a quienes crean tendencias",
+        "text": "<p>Trabajamos con marcas independientes, profesionales del sector, distribuidores y mayoristas de todo el país. Los acompañamos en cada paso de su proceso.</p>",
+        "cta_text": "Quiero ser cliente",
+        "cta_link": ""
+      }
+    },
+    "products": {
+      "type": "utopick-products",
+      "blocks": {
+        "category_DLxCVU": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/NAILCARE.jpg",
+            "name": "Nail Care",
+            "desc": "Creamos productos especializados para manicure y pedicure profesional:",
+            "features": "Aceites para cutículas\nLimpiadores\nMoldeadores de Poly Gel\nMonómeros\nRemovedores\nPolvos acrílicos\nPreparadores\nSérums para uñas\nBases",
+            "cta_text": "Quiero mi línea de Nail Care",
+            "cta_link": "https://wa.link/yploov",
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 2h8v3H8V2zm-1 5h10v14c0 1.1-.9 2-2 2H9c-1.1 0-2-.9-2-2V7zm2 2v12h6V9h-6z\"></path></svg>"
+          }
+        },
+        "category_dTzwCF": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/BODYCARE.jpg",
+            "name": "Body Care",
+            "desc": "Desarrollamos productos para el cuidado corporal y de las manos:",
+            "features": "Cremas exfoliantes\nCrema hidratante para manos\nExfoliante para pies",
+            "cta_text": "Quiero mi línea de Body Care",
+            "cta_link": "https://wa.link/r22fad",
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M9 2h6v2H9V2zm-1 4h8v2H8V6zm1 3h6v10c0 1.1-.9 2-2 2h-2c-1.1 0-2-.9-2-2V9zm2 2v8h2v-8h-2z\"></path><rect x=\"7\" y=\"5\" width=\"10\" height=\"1\" fill=\"currentColor\"></rect></svg>"
+          }
+        }
+      },
+      "block_order": [
+        "category_DLxCVU",
+        "category_dTzwCF"
+      ],
+      "settings": {
+        "eyebrow": "Líneas de producto",
+        "title": "Nuestras Categorias",
+        "text": "Desde el cuidado corporal hasta el arte de las uñas, desarrollamos fórmulas cosméticas de alta calidad que tu marca puede llamar propias."
+      }
+    },
+    "brands": {
+      "type": "utopick-brands",
+      "blocks": {
+        "testimonial_m4tYEP": {
+          "type": "testimonial",
+          "settings": {
+            "logo": "shopify://shop_images/BASE_REPARADORA_04.jpg",
+            "name": "Gerente",
+            "role": "Dueña de tienda de uñas",
+            "quote": "Nuestros productos han sido fabricados con la misma calidad y respaldo del Laboratorio, donde su prioridad es el cuidado de las manos y las uñas. Tenemos muchas clientas felices con el resultado. Agradecemos muchísimo el acompañamiento que hemos tenido siempre y la disposición de siempre innovar",
+            "rating": "5"
+          }
+        },
+        "testimonial_TJqxXa": {
+          "type": "testimonial",
+          "settings": {
+            "logo": "shopify://shop_images/BASE_REPARADORA_04.jpg",
+            "name": "María Camila",
+            "role": "Dueña de línea corporal",
+            "quote": "No soy experta en el tema y he recibido un acompañamiento constante en cada requerimiento, todo lo pregunto y siempre recibo una respuesta y guía.",
+            "rating": "5"
+          }
+        },
+        "testimonial_GkpAtq": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "logo": "shopify://shop_images/BASE_REPARADORA_04.jpg",
+            "name": "María Camila",
+            "role": "Fundadora de Lumière",
+            "quote": "Excelente acompañamiento. Logré desarrollar mi marca de esmaltes con la calidad exacta que buscaba. ¡El registro sanitario fue rápido y el equipo me asesoró en todo momento!",
+            "rating": "5"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_m4tYEP",
+        "testimonial_TJqxXa",
+        "testimonial_GkpAtq"
+      ],
+      "settings": {
+        "eyebrow": "Marcas creadas en Utopick Lab",
+        "title": "Que nos hace Diferentes",
+        "text": "Especialización en la industria de las uñas \n<br>Desarrollo personalizado según tu idea y objetivos \n<br>Acompañamiento integral de principio a fin \n<br>Gestión del trámite INVIMA \n<br>Producción con altos estándares de calidad \n<br>Experiencia comprobada con más de 50 marcas desarrolladas",
+        "apps_script_url": "https://script.google.com/macros/s/AKfycbyK_pso2FVx3wibSTcl9RvzGsC1mGVpL5zFwbqrvDjZ3uL6AkB3wPlniI5pU4Yolmr7_w/exec"
+      }
+    },
+    "footer": {
+      "type": "utopick-footer",
+      "blocks": {
+        "menu_manual_JaQPtH": {
+          "type": "menu_manual",
+          "settings": {
+            "title": "Laboratorio",
+            "link_1_text": "Nosotros",
+            "link_1_url": "#historia",
+            "link_2_text": "Proceso",
+            "link_2_url": "#proceso",
+            "link_3_text": "",
+            "link_3_url": "",
+            "link_4_text": "",
+            "link_4_url": ""
+          }
+        },
+        "menu_manual_VAdCzw": {
+          "type": "menu_manual",
+          "settings": {
+            "title": "Categorias",
+            "link_1_text": "Nail care",
+            "link_1_url": "#productos",
+            "link_2_text": "Body Care",
+            "link_2_url": "#productos",
+            "link_3_text": "",
+            "link_3_url": "",
+            "link_4_text": "",
+            "link_4_url": ""
+          }
+        },
+        "menu_manual_RN9eT7": {
+          "type": "menu_manual",
+          "settings": {
+            "title": "Contácto",
+            "link_1_text": "comercial3@utopick.co",
+            "link_1_url": "mailto:comercial3@utopick.co",
+            "link_2_text": "+57 324 593 8866",
+            "link_2_url": "https://wa.me/573245938866?text=Hola,%20quiero%20cotizar%20mi%20marca%20con%20Utopick%20Lab",
+            "link_3_text": "",
+            "link_3_url": "",
+            "link_4_text": "",
+            "link_4_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "menu_manual_JaQPtH",
+        "menu_manual_VAdCzw",
+        "menu_manual_RN9eT7"
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/02_HOR.png",
+        "tagline": "Laboratorio especializado en la maquila de productos cosméticos para el cuidado y maquillaje de uñas.",
+        "instagram": "https://www.instagram.com/u_topick.lab/",
+        "facebook": "https://www.facebook.com/utopickcolombia",
+        "tiktok": "https://www.tiktok.com/es-419/"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "history",
+    "utopick_process_pAJmy4",
+    "clients",
+    "products",
+    "brands",
+    "footer"
+  ]
+}

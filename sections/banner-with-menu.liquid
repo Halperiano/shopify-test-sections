@@ -1,0 +1,722 @@
+{% comment %}
+  sections/banner-with-menu.liquid
+  --------------------------------
+  Section: Banner con menú izquierdo fijo + slides de “producto”
+  – Menú izquierdo (logo + lista de enlaces) estático, configurable.
+  – Cada “slide” es un bloque: imagen de fondo, breadcrumb, título, precio,
+    descripción, botón y contador de slide.
+  – Animaciones CSS: fade + desplazamiento suave al cambiar slide.
+  – Controles de navegación (prev/next) y contador “01 / N” en columna derecha.
+  – Totalmente responsive: se apila vertical en móviles.
+{% endcomment %}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+<style>
+{{id}}
+{
+    width: 100%;
+} 
+</style>
+
+<div id="banner-menu-{{ section.id }}" class="banner-menu-slider">
+  <!-- ─────────────────────────────────────────
+       COLUMNA IZQUIERDA: Logo + Menú vertical
+       ───────────────────────────────────────── -->
+  <div class="banner-menu-slider__left">
+    {% if section.settings.logo_image %}
+      <div class="menu-logo">
+        <img 
+          src="{{ section.settings.logo_image | image_url: width: 300 }}" 
+          alt="{{ section.settings.logo_alt_text }}"
+        />
+      </div>
+    {% endif %}
+
+    {% if section.settings.menu_heading %}
+      <p class="menu-heading">{{ section.settings.menu_heading }}</p>
+    {% endif %}
+
+    <nav class="menu-items">
+      {% for block in section.blocks %}
+        {% if block.type == 'menu_item' %}
+          <a 
+            href="{{ block.settings.menu_link }}" 
+            class="menu-item"
+          >
+            {{ block.settings.menu_label }}
+          </a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+
+    {% if section.settings.show_social %}
+      <div class="menu-social">
+        {% if section.settings.social_facebook %}
+          <a href="{{ section.settings.social_facebook }}" target="_blank" class="social-icon">
+            <img src="{{ 'facebook-icon.svg' | asset_url }}" alt="Facebook" />
+          </a>
+        {% endif %}
+        {% if section.settings.social_instagram %}
+          <a href="{{ section.settings.social_instagram }}" target="_blank" class="social-icon">
+            <img src="{{ 'instagram-icon.svg' | asset_url }}" alt="Instagram" />
+          </a>
+        {% endif %}
+        {% if section.settings.social_linkedin %}
+          <a href="{{ section.settings.social_linkedin }}" target="_blank" class="social-icon">
+            <img src="{{ 'linkedin-icon.svg' | asset_url }}" alt="LinkedIn" />
+          </a>
+        {% endif %}
+        {% if section.settings.social_youtube %}
+          <a href="{{ section.settings.social_youtube }}" target="_blank" class="social-icon">
+            <img src="{{ 'youtube-icon.svg' | asset_url }}" alt="YouTube" />
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       COLUMNA DERECHA: Slides (imagen, texto, nav)
+       ───────────────────────────────────────── -->
+  <div class="banner-menu-slider__right">
+    {% assign total_slides = section.blocks | size %}
+    {% comment %}
+      Renderizamos cada bloque de tipo “slide” como .slide,
+      pero solo el primero debe tener la clase .slide--active.
+    {% endcomment %}
+    {% assign slide_index = 0 %}
+    {% for block in section.blocks %}
+      {% if block.type == 'slide' %}
+        <div 
+          class="slide{% if slide_index == 0 %} slide--active{% endif %}" 
+          data-index="{{ slide_index }}"
+        >
+          <!-- Contenido interno del slide con dos columnas: imagen (izq) + texto (der) -->
+          <div class="slide__content">
+            <!-- Imagen grande en el centro/derecha (columna izquierda dentro de slide) -->
+            <div class="slide__image-wrapper">
+              {% if block.settings.bg_image %}
+                <img 
+                  src="{{ block.settings.bg_image | image_url: width: 2000 }}" 
+                  alt="{{ block.settings.bg_alt_text }}" 
+                  class="slide__image"
+                />
+              {% endif %}
+            </div>
+
+            <!-- Texto del producto (columna derecha dentro de slide) -->
+            <div class="slide__text-wrapper">
+              {% comment %}
+                Breadcrumb (e.g. New Arrivals / Shirting)
+              {% endcomment %}
+              <div class="slide__breadcrumb">
+                <span class="breadcrumb-prefix">{{ block.settings.breadcrumb_prefix }}</span>
+                <span class="breadcrumb-sep">/</span>
+                <span class="breadcrumb-suffix">{{ block.settings.breadcrumb_suffix }}</span>
+              </div>
+
+              {% if block.settings.title_text %}
+                <h2 class="slide__title">{{ block.settings.title_text }}</h2>
+              {% endif %}
+
+              {% if block.settings.price_text %}
+                <p class="slide__price">{{ block.settings.price_text }}</p>
+              {% endif %}
+
+              {% if block.settings.description_text %}
+                <div class="slide__description">{{ block.settings.description_text }}</div>
+              {% endif %}
+
+              {% if block.settings.button_text and block.settings.button_link.url %}
+                <a 
+                  href="{{ block.settings.button_link.url }}" 
+                  class="slide__button"
+                >
+                  {{ block.settings.button_text }}
+                </a>
+              {% endif %}
+
+              <!-- Controles de Navegación dentro de cada slide -->
+              <div class="slide__nav">
+                <button type="button" class="slide__prev-btn">‹</button>
+                <span class="slide__counter">
+                    {%- assign variable1 = slide_index | plus: 1 -%}
+                    {% assign variable2 = variable1 |  divided_by: total_slides %}
+                  {{ '0' | variable2 }}
+                </span>
+                <button type="button" class="slide__next-btn">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% assign slide_index = slide_index | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+
+<!-- ─────────────────────────────────────────
+     ESTILOS CSS (animaciones + layout + responsivo)
+     ───────────────────────────────────────── -->
+<style>
+  /* ==========================
+     1) CONTENEDOR PRINCIPAL
+     ========================== */
+  .banner-menu-slider {
+    display: flex;
+    width: 100%;
+    height: 700px; /* altura desktop: puedes ajustar */
+    background-color: #f2f2f2;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ==========================
+     2) COLUMNA IZQUIERDA (MENÚ)
+     ========================== */
+  .banner-menu-slider__left {
+    width: 20%;
+    background-color: #fdfff5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+    box-sizing: border-box;
+    border-right: 1px solid #e0e0e0;
+  }
+
+  /* Logo */
+  .menu-logo img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 24px;
+  }
+
+  /* Título del menú (e.g. "New Arrivals") */
+  .menu-heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    color: #282828;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Lista vertical de ítems de menú */
+  .menu-items {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .menu-item {
+    font-size: 14px;
+    color: #666666;
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+  }
+  .menu-item:hover {
+    color: #282828;
+  }
+
+  /* Social icons (si se habilitan) */
+  .menu-social {
+    margin-top: auto;
+    display: flex;
+    gap: 12px;
+  }
+  .social-icon img {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* ==========================
+     3) COLUMNA DERECHA (SLIDES)
+     ========================== */
+  .banner-menu-slider__right {
+    position: relative;
+    width: 80%;
+    height: 100%;
+  }
+
+  /* Cada slide ocupa 100% de ancho/alto dentro de la columna derecha */
+  .slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    z-index: 1;
+  }
+  .slide--active {
+    opacity: 1;
+    transform: translateX(0);
+    z-index: 2;
+  }
+
+  /* Contenido interno del slide: dos columnas (imagen + texto) */
+  .slide__content {
+    display: flex;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── 3.1) Imagen grande (columna izquierda del slide) */
+  .slide__image-wrapper {
+    width: 60%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+  .slide__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ── 3.2) Texto (columna derecha del slide) */
+  .slide__text-wrapper {
+    width: 40%;
+    background-color: #fdfff5;
+    padding: 48px 32px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Breadcrumb */
+  .slide__breadcrumb {
+    font-size: 14px;
+    color: #888888;
+    margin-bottom: 8px;
+  }
+  .breadcrumb-prefix,
+  .breadcrumb-suffix {
+    font-weight: 600;
+  }
+  .breadcrumb-sep {
+    margin: 0 6px;
+  }
+
+  /* Título del producto */
+  .slide__title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #222222;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+  }
+
+  /* Precio */
+  .slide__price {
+    font-size: 20px;
+    font-weight: 600;
+    color: #444444;
+    margin: 0 0 24px 0;
+  }
+
+  /* Descripción */
+  .slide__description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555555;
+    margin-bottom: 32px;
+    flex-grow: 1;
+  }
+
+  /* Botón “Quick View” */
+  .slide__button {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 2px solid #222222;
+    background-color: transparent;
+    color: #222222;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin-bottom: 48px;
+  }
+  .slide__button:hover {
+    background-color: #222222;
+    color: #fdfff5;
+  }
+
+  /* Navegación (flechas + contador) */
+  .slide__nav {
+    display: flex;
+    align-items: center;
+    margin-top: auto;
+  }
+  .slide__prev-btn,
+  .slide__next-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background-color: transparent;
+    font-size: 24px;
+    color: #222222;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  .slide__prev-btn:hover,
+  .slide__next-btn:hover {
+    color: #282828;
+    transform: scale(1.1);
+  }
+  .slide__counter {
+    font-size: 18px;
+    font-weight: 600;
+    color: #cccccc;
+    margin: 0 16px;
+  }
+
+  /* ==========================
+     4) RESPONSIVE: TABLET (≤ 1024px)
+     ========================== */
+  @media screen and (max-width: 1024px) {
+    .banner-menu-slider {
+      height: 600px;
+    }
+    .banner-menu-slider__left {
+      width: 24%;
+      padding: 24px 16px;
+    }
+    .banner-menu-slider__right {
+      width: 76%;
+    }
+    .slide__image-wrapper {
+      width: 58%;
+    }
+    .slide__text-wrapper {
+      width: 42%;
+      padding: 32px 24px;
+    }
+    .slide__title {
+      font-size: 32px;
+    }
+    .slide__price {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .slide__description {
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    .slide__button {
+      padding: 10px 24px;
+      font-size: 13px;
+      margin-bottom: 36px;
+    }
+    .slide__counter {
+      font-size: 16px;
+      margin: 0 12px;
+    }
+    .slide__prev-btn,
+    .slide__next-btn {
+      font-size: 22px;
+    }
+  }
+
+  /* ==========================
+     5) RESPONSIVE: MÓVIL (≤ 767px)
+     ========================== */
+  @media screen and (max-width: 767px) {
+    .banner-menu-slider {
+      flex-direction: column;
+      height: auto;
+    }
+    .banner-menu-slider__left {
+      width: 100%;
+      padding: 24px 16px;
+      border-right: none;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .banner-menu-slider__right {
+      width: 100%;
+      height: auto;
+    }
+    .slide {
+      position: relative;
+      transform: translateX(0);
+      opacity: 1;
+      transition: none;
+      height: auto;
+      margin-bottom: 40px;
+    }
+    .slide__content {
+      flex-direction: column;
+      height: auto;
+    }
+    .slide__image-wrapper {
+      width: 100%;
+      height: 300px;
+    }
+    .slide__image {
+      object-fit: cover;
+    }
+    .slide__text-wrapper {
+      width: 100%;
+      padding: 24px 16px;
+    }
+    .slide__title {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .slide__price {
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+    .slide__description {
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    .slide__button {
+      padding: 10px 20px;
+      font-size: 13px;
+      margin-bottom: 32px;
+    }
+    .slide__nav {
+      justify-content: center;
+    }
+    .slide__counter {
+      font-size: 14px;
+      margin: 0 10px;
+    }
+    .slide__prev-btn,
+    .slide__next-btn {
+      font-size: 20px;
+    }
+  }
+</style>
+
+
+<!-- ─────────────────────────────────────────
+     JAVASCRIPT: LÓGICA DE NAVEGACIÓN Y ANIMACIONES
+     ───────────────────────────────────────── -->
+<script>
+  (function() {
+    document.addEventListener('DOMContentLoaded', function() {
+      var sectionId = '{{ section.id }}';
+      var container = document.getElementById('banner-menu-' + sectionId);
+      if (!container) return;
+
+      // Obtenemos nodos de slides y botones
+      var slides = container.querySelectorAll('.slide');
+      var totalSlides = slides.length;
+      if (totalSlides === 0) return;
+
+      var activeIndex = 0;
+      // Para cada slide, guardamos su contador (el span .slide__counter)
+      var counterEls = container.querySelectorAll('.slide__counter');
+
+      // Botones dentro de cada slide
+      var prevBtns = container.querySelectorAll('.slide__prev-btn');
+      var nextBtns = container.querySelectorAll('.slide__next-btn');
+
+      // Función para mostrar el slide en activeIndex
+      function showSlide(index) {
+        slides.forEach(function(slide, i) {
+          if (i === index) {
+            slide.classList.add('slide--active');
+          } else {
+            slide.classList.remove('slide--active');
+          }
+        });
+        // Actualizamos contador en el slide activo
+        counterEls.forEach(function(cntEl, i) {
+          if (i === index) {
+            cntEl.textContent = ((index + 1) < 10 ? '0' : '') + (index + 1) + ' / ' + totalSlides;
+          }
+        });
+      }
+
+      // Funciones prev/next
+      function goPrev() {
+        activeIndex = (activeIndex - 1 + totalSlides) % totalSlides;
+        showSlide(activeIndex);
+      }
+      function goNext() {
+        activeIndex = (activeIndex + 1) % totalSlides;
+        showSlide(activeIndex);
+      }
+
+      // Asignamos eventos a todos los prev/next buttons
+      prevBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          goPrev();
+        });
+      });
+      nextBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          goNext();
+        });
+      });
+
+      // Inicializamos
+      showSlide(activeIndex);
+
+      // Si quisieras autoplay, podrías descomentar:
+      /*
+      var autoplay = true;
+      var autoplayInterval = 8000; // 8 segundos
+      var autoplayTimer;
+      function startAutoplay() {
+        autoplayTimer = setInterval(goNext, autoplayInterval);
+      }
+      function stopAutoplay() {
+        clearInterval(autoplayTimer);
+      }
+      if (autoplay) {
+        startAutoplay();
+        container.addEventListener('mouseenter', stopAutoplay);
+        container.addEventListener('mouseleave', startAutoplay);
+      }
+      */
+
+    });
+  })();
+</script>
+
+
+{% schema %}
+{
+  "name": "Banner con Menú + Slides",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo (izquierda)"
+    },
+    {
+      "type": "text",
+      "id": "logo_alt_text",
+      "label": "Alt text para logo",
+      "default": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "menu_heading",
+      "label": "Título del menú (ej. “New Arrivals”)",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Mostrar iconos sociales",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "social_facebook",
+      "label": "URL Facebook"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "URL Instagram"
+    },
+    {
+      "type": "url",
+      "id": "social_linkedin",
+      "label": "URL LinkedIn"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube",
+      "label": "URL YouTube"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_item",
+      "name": "Ítem de menú (izquierda)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_label",
+          "label": "Etiqueta",
+          "default": "ALL"
+        },
+        {
+          "type": "url",
+          "id": "menu_link",
+          "label": "Enlace",
+          "default": "/"
+        }
+      ]
+    },
+    {
+      "type": "slide",
+      "name": "Slide (producto/destino)",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "bg_image",
+          "label": "Imagen de fondo (centro/izq)"
+        },
+        {
+          "type": "text",
+          "id": "bg_alt_text",
+          "label": "Alt text de la imagen de fondo",
+          "default": "Imagen del producto"
+        },
+        {
+          "type": "text",
+          "id": "breadcrumb_prefix",
+          "label": "Breadcrumb (parte izquierda, ej. “New Arrivals”)",
+          "default": "New Arrivals"
+        },
+        {
+          "type": "text",
+          "id": "breadcrumb_suffix",
+          "label": "Breadcrumb (parte derecha, ej. “Shirting”)",
+          "default": "Shirting"
+        },
+        {
+          "type": "text",
+          "id": "title_text",
+          "label": "Título del producto",
+          "default": "Dragonfly of Tama"
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Precio (ej. “€87.93 EUR”)",
+          "default": "€87.93 EUR"
+        },
+        {
+          "type": "richtext",
+          "id": "description_text",
+          "label": "Descripción",
+          "default": "<p>Our Cuban shirt is cut in a brushed lightweight cotton for a relaxed, vacation look.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Texto del botón",
+          "default": "Quick View"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Enlace del botón",
+          "default": "/"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner con Menú + Slides",
+      "category": "Banner"
+    }
+  ]
+}
+{% endschema %} 

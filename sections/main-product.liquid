@@ -1,0 +1,153 @@
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+{% for block in section.blocks %}
+    {% case block.type %}   
+        {% when "gallery-slider" %}
+            {% render 'product-gallery', id:id,set:set %}
+            <style>
+            {{id}}
+            {     
+                display: flex;
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                align-items: flex-start;
+                flex-direction: row-reverse;
+                padding-right: 0%;
+            }           
+            </style>
+        {% when "product-form" %}
+            {%- render 'product-form', id:id,set:set -%}  
+            {%- render 'json-ld-product' -%}           
+    {% endcase %}    
+{% endfor %} 
+
+<style>
+{{id}}
+{
+    width: {{set["width-section"]}};
+    height: {{set["height-section"]}};    
+    border-top-left-radius:{{set["border-top-left"]}};
+    border-top-right-radius:{{set["border-top-right"]}};
+    border-bottom-left-radius:{{set["border-bottom-left"]}};
+    border-bottom-right-radius:{{set["border-bottom-right"]}}; 
+    {% if set["background-color"] != blank %} background-color:{{set["background-color"]}}; {%- endif -%} 
+}    
+{{id}} .main-product
+{
+    max-width: 1200px;
+    margin: 60px auto 0;
+    padding: 33px 0;
+    display: flex;
+    position: relative;
+}
+@media screen and (max-width: 778px)  
+{
+    {{id}}
+    {
+        width: {{set["width-section-mobile"]}};
+    }
+}  
+</style>
+{% schema %}
+{
+    "name":"Main product",
+    "class": "main-product",
+    "tag":"section",
+    "settings":
+    [
+        {
+            "type": "text",
+            "id": "text-button",
+            "label":"Text button",
+            "default":"Añadir al Carrito"
+        },                       
+        {
+            "type": "header",
+            "content": "⭐ Section configuration"
+        },                                                         
+        {
+            "type": "text",
+            "id": "width-section",
+            "label": "Width section",
+            "default": "50%"
+        },  
+        {
+            "type": "text",
+            "id": "width-section-mobile",
+            "label": "Width section (mobile)",
+            "default": "100%"
+        },         
+        {
+            "type": "text",
+            "id": "height-section",
+            "label": "Height section",
+            "default": "auto"
+        },
+        {
+            "type": "header",
+            "content": "⭐ Background configuration"
+        },        		
+        {
+            "type": "color",
+            "id": "background-color",
+            "label": "Background color",
+            "default": "transparent" 
+        },        
+        {
+            "type": "header",
+            "content": "⭐ Border configuration"
+        },        
+        {
+            "type": "text",
+            "id": "border-top-left",
+            "label": "Border top left",
+            "default": "0px"
+        },        
+        {
+            "type": "text",
+            "id": "border-top-right",
+            "label": "Border top right",
+            "default": "0px"
+        } ,        
+        {
+            "type": "text",
+            "id": "border-bottom-left",
+            "label": "Border bottom left",
+            "default": "0px"
+        } ,        
+        {
+            "type": "text",
+            "id": "border-bottom-right",
+            "label": "Border bottom right",
+            "default": "0px"
+        },        
+        {
+            "type": "header",
+            "content": "⭐ Spacing configuration"
+        }        
+    ],
+    "blocks":
+    [       
+        {
+            "name":"Gallery Slider",
+            "type":"gallery-slider",
+            "settings":
+            [
+                            
+            ]            
+        },
+        {
+            "name":"Product form",
+            "type":"product-form",
+            "settings":[]            
+        }        
+    ],    
+    "presets":
+    [
+        {
+            "name":"Main product"
+        }    
+    ]
+}
+{% endschema %}

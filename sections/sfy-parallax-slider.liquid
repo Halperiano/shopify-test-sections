@@ -1,0 +1,286 @@
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+
+<!-- Splide CSS (Puedes mover esto a tu theme.liquid si ya lo usas) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+<!-- Tu CSS (Una vez compilado) -->
+{{ 'sfy-parallax-slider.min.css' | asset_url | stylesheet_tag }}
+
+<div class="utopick-slider-section" 
+     data-autoplay="{{ set.autoplay }}" 
+     data-interval="{{ set.interval | times: 1000 }}"
+     data-arrows="{{ set.show_arrows }}"
+     data-dots="{{ set.show_dots }}">
+  
+  <section class="splide utopick-slider" aria-label="Utopick Hero Slider">
+    <div class="splide__track">
+      <ul class="splide__list">
+        
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          
+          <li class="splide__slide utopick-slide" {{ block.shopify_attributes }} style="background-color: {{ b.bg_color }};">
+            
+            {%- if b.bg_image != blank -%}
+              <div class="utopick-slide__bg-image">
+                <img src="{{ b.bg_image | image_url: width: 2000 }}" alt="Background" loading="lazy">
+              </div>
+            {%- endif -%}
+
+            <div class="utopick-slide__container">
+              
+              <!-- COLUMNA IZQUIERDA -->
+              <div class="utopick-slide__col utopick-slide__col--left">
+                {%- if b.left_floating_image != blank -%}
+                  <div class="utopick-slide__floating utopick-slide__floating--left" 
+                       data-parallax-item data-mouse-speed="1.2">
+                    <img src="{{ b.left_floating_image | image_url: width: 600 }}" alt="Floating Left" loading="lazy">
+                  </div>
+                {%- endif -%}
+                
+                {%- if b.left_html != blank -%}
+                  <div class="utopick-slide__text-content utopick-slide__text-content--left">
+                    {{ b.left_html }}
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <!-- COLUMNA CENTRAL -->
+              <div class="utopick-slide__col utopick-slide__col--center">
+                {%- if b.center_bg_graphic != blank -%}
+                  <div class="utopick-slide__center-bg" data-parallax-item data-mouse-speed="0.5">
+                     <img src="{{ b.center_bg_graphic | image_url: width: 800 }}" alt="Center Graphic" loading="lazy">
+                  </div>
+                {%- endif -%}
+                
+                {%- if b.center_image != blank -%}
+                  <div class="utopick-slide__main-image-wrapper" data-parallax-item data-mouse-speed="1.8">
+                    <img src="{{ b.center_image | image_url: width: 800 }}" alt="Main Product" loading="eager" fetchpriority="high" class="utopick-slide__main-image">
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <!-- COLUMNA DERECHA -->
+              <div class="utopick-slide__col utopick-slide__col--right">
+                {%- if b.right_html != blank -%}
+                  <div class="utopick-slide__text-content utopick-slide__text-content--right">
+                    {{ b.right_html }}
+                  </div>
+                {%- endif -%}
+              </div>
+
+            </div>
+
+            <!-- TEXTO INFERIOR (Opcional por slide) -->
+            {%- if b.bottom_text != blank -%}
+              <div class="utopick-slide__bottom-bar">
+                <p>{{ b.bottom_text }}</p>
+              </div>
+            {%- endif -%}
+
+          </li>
+        {%- endfor -%}
+        
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- Splide JS -->
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js" defer></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const sectionEl = document.querySelector('{{ id }} .utopick-slider-section');
+  if (!sectionEl) return;
+
+  const sliderEl = sectionEl.querySelector('.splide');
+  
+  // Configuración del Slider
+  const splide = new Splide(sliderEl, {
+    type: 'loop',
+    perPage: 1,
+    autoplay: sectionEl.dataset.autoplay === 'true',
+    interval: parseInt(sectionEl.dataset.interval),
+    arrows: sectionEl.dataset.arrows === 'true',
+    pagination: sectionEl.dataset.dots === 'true',
+    pauseOnHover: true,
+    speed: 800,
+    easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+  }).mount();
+
+  // --- LÓGICA DE PARALLAX (Solo para el slide activo) ---
+  let mouseX = 0; let mouseY = 0;
+  let currentMouseX = 0; let currentMouseY = 0;
+  let isHovering = false;
+
+  sliderEl.addEventListener('mousemove', function(e) {
+    isHovering = true;
+    const rect = sliderEl.getBoundingClientRect();
+    // Centro del slider = 0,0
+    mouseX = (e.clientX - rect.left - rect.width / 2) * 0.05;
+    mouseY = (e.clientY - rect.top - rect.height / 2) * 0.05;
+  });
+
+  sliderEl.addEventListener('mouseleave', function() {
+    isHovering = false;
+    mouseX = 0; mouseY = 0; // Vuelve al centro suavemente
+  });
+
+  function animateParallax() {
+    currentMouseX += (mouseX - currentMouseX) * 0.08; // Suavizado
+    currentMouseY += (mouseY - currentMouseY) * 0.08;
+
+    // Solo animar elementos dentro del slide activo para rendimiento
+    const activeSlide = sliderEl.querySelector('.splide__slide.is-active');
+    if (activeSlide) {
+      const items = activeSlide.querySelectorAll('[data-parallax-item]');
+      items.forEach(item => {
+        const speed = parseFloat(item.getAttribute('data-mouse-speed')) || 1;
+        const x = currentMouseX * speed;
+        const y = currentMouseY * speed;
+        
+        // Mantenemos el centrado (-50%) que tienen por CSS y le sumamos el movimiento
+        item.style.transform = `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), 0)`;
+      });
+    }
+
+    requestAnimationFrame(animateParallax);
+  }
+
+  // Resetear posiciones cuando cambia el slide
+  splide.on('move', function () {
+    const allItems = sliderEl.querySelectorAll('[data-parallax-item]');
+    allItems.forEach(item => {
+      item.style.transform = `translate3d(-50%, -50%, 0)`;
+    });
+  });
+
+  requestAnimationFrame(animateParallax);
+});
+</script>
+
+{% schema %}
+{
+  "name": "Parallax Slider",
+  "tag": "section",
+  "class": "section-utopick-parallax-slider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Configuración del Carrusel"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-reproducir",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Tiempo entre slides",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Mostrar Flechas",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Mostrar Puntos de Navegación",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Fondo del Slide"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Color de Fondo",
+          "default": "#8B1B3B"
+        },
+        {
+          "type": "image_picker",
+          "id": "bg_image",
+          "label": "Imagen de Fondo (Opcional, cubre el color)"
+        },
+        {
+          "type": "header",
+          "content": "Columna Izquierda"
+        },
+        {
+          "type": "html",
+          "id": "left_html",
+          "label": "Contenido HTML Izquierdo",
+          "info": "Usa <h1>, <span class='font-script'> para fuentes cursivas, etc.",
+          "default": "<h1 class='title-mix'><span class='font-bold-condensed'>NUEVO</span><br><span class='font-script'>Aroma</span></h1>"
+        },
+        {
+          "type": "image_picker",
+          "id": "left_floating_image",
+          "label": "Imagen Flotante (ej. Mano con estropajo)"
+        },
+        {
+          "type": "header",
+          "content": "Columna Central"
+        },
+        {
+          "type": "image_picker",
+          "id": "center_bg_graphic",
+          "label": "Gráfico de Fondo (ej. Estrella del Glow)"
+        },
+        {
+          "type": "image_picker",
+          "id": "center_image",
+          "label": "Imagen del Producto Principal"
+        },
+        {
+          "type": "header",
+          "content": "Columna Derecha"
+        },
+        {
+          "type": "html",
+          "id": "right_html",
+          "label": "Contenido HTML Derecho",
+          "default": "<h2 class='title-mix'><span class='font-bold-condensed'>MISMO</span> <span class='font-script'>amor</span><br><span class='font-bold-condensed'>POR TUS</span> <span class='font-script'>pies</span></h2>"
+        },
+        {
+          "type": "header",
+          "content": "Barra Inferior"
+        },
+        {
+          "type": "text",
+          "id": "bottom_text",
+          "label": "Texto Inferior",
+          "default": "UNA EXPERIENCIA EXFOLIANTE QUE TUS PIES VAN A QUERER REPETIR. AHORA EN FRUTOS ROJOS"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Parallax Slider",
+      "blocks": [
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

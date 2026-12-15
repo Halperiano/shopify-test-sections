@@ -1,0 +1,493 @@
+.menu {
+    width: 100%;
+    height: 60px;    
+    max-width: var(--global-max-width);
+    padding: 0 var(--global-space);
+    margin: 0 auto;
+
+    @media(max-width: 768px) {
+        font-size: 12px;
+    }    
+
+    .window-black {
+        cursor: pointer;
+        display: none;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.4);
+        left: 0;
+        top: 0;
+        z-index: 1;
+        &.opened {
+            display: flex;            
+        }
+    }
+
+    .menu-mobile {
+        display: none;    
+        li {
+            padding: 0;
+        }           
+        @media(max-width: 768px) {
+            display: flex;          
+        }
+        svg {
+            width: 25px;
+            height: 25px;
+            fill: white;
+        }
+    }  
+
+    .menu-options {
+        @media(max-width: 768px) {
+            left: -100vw;
+            top: 0;
+            display: none;
+            position: fixed;
+            background: white;
+            height: 100vh;
+            width: 200px;
+            align-items: flex-start;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            padding: 80px 16px;  
+            transition: left 0.6s; 
+            li {
+                margin-top: 20px;
+                width: 100%;
+            }         
+        }        
+    }    
+
+    nav {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;   
+        ul {
+            z-index: 2;
+            position: relative;
+        }   
+        &.opened {
+            .menu-options {
+                display: flex;
+                left: 0;
+                transition: left 0.6s; 
+                z-index: 999;
+            }
+        }
+    }
+
+    .logo {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        font-weight: 300;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        z-index: 1;
+        width: 80px;
+        max-height: 60px;
+        overflow: hidden;                        
+        img {
+            width: 40px;
+            height: auto;         
+        }
+        @media(max-width: 768px) {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: auto;
+            max-width: 150px;
+            justify-content: center;
+            z-index: 0;           
+        }            
+    }
+
+    ul {
+        list-style: none;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 20px;
+        li > ul {
+            display: none;
+        }
+    }
+    .custom-icons 
+    {
+        list-style: none;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: nowrap;  
+        gap: 20px;        
+        a
+        {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-content: center;
+            justify-content: center;
+        }
+        svg {
+            width: 25px;
+            height: 25px;
+            fill: black;
+            @media (max-width: 768px) 
+            {
+                width: 21px;
+                height: 21px;
+            }            
+        }
+        li {
+            padding: 0;              
+        }                       
+        .famicodes-search
+        {
+            &.search-installed 
+            {
+                opacity: 1;
+            }
+            svg
+            {
+                width: 22px;
+                height: 22px;
+                @media (max-width: 768px) 
+                {
+                    width: 19px;
+                    height: 19px;
+                }
+            }
+        }              
+    }     
+
+    /* ========================================= */
+    /* ESTILOS DEL MEGA MENÚ CON MATERIAL REVEAL */
+    /* ========================================= */
+    .fami-mega-wrapper {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        z-index: 1000;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        padding: 50px 0;
+        
+        clip-path: circle(0px at var(--origin-x, 50%) var(--origin-y, 0%));
+        transition: clip-path 0.7s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.5s ease;
+        opacity: 0;
+        pointer-events: none;
+
+        &.is-active {
+            clip-path: circle(150% at var(--origin-x, 50%) var(--origin-y, 0%));
+            opacity: 1;
+            pointer-events: auto; 
+        }
+    }
+
+    .fami-mega-close-mobile {
+        display: none;
+    }
+
+
+.fami-mega-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        max-width: var(--global-max-width);
+        margin: 0 auto;
+        padding: 0 var(--global-space);
+        gap: 40px; /* Reducimos el gap de 60px a 40px para dar más espacio horizontal a las imágenes */
+    }
+
+    /* Columna Lista (Categorías) */
+    .fami-mega-col-links {
+        flex: 0 0 200px; /* Le damos un ancho fijo para que no le robe espacio a la fila de 6 imágenes */
+        
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: 25px; 
+            align-items: flex-start;
+        }
+
+        li {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        a {
+            color: #282828;
+            font-size: 14px;
+            text-transform: capitalize;
+            transition: color 0.3s;
+            &:hover {
+                color: #ff595a;
+            }
+        }
+    }
+
+    /* Contenedor de las N imágenes promocionales */
+    .fami-mega-promos-wrapper {
+        display: flex;
+        gap: 15px; /* Gap más pequeño (15px) para que quepan 6 cómodamente */
+        flex: 1; /* Toma todo el resto del espacio disponible */
+        justify-content: flex-start;
+        flex-wrap: nowrap; /* CRÍTICO: Fuerza a que todas se mantengan en una sola línea en desktop */
+    }
+
+    .fami-mega-promo {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0; /* Hace que todas las tarjetas se repartan el espacio disponible exactamente por igual */
+        min-width: 0; /* CRÍTICO: Evita que el contenedor se rompa al forzar la línea de 6 elementos */
+        max-width: 240px; /* Un tope para que, si el cliente solo sube 2 imágenes, no se vean gigantescas */
+        
+        a {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 4 / 5; /* Cambiamos el 'height: 320px' por una proporción. Así, si se encogen al ser 6, mantienen su forma estética (similar a tu imagen de referencia) */
+            object-fit: cover;
+            border-radius: 8px; 
+            transition: transform 0.4s ease;
+        }
+        
+        a:hover img {
+            transform: scale(1.03);
+        }
+
+        .fami-mega-promo-text {
+            font-size: 12px;
+            color: #282828;
+            width: 100%;
+            text-align: center;            
+        }
+    }
+        /* --- SKELETON HOLOGRAMA --- */
+        .fami-skeleton-hologram {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #f4f4f4 25%, #e8e8e8 50%, #f4f4f4 75%);
+            background-size: 200% 100%;
+            animation: hologramShimmer 1.5s infinite linear;
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.5); /* Toque holográfico */
+        }
+
+        @keyframes hologramShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Transición suave cuando la imagen real reemplaza al skeleton */
+        .fami-mega-promo img.fami-image-loaded {
+            animation: hologramFadeIn 0.5s ease forwards;
+        }
+
+        @keyframes hologramFadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    /* === RESPONSIVE MOBILE UX (Swipe Horizontal) === */
+    @media (max-width: 768px) {
+        .fami-mega-wrapper {
+            position: fixed;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 60px 20px 40px 20px;
+        }
+
+        .fami-mega-close-mobile {
+            display: block;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #282828;
+        }
+
+        .fami-mega-container {
+            flex-direction: column;
+            gap: 40px;
+            padding: 0;
+        }
+
+        .fami-mega-col-links {
+            max-width: 100%;
+        }
+
+        .fami-mega-promos-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            justify-content: flex-start;
+            padding-bottom: 20px;
+            scroll-snap-type: x mandatory;
+            flex-wrap: nowrap; /* Fuerza scroll horizontal en mobile */
+            
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        .fami-mega-promo {
+            flex: 0 0 80%; 
+            max-width: none;
+            scroll-snap-align: center;
+            
+            img {
+                height: 300px;
+            }
+        }
+    }
+}
+/* ========================================= */
+    /* BUSCADOR MATERIAL REVEAL                  */
+    /* ========================================= */
+    .famicodes-search-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #ffffff;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 var(--global-space, 20px);
+        
+        /* Animación con inicio dinámico */
+        clip-path: circle(0px at var(--search-origin-x, 90%) var(--search-origin-y, 50%));
+        transition: clip-path 0.6s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.4s ease;
+        opacity: 0;
+        pointer-events: none;
+
+        &.is-active {
+            clip-path: circle(150% at var(--search-origin-x, 90%) var(--search-origin-y, 50%));
+            opacity: 1;
+            pointer-events: auto;
+            @media (max-width: 768px) 
+            {
+                clip-path: circle(250% at var(--search-origin-x, 90%) var(--search-origin-y, 50%));   
+            }
+        }
+
+        form {
+            display: flex;
+            flex: 1;
+            height: 100%;
+            align-items: center;
+            gap: 15px;
+            margin-right: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: transparent;
+            color: #282828;
+            &::placeholder {
+                color: #888;
+            }
+        }
+
+        .search-submit, .search-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+        }
+    }
+/* --- ESTILOS PREDICTIVE SEARCH --- */
+        .famicodes-predictive-results {
+            position: absolute;
+            top: 100%; /* Se posiciona justo debajo del buscador (que mide 60px) */
+            left: 0;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-top: 1px solid #f0f0f0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            max-height: 75vh;
+            overflow-y: auto;
+            z-index: 999;
+
+            &.is-active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .predictive-results-inner {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr); /* 4 columnas por defecto en desktop */
+                gap: 20px;
+                padding: 30px var(--global-space, 20px);
+                max-width: var(--global-max-width);
+                margin: 0 auto;
+                
+                /* Mensajes de carga/vacío */
+                .predictive-msg {
+                    grid-column: 1 / -1;
+                    text-align: center;
+                    color: #777;
+                    padding: 20px 0;
+                }
+            }
+
+            .predictive-view-all {
+                display: block;
+                text-align: center;
+                padding: 15px;
+                background: #f9f9f9;
+                color: #282828;
+                font-weight: 600;
+                text-decoration: none;
+                text-transform: uppercase;
+                font-size: 13px;
+                transition: background 0.3s;
+                
+                &:hover {
+                    background: #f0f0f0;
+                    color: #ff595a;
+                }
+            }
+
+            @media (max-width: 1024px) {
+                .predictive-results-inner { grid-template-columns: repeat(3, 1fr); }
+            }
+            @media (max-width: 768px) {
+                .predictive-results-inner { 
+                    grid-template-columns: repeat(2, 1fr); 
+                    gap: 10px; 
+                    padding: 20px 12px; 
+                }
+            }
+        }    

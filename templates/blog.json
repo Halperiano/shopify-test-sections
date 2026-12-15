@@ -1,0 +1,46 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main_blog_tTfNAH": {
+      "type": "main-blog",
+      "name": "Main blog Utopick",
+      "settings": {
+        "btn_text": "Leer más"
+      }
+    },
+    "separator_4mpt8M": {
+      "type": "separator",
+      "name": "Separator",
+      "settings": {
+        "wave": false,
+        "width-section": "100%",
+        "height-section": "50px",
+        "background-color": "transparent",
+        "margin-top": "0px",
+        "mobile-margin-top": "0px",
+        "margin-bottom": "0px",
+        "mobile-margin-bottom": "0px",
+        "margin-right": "0px",
+        "mobile-margin-right": "0px",
+        "margin-left": "0px",
+        "mobile-margin-left": "0px",
+        "border-top-left": "0px",
+        "border-top-right": "0px",
+        "border-bottom-left": "0px",
+        "border-bottom-right": "0px"
+      }
+    }
+  },
+  "order": [
+    "main_blog_tTfNAH",
+    "separator_4mpt8M"
+  ]
+}

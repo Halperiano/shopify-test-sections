@@ -1,0 +1,541 @@
+{{ 'section-sectionfy-steps.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+
+{%- for block in section.blocks -%}
+    {%- case block.type -%}
+        {%- when "image" -%}      
+        <style>
+                {{id}}::after
+                {
+                    background-image: url('{{block.settings["background"] |  image_url: width: block.settings["width"]  }}');    
+                    background-color: {{block.settings["background-color"]}};   
+                    opacity: 0.{{block.settings["background-color-opacity"]}};
+                }               
+        </style>
+        {%- when "text" -%}            
+            <div class="sfy-text" id="{{block.id}}">{{block.settings["text"]}}</div><script> window.addEventListener('DOMContentLoaded',() => { let id="#{{block.id}}"; let section=document.querySelector(id); let config={ h1:`{{block.settings["h1"]}}`, h2:`{{block.settings["h2"]}}`, h3:`{{block.settings["h3"]}}`, p:`{{block.settings["p"]}}`, }; let style=document.createElement("style"); let html=""; for(let i in config){ if(config[i] != "transparent" && config[i] != "rgba(0,0,0,0)"){ html+=`${id} ${i}{ color: ${config[i]} }`;}} style.innerHTML=html; section.append(style); }) </script>
+            <style>
+                #{{block.id}}
+                {
+                    width:{{block.settings["width"]}};
+                    max-width:{{block.settings["max-width"]}};                                        
+                    height:{{block.settings["height"]}};
+                    text-align:{{block.settings["text-align"]}};
+                    margin:{{block.settings["margin"]}};
+                    padding:{{block.settings["padding"]}};
+                }
+                #{{block.id}} h1{ font-size: {{block.settings["h1-size"]}};}
+                #{{block.id}} h2{ font-size: {{block.settings["h2-size"]}};}
+                #{{block.id}} h3{ font-size: {{block.settings["h3-size"]}};}
+                #{{block.id}} p{ font-size: {{block.settings["p-size"]}};}
+                
+            </style>
+    {%- endcase -%}      
+{%- endfor -%}
+<div class="sfy-steps">
+{%- assign step = 1 -%}
+{%- for block in section.blocks -%}
+    {%- case block.type -%}
+        {%- when "step" -%}            
+        <div class="sfy-step">
+            <div class="sfy-circle">{{step}}</div>
+            <strong>{{block.settings["title"]}}</strong>
+            <div>{{block.settings["description"]}}</div>
+        </div>
+        {%- assign step = step |  plus: 1 -%}
+    {%- endcase -%}     
+{%- endfor -%}
+</div> 
+<style>
+{{id}}
+{
+    color:{{set["color"]}};
+    background:{{set["background"]}};
+    margin:{{set["margin"]}};
+    padding:{{set["padding"]}};
+
+    display:{{set["display"]}};
+    flex-wrap: {{set["flex-wrap"]}};
+    justify-content:{{set["justify-content"]}};
+    align-items:{{set["align-items"]}};
+    align-content:{{set["align-content"]}};
+    flex-direction:{{set["flex-direction"]}};
+}
+{{id}} .sfy-step strong
+{
+    color:{{set["title-step"]}};
+}
+{{id}}  .sfy-circle
+{
+    border: solid 4px {{set["title-step"]}};
+    color: {{set["title-step"]}};    
+}
+@media screen and (max-width: 768px)
+{
+    {{id}}
+    {
+        padding:{{set["padding-mobile"]}}; 
+        margin:{{set["margin-mobile"]}};
+    }    
+}
+</style>
+
+{%- schema -%}
+{
+	"name":"⭐Sectionfy Steps",
+	"class": "sectionfy-steps",
+    "tag":"section",
+	"settings":
+	[
+		{
+			"type": "header",
+			"content": "Style Configuration"
+		},	
+        {
+            "type": "paragraph",
+            "content": "Sectionfy allows you to customize the overall styles in each section right here"
+        },   
+		{
+			"type": "header",
+			"content": "📌Color configuration"
+		},	            
+        {
+            "type": "color",
+            "id": "title-step",
+            "label": "Title step color",
+            "default": "#ffbe4e"
+        },                  
+        {
+            "type": "color",
+            "id": "color",
+            "label": "Text color",
+            "default": "#282828"
+        },      
+        {
+            "type": "color_background",
+            "id": "background",
+            "label": "Background"
+        },
+		{
+			"type": "header",
+			"content": "📌 Padding & Margin"
+		},	        
+        {
+            "type": "text",
+            "id": "padding",
+            "label": "Padding",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "100px 50px 100px 50px"
+        },	   
+        {
+            "type": "text",
+            "id": "padding-mobile",
+            "label": "Padding ( mobile )",
+            "default": "0px 16px 0px 16px"
+        },	             
+        {
+            "type": "text",
+            "id": "margin",
+            "label": "Margin",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "0 auto 0 auto"
+        },
+        {
+            "type": "text", 
+            "id": "margin-mobile",
+            "label": "Margin ( mobile )",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "0 auto 0 auto"
+        },       
+		{
+			"type": "header",
+			"content": "📌 Display configuration" 
+		},        
+		{
+			"type": "select",
+			"id": "display",
+			"label":"Display",
+			"default": "flex",
+			"options":
+			[
+				{
+					"label": "Flex",
+					"value": "flex"
+				},
+				{
+					"label": "Block",
+					"value": "block"
+				}
+			]
+		}, 
+		{
+			"type": "select",
+			"id": "flex-direction",
+			"label":"Flex direction",
+			"default": "column",
+			"options":
+			[
+				{
+					"label": "Column",
+					"value": "column"
+				},
+				{
+					"label": "Row",
+					"value": "row"
+				},
+				{
+					"label": "Row reverse",
+					"value": "row-reverse"
+				},
+				{
+					"label": "Column reverse",
+					"value": "column-reverse"
+				}
+			]
+		},                    
+		{
+			"type": "select",
+			"id": "flex-wrap",
+			"label":"Flex wrap",
+			"default": "wrap",
+			"options":
+			[
+				{
+					"label": "Wrap",
+					"value": "wrap"
+				},
+				{
+					"label": "Nowrap",
+					"value": "nowrap"
+				}
+			]
+		},                
+		{
+			"type": "select",
+			"id": "justify-content",
+			"label":"Justify content",
+			"default": "flex-start",
+			"options":
+			[
+				{
+					"label": "Center",
+					"value": "center"
+				},
+				{
+					"label": "Flex start",
+					"value": "flex-start"
+				},
+				{
+					"label": "Flex end",
+					"value": "flex-end"
+				},
+				{
+					"label": "Space around",
+					"value": "space-around"
+				},
+				{
+					"label": "Space between",
+					"value": "space-between"
+				},
+				{
+					"label": "Space evenly",
+					"value": "space-evenly"
+				},
+				{
+					"label": "Normal",
+					"value": "normal"
+				}
+			]
+		},      
+		{
+			"type": "select",
+			"id": "align-items",
+			"label":"Align items",
+			"default": "flex-start",
+			"options":
+			[
+				{
+					"label": "Center",
+					"value": "center"
+				},
+				{
+					"label": "Flex start",
+					"value": "flex-start"
+				},
+				{
+					"label": "Flex end",
+					"value": "flex-end"
+				},
+				{
+					"label": "Space around",
+					"value": "space-around"
+				},
+				{
+					"label": "Space between",
+					"value": "space-between"
+				},
+				{
+					"label": "Stretch",
+					"value": "stretch"
+				},                        
+				{
+					"label": "Baseline",
+					"value": "baseline"
+				},                        
+				{
+					"label": "Normal",
+					"value": "normal"
+				}
+			]
+		},      
+		{
+			"type": "select",
+			"id": "align-content",
+			"label":"Align content",
+			"default": "normal",
+			"options":
+			[
+				{
+					"label": "Center",
+					"value": "center"
+				},
+				{
+					"label": "Flex start",
+					"value": "flex-start"
+				},
+				{
+					"label": "Flex end",
+					"value": "flex-end"
+				},
+				{
+					"label": "Space around",
+					"value": "space-around"
+				},
+				{
+					"label": "Space between",
+					"value": "space-between"
+				},
+				{
+					"label": "Stretch",
+					"value": "stretch"
+				},
+				{
+					"label": "Normal",
+					"value": "normal"
+				}
+			]
+		}        
+                                           
+	],
+    "blocks":
+    [
+        {
+            "name":"📦Step",
+            "type":"step",
+            "settings":
+            [
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label":"Title",
+                    "default":"Title"
+                }, 
+                {
+                    "type": "richtext",
+                    "id": "description",
+                    "label":"Description",
+                    "default":"<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry</p>"
+                }                                              
+            ]
+        },  
+        {
+            "name":"📦 Background image",
+            "type":"image",
+            "settings":
+            [
+                {
+                    "type": "image_picker",
+                    "id": "background",
+                    "label": "Image"
+                },
+                {
+                    "type": "text",
+                    "id": "width",
+                    "label": "Width image",
+                    "default":"100",
+                    "info":"❗You should only use numbers, these measurements are in pixels",
+                },
+                {
+                    "type": "color",
+                    "id": "background-color",
+                    "label": "Background color",
+                    "default": "#282828"
+                },
+                {
+                    "type": "range",
+                    "id": "background-color-opacity",
+                    "label": "background color opacity",
+                    "default": 50,
+                    "min": 0,
+                    "max": 99,
+                    "step": 1,
+                    "unit": "%"
+                }                                                                             
+            ]
+        },                  
+        {
+            "name":"📦Text element",
+            "type":"text",
+            "settings":
+            [
+                {
+                    "type": "header",
+                    "content": "Text Configuration"
+                },                
+                {
+                    "type": "richtext",
+                    "id": "text",
+                    "label":"Custom text",
+                    "default":"<h2>Lorem Ipsum ?</h2><p>Lorem Ipsum is simply dummy text of the printing and typesetting industry</p>"
+                },                
+                {
+                    "type": "header",
+                    "content": "📌 Content size configuration"
+                },	                   
+                {
+                    "type": "paragraph",
+                    "content": "Possible values: 100%, 50%, 33.33%, auto, 100em, 100vh, 100vw, etc."
+                },                
+                {
+                    "type": "text",
+                    "id": "width",
+                    "label": "Width",
+                    "default":"100%"
+                },
+                {
+                    "type": "text",
+                    "id": "max-width",
+                    "label": "Max width",
+                    "default":"600px"
+                },                
+                {
+                    "type": "text",
+                    "id": "height",
+                    "label": "Height",
+                    "default":"auto"
+                },     
+                {
+                    "type": "select",
+                    "id": "text-align",
+                    "label":"Text align",
+                    "default": "center",
+                    "options":
+                    [
+                        {
+                            "label": "Center",
+                            "value": "center"
+                        },
+                        {
+                            "label": "Justify",
+                            "value": "justify"
+                        },
+                        {
+                            "label": "Left",
+                            "value": "left"
+                        },
+                        {
+                            "label": "Right",
+                            "value": "right"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "📌 Padding & Margin"
+                },	        
+                {
+                    "type": "text",
+                    "id": "padding",
+                    "label": "Padding",
+                    "info":"Sintaxis : Top Right Bottom Left",
+                    "default": "0 0 50px 0"
+                },	        
+                {
+                    "type": "text",
+                    "id": "margin",
+                    "label": "Margin",
+                    "info":"Sintaxis : Top Right Bottom Left",
+                    "default": "0 auto"
+                },                                                                                    
+                {
+                    "type": "header",
+                    "content": "📌Richtext configuration"
+                },	                            
+                {
+                    "type": "color",
+                    "id": "h1",
+                    "label": "Header 1 color"
+                },
+                {
+                    "type": "text",
+                    "id": "h1-size",
+                    "label": "Header 1 size",
+                    "info":"40x, 2.5em, etc",
+                    "default": "40px"
+                },                
+                {
+                    "type": "color",
+                    "id": "h2",
+                    "label": "Header 2 color"
+                },    
+                {
+                    "type": "text",
+                    "id": "h2-size",
+                    "label": "Header 2 size",
+                    "info":"40x, 2.5em, etc",
+                    "default": "30px"
+                },                             
+                {
+                    "type": "color",
+                    "id": "h3",
+                    "label": "Header 3 color"
+                },  
+                {
+                    "type": "text",
+                    "id": "h3-size",
+                    "label": "Header 3 size",
+                    "info":"40x, 2.5em, etc",
+                    "default": "25px"
+                },                               
+                {
+                    "type": "color",
+                    "id": "p",
+                    "label": "Paragraph color"
+                },
+                {
+                    "type": "text",
+                    "id": "p-size",
+                    "label": "Paragraph size",
+                    "info":"40x, 2.5em, etc",
+                    "default": "16px"
+                }                                                                                        
+            ]            
+        }
+    ],
+    "presets":
+    [
+        {
+            "name":"⭐Sectionfy Steps",
+            "blocks": 
+            [
+                { "type": "text" },
+                { "type": "step" },
+                { "type": "step" },
+                { "type": "step" }               
+            ]            
+        }                
+    ]
+}
+{%- endschema -%}

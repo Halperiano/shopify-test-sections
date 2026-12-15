@@ -1,0 +1,87 @@
+<div class="countdown-section">
+  <h2>{{ section.settings.title }}</h2>
+  <div id="countdown-timer" data-start="{{ section.settings.start_date }}" data-end="{{ section.settings.end_date }}">
+    <span id="days">00</span>d
+    <span id="hours">00</span>h
+    <span id="minutes">00</span>m
+    <span id="seconds">00</span>s
+  </div>
+</div>
+
+<style>
+  .countdown-section {
+    text-align: center;
+    padding: 2em;
+    background-color: #f9f9f9;
+  }
+  #countdown-timer {
+    font-size: 2em;
+    font-weight:900;
+    margin-top: 10px;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const countdownEl = document.getElementById('countdown-timer');
+    const startDate = new Date(countdownEl.getAttribute('data-start'));
+    const endDate = new Date(countdownEl.getAttribute('data-end'));
+
+    function updateCountdown() {
+      const now = new Date();
+
+      if (now < startDate) {
+        countdownEl.innerHTML = "La oferta aún no ha comenzado.";
+        return;
+      }
+
+      if (now > endDate) {
+        countdownEl.innerHTML = "La oferta ha terminado.";
+        return;
+      }
+
+      const distance = endDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownEl.querySelector('#days').innerText = days.toString().padStart(2, '0');
+      countdownEl.querySelector('#hours').innerText = hours.toString().padStart(2, '0');
+      countdownEl.querySelector('#minutes').innerText = minutes.toString().padStart(2, '0');
+      countdownEl.querySelector('#seconds').innerText = seconds.toString().padStart(2, '0');
+    }
+
+    updateCountdown(); // Run immediately
+    setInterval(updateCountdown, 1000); // Then update every second
+  });
+</script>
+{% schema %}
+{
+	"name": "Countdown Timer",
+	"settings": [
+		{
+			"type": "text",
+			"id": "title",
+			"label": "Título del contador",
+			"default": "¡Oferta por tiempo limitado!"
+		},
+		{
+			"type": "text",
+			"id": "start_date",
+			"label": "Fecha de inicio (format: YYYY-MM-DD)"
+		},
+		{
+			"type": "text",
+			"id": "end_date",
+			"label": "Fecha de finalización (format: YYYY-MM-DD)" 
+		}
+	],
+	"presets": [
+		{
+			"name": "Countdown Timer"
+		}
+	]
+}
+{% endschema %}

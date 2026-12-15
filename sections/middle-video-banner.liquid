@@ -1,0 +1,220 @@
+{% assign display = false %}
+
+{% if section.settings.display == "all"  %}
+	{% assign display = true %}
+{% elsif section.settings.display == "b2b" and customer.b2b? == true  %}
+	{% assign display = true %}
+{% elsif section.settings.display == "single" and customer.b2b? != true  %}			
+	{% assign display = true %}
+{% endif %}
+
+{% if display %} 
+<div class="mv-banner-wrapper">
+<div class="mv-left">
+	<video
+	class="mv-bg"
+	poster="{{ section.settings.image | img_url: 'master' }}"
+	data-src="{{ section.settings.video_url }}"
+	preload="none"
+	playsinline
+	autoplay
+	muted
+	loop></video>
+</div>
+<div class="mv-right">
+	<div class="mv-right-content">
+	<h2 class="title">{{ section.settings.title }}</h2>
+	<p class="caption">{{ section.settings.caption }}</p>
+	<a href="{{ section.settings.link }}" class="btn btn--large mv-btn">VISIT OUR COLLECTION</a>
+	</div>
+</div>
+
+</div>
+
+{%- style -%}
+
+.mv-banner-wrapper {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	position: relative;
+	background: rgba(237, 207, 186, 0.5);
+}
+
+.mv-left {
+	width: 60%;
+	height: 600px;
+	overflow: hidden;
+	box-sizing: border-box;
+	position: relative;
+}
+
+.mv-right {
+	width: 40%;
+	position: relative;
+	display: flex;
+	justify-content: flex-start;
+	padding-left: 90px;
+}
+
+.mv-right-content {
+	display: block;
+	width: 100%;
+	padding: 0;
+	max-width: 350px;
+}
+
+.mv-right h2 {
+	font-size: 85px;
+	line-height: 80px;
+	color: #191919;
+	margin-bottom: 40px;
+}
+
+.mv-right .caption {
+	font-size: 18px;
+	margin-bottom: 30px;
+}
+
+.mv-btn {
+	background: #191919;
+}
+
+.mv-btn:hover {
+	background: #fdfff5 !important;
+	color: #191919;
+}
+
+.mv-bg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+@media screen and (max-width: 992px) {
+	.mv-banner-wrapper {
+	flex-direction: column;
+	}
+
+	.mv-left {
+	width: 100%;
+	height: 400px;
+	}
+
+	.mv-right {
+	width: 100%;
+	padding-left: 0;
+	}
+
+	.mv-right-content {
+	display: block;
+	width: 100%;
+	padding: 40px 30px;
+	max-width: 100%;
+	text-align: center;
+	}
+
+	.mv-right h2 {
+	font-size: 48px;
+	line-height: 48px;
+	}
+}
+{%- endstyle -%}
+
+<script>
+document.addEventListener("DOMContentLoaded", (event) => {
+	let containerEl = document.querySelector('.mv-banner-wrapper');
+	let videoEl = document.querySelector('.mv-bg');
+	let videoElSrc = videoEl.getAttribute('data-src');
+	let loadedEl = false;
+
+
+	function videoElBackground() {
+	if (! loadedEl) {
+		videoEl.setAttribute('src', videoElSrc);
+		videoEl.play();
+		loadedEl = true;
+	}
+	}
+
+
+	if (! loadedEl) {
+	window.addEventListener("scroll", (event) => {
+		let scrollPos = this.scrollY;
+		if (scrollPos > (containerEl.offsetTop - 1000)) {
+		videoElBackground();
+		}
+	});
+	}
+});
+</script>
+{% endif %} 
+{% schema %}
+{
+	"name": "Middle Video Banner",
+	"class": "middle-video-banner",
+	"tag": "section",
+	"settings": [
+	{
+		"type": "select",
+		"id": "display",
+		"label":"Display b2b?",
+		"default": "all",
+		"options":
+		[
+		{
+			"label": "Show all",
+			"value": "all"
+		},
+		{
+			"label": "Show b2b",
+			"value": "b2b"
+		},
+		{
+			"label": "Show single page",
+			"value": "single"
+		}
+		]
+	},		
+	{
+		"type": "image_picker",
+		"id": "image",
+		"label": "Desktop Image"
+	}, {
+		"type": "image_picker",
+		"id": "image_mobile",
+		"label": "Mobile Image"
+	}, {
+		"type": "url",
+		"id": "video_url",
+		"label": "Video URL"
+	}, 
+	{
+		"type": "text",
+		"id": "title",
+		"label": "Title",
+		"default": "Feel the real full support"
+	},{
+		"type": "text",
+		"id": "caption",
+		"label": "Caption",
+		"default": "Prime post-surgery garments that will assure a smooth recovery while sculpting the body to a beautiful hourglass shape."
+	},{
+		"type": "url",
+		"id": "link",
+		"label": "Banner Link"
+	}
+	],
+	"presets": 
+	[
+		{
+			"name": "Middle Video Banner"
+		}
+	]
+} 
+{% endschema %}

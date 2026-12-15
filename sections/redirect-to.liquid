@@ -1,0 +1,29 @@
+
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+{% if set["url"] != blank and request.design_mode == false %}
+    <script>location.href="{{set["url"]}}";</script> 
+{% endif %}
+ 
+
+{%- schema -%}
+{
+	"name":"Redirect to",
+	"class": "no-index",
+    "tag":"section",
+	"settings":
+	[
+        {
+            "type": "url",
+            "id": "url",
+            "label": "Choose ( url redirect to )"
+        }
+	],
+    "presets":
+    [
+        {
+            "name":"Redirect to"
+        }    
+    ]
+}
+{%- endschema -%}

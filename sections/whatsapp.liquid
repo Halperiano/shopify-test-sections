@@ -1,0 +1,71 @@
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+<style>.whatsapp{background-color:#25d366;position:absolute;width:50px;height:50px;border-radius:100%;position:fixed;bottom:10px;right:10px;z-index:100;display:flex;justify-content:center;align-items:center;cursor:pointer}.whatsapp svg{width:60%;height:60%}.whatsapp svg .filleable{fill:#fff}{{id}}.remove-whatsapp,#wa-chat-btn-root{display:none !important}</style>
+{%- assign message = set["message"] -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="49" height="48" viewBox="0 0 49 48" fill="none"><path d="M0.441406 47.6345L3.88788 34.9859C1.92186 31.4395 0.914739 27.4417 0.96593 23.3871C1.01712 19.3325 2.12482 15.3614 4.17975 11.8657C6.23468 8.37008 9.16578 5.4708 12.6836 3.4541C16.2015 1.4374 20.1844 0.373022 24.2393 0.366039C27.3579 0.281295 30.4619 0.822351 33.3678 1.95725C36.2738 3.09215 38.9229 4.79788 41.1586 6.9737C43.3943 9.14952 45.1715 11.7513 46.3849 14.6254C47.5983 17.4995 48.2234 20.5876 48.2234 23.7073C48.2234 26.827 47.5983 29.9151 46.3849 32.7892C45.1715 35.6633 43.3943 38.2651 41.1586 40.4409C38.9229 42.6167 36.2738 44.3225 33.3678 45.4574C30.4619 46.5923 27.3579 47.1333 24.2393 47.0486C20.385 47.0403 16.5938 46.0688 13.2106 44.2225L0.441406 47.6345ZM13.7793 39.4836L14.5891 39.9661C17.4625 41.6615 20.7324 42.5686 24.0685 42.5956C27.4047 42.6227 30.6889 41.7687 33.5893 40.1201C36.4898 38.4714 38.9037 36.0864 40.5873 33.2061C42.2708 30.3258 43.1644 27.0522 43.1777 23.7159C43.1777 18.6886 41.1805 13.8671 37.6257 10.3123C34.0708 6.7574 29.2494 4.7603 24.2221 4.7603C19.1947 4.7603 14.3733 6.7574 10.8184 10.3123C7.26352 13.8671 5.26645 18.6886 5.26645 23.7159C5.26467 27.1783 6.2252 30.573 8.04084 33.5211L8.5234 34.3311L6.62777 41.3964L13.7793 39.4836Z" class="filleable"/><path fill-rule="evenodd" clip-rule="evenodd" d="M32.9247 26.9553C32.4591 26.5879 31.9173 26.3291 31.3389 26.1979C30.7605 26.0668 30.1601 26.0665 29.5816 26.1971C28.72 26.559 28.1685 27.9204 27.5998 28.6097C27.4818 28.7732 27.308 28.888 27.1113 28.9325C26.9145 28.9769 26.7083 28.9479 26.5314 28.8509C23.3542 27.601 20.6898 25.3189 18.9665 22.3715C18.8205 22.1867 18.7515 21.9527 18.774 21.7183C18.7965 21.4839 18.9086 21.2673 19.087 21.1136C19.7266 20.4939 20.2007 19.7236 20.4657 18.8734C20.5092 17.9538 20.2942 17.0405 19.8452 16.2368C19.4942 15.092 18.8176 14.0741 17.898 13.3073C17.4263 13.0873 16.9005 13.0109 16.3857 13.0875C15.871 13.1641 15.3901 13.3903 15.0029 13.7381C14.3345 14.3106 13.8033 15.0259 13.4484 15.8312C13.0935 16.6365 12.9239 17.5113 12.9523 18.3909C12.9633 18.8901 13.0269 19.3869 13.1419 19.8728C13.4481 21.0282 13.9244 22.1316 14.555 23.147C15.0203 23.9224 15.5027 24.6807 16.0369 25.4044C17.7781 27.785 19.9602 29.8091 22.4646 31.3668C23.7257 32.1418 25.0733 32.7665 26.4798 33.2279C27.9317 33.9024 29.5429 34.159 31.1325 33.9689C32.0413 33.8315 32.9027 33.4739 33.6416 32.9273C34.3804 32.3806 34.9744 31.6615 35.3716 30.8326C35.5967 30.3242 35.6628 29.7595 35.5612 29.2128C35.3199 28.1444 33.8897 27.4896 32.9247 26.9553Z" class="filleable"/></svg>
+
+
+<script> 
+function whatsapp() 
+{
+    if(window.innerWidth > 998)  
+    {
+        location.href="https://web.whatsapp.com/send?phone={{set['whatsapp-number']}}&text={{message | url_encode }}.&app_absent=0";   
+    }
+    else
+    {
+        location.href="https://wa.me/{{set['whatsapp-number']}}?text={{message}}"
+    }        
+}    
+sectionfy.ready(function()
+{
+    const section=document.querySelector("{{id}}");
+    section.addEventListener("click",function()
+    {
+        whatsapp()
+    })
+    if(document.querySelectorAll('[href="/pages/contactenos"]').length>0)
+    {
+        document.querySelectorAll('[href="/pages/contactenos"]').forEach(element => 
+        {
+            element.href="#!";
+            element.addEventListener("click",function()
+            {
+                whatsapp()
+            })
+            
+        });   
+        section.classList.add("remove-whatsapp");
+    }
+    
+})
+</script>
+
+{%- schema -%}
+{
+	"name":"Custom Whatsapp",
+	"class": "whatsapp",
+    "tag":"section",
+	"settings":
+	[
+        {
+            "type": "text",
+            "id": "whatsapp-number",
+            "label":"Country + Phone number",
+            "default":"573103747721"
+        },
+        {
+            "type": "text",
+            "id": "message",
+            "label":"Custom message",
+            "default":"Estoy revisando el sitio web y me gustaría que me ayudes a resolver una inquietud"
+        }                          
+	],
+    "presets":
+    [
+        {
+            "name":"Custom Whatsapp"
+        }    
+    ]
+}
+{%- endschema -%}

@@ -1,0 +1,44 @@
+<section class="image-section-landing">
+  <div class="page-width">
+
+    {% if section.settings.image %}
+  <img
+    src="{{ section.settings.image | image_url: width: 1200 }}"
+    alt="{{ section.settings.image.alt | escape }}"
+    width="{{ section.settings.image.width }}"
+    height="{{ section.settings.image.height }}"
+    loading="lazy"
+  >
+{% endif %}
+
+    {% if section.settings.text != blank %}
+      <div class="image-section-landing__text">
+        {{ section.settings.text }}
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Landing – Image section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Optional text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing – Image"
+    }
+  ]
+}
+{% endschema %}

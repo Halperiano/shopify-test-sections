@@ -1,0 +1,630 @@
+{% comment %}
+  sections/banner-slider.liquid
+  -----------------------------
+  Section: Banner con slider de cards (animaciones y estilo tal como en el video).
+  Cada bloque corresponde a un "destino" (slide). 
+  - Lado izquierdo: imagen de fondo + textos + botón.
+  - Lado derecho: slider horizontal de "cards", que muestra todas las cards excepto la activa.
+  - Flechas prev/next, número de slide y barra de progreso.
+{% endcomment %}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+<style>
+{{id}}
+{
+    width: 100%;
+} 
+</style>
+
+<div id="banner-slider-{{ section.id }}" class="banner-slider">
+  <!-- ─────────────────────────────────────────
+       LADO IZQUIERDO: CONTENIDO DE CADA SLIDE
+       ───────────────────────────────────────── -->
+  <div class="banner-slider__left">
+    {% for block in section.blocks %}
+      <div class="slide-left{% if forloop.first %} slide-left--active{% endif %}" data-index="{{ forloop.index0 }}">
+        {% if block.settings.bg_image %}
+          <img 
+            src="{{ block.settings.bg_image | image_url: width: 2000 }}" 
+            alt="{{ block.settings.bg_alt_text }}" 
+            class="slide-left__image"
+          />
+        {% endif %}
+        <div class="slide-left__overlay">
+          {% if block.settings.prefix_text != blank %}
+            <p class="slide-left__prefix">{{ block.settings.prefix_text }}</p>
+          {% endif %}
+          {% if block.settings.title_text != blank %}
+            <h2 class="slide-left__title">{{ block.settings.title_text }}</h2>
+          {% endif %}
+          {% if block.settings.description_text != blank %}
+            <p class="slide-left__description">{{ block.settings.description_text }}</p>
+          {% endif %}
+          {% if block.settings.button_text != blank and block.settings.button_link.url != blank %}
+            <a href="{{ block.settings.button_link.url }}" class="slide-left__button">
+              {{ block.settings.button_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       LADO DERECHO: SLIDER DE CARDS Y CONTROLES
+       ───────────────────────────────────────── -->
+  <div class="banner-slider__right">
+    <!-- Flecha Anterior -->
+    <button type="button" class="slider-control slider-control--prev">
+      ‹
+    </button>
+
+    <!-- Contenedor con todas las cards de todos los bloques -->
+    <div class="cards-wrapper">
+      {% for block in section.blocks %}
+        <div class="card{% if forloop.first %} card--active{% endif %}" data-index="{{ forloop.index0 }}">
+          {% if block.settings.card_image %}
+            <img 
+              src="{{ block.settings.card_image | image_url: width: 600 }}" 
+              alt="{{ block.settings.card_alt_text }}" 
+              class="card__image"
+            />
+          {% endif %}
+          <div class="card__overlay">
+            {% if block.settings.card_prefix != blank %}
+              <p class="card__prefix">{{ block.settings.card_prefix }}</p>
+            {% endif %}
+            {% if block.settings.card_title != blank %}
+              <h3 class="card__title">{{ block.settings.card_title }}</h3>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Flecha Siguiente -->
+    <button type="button" class="slider-control slider-control--next">
+      ›
+    </button>
+
+    <!-- Número de Slide (dos dígitos) -->
+    <div class="slide-number">
+      {{ '0' | append: 1 }} <!-- valor inicial será 01; se actualiza con JS -->
+    </div>
+
+    <!-- Barra de progreso (animada) -->
+    <div class="progress-line">
+      <div class="progress-fill"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────
+     ESTILOS CSS (incluidos los keyframes y media queries)
+     ───────────────────────────────────────── -->
+<style>
+  /* 1) Contenedor principal: banner a pantalla completa */
+  .banner-slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: #f2f2f2;
+  }
+
+  /* 2) LADO IZQUIERDO: ocupa 60% en desktop, 100% en móvil (apilado) */
+  .banner-slider__left {
+    position: relative;
+    width: 60%;
+    height: 600px; /* puedes ajustarlo o usar height: auto con ratio responsivo */
+    float: left;
+    overflow: hidden;
+  }
+
+  /* Cada slide-left está posicionado exactamente encima del anterior */
+  .slide-left {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .slide-left--active {
+    opacity: 1;
+    z-index: 2;
+  }
+
+  /* Imagen de fondo escalada */
+  .slide-left__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Sombreado semitransparente para que se distinga el texto */
+  .slide-left__overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background: rgba(0,0,0,0.35);
+  }
+
+  .slide-left__prefix {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    font-weight: 400;
+    color: #fdfff5;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .slide-left__title {
+    margin: 0;
+    font-size: 64px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: #fdfff5;
+  }
+  .slide-left__description {
+    margin: 16px 0;
+    font-size: 16px;
+    color: #f0f0f0;
+    max-width: 400px;
+    line-height: 1.4;
+  }
+  .slide-left__button {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 28px;
+    background-color: #ffb400;
+    color: #fdfff5;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+  .slide-left__button:hover {
+    background-color: #e6a200;
+  }
+
+  /* 3) LADO DERECHO: ocupa 40% en desktop, 100% en móvil (apilado) */
+  .banner-slider__right {
+    position: relative;
+    width: 40%;
+    height: 600px;
+    float: left;
+    background-color: #fdfff5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0 20px;
+  }
+
+  /* Controles de flechas Prev/Next (posicionados sobre las cards) */
+  .slider-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: 2px solid rgba(0,0,0,0.2);
+    background-color: rgba(255,255,255,0.8);
+    color: #282828;
+    font-size: 24px;
+    line-height: 44px;
+    text-align: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  .slider-control:hover {
+    background-color: rgba(255,255,255,1);
+    transform: translateY(-50%) scale(1.1);
+  }
+  .slider-control--prev {
+    left: 5px;
+  }
+  .slider-control--next {
+    right: 5px;
+  }
+
+  /* Wrapper de las cards: ancho dinámico, mostrará solo 4 a la vez (overflow hidden) */
+  .cards-wrapper {
+    position: relative;
+    width: calc(100% - 100px); /* dejando espacio para las flechas */
+    height: 80%;
+    overflow: hidden;
+  }
+
+  /* Cada card */
+  .card {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) scale(0.9);
+    width: 160px;
+    height: 240px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    opacity: 0.6;
+    transition: 
+      opacity 0.4s ease, 
+      transform 0.4s ease, 
+      box-shadow 0.4s ease;
+  }
+  .card--active {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    z-index: 2;
+  }
+
+  /* Imagen dentro de la card */
+  .card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Overlay con gradiente ligero y textos */
+  .card__overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 8px;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    color: #fdfff5;
+  }
+  .card__prefix {
+    margin: 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card__title {
+    margin: 4px 0 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* 4) Número de slide (ej. 01, 02, 03) */
+  .slide-number {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: 700;
+    color: rgba(0,0,0,0.1);
+  }
+
+  /* 5) Barra de progreso (animación lineal) */
+  .progress-line {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    width: calc(100% - 40px);
+    height: 4px;
+    background-color: rgba(0,0,0,0.05);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #ffb400;
+    transition: width 0.5s ease;
+  }
+
+  /* 6) Posicionamiento horizontal inicial de cada card (se irán actualizando con JS) */
+  /* Por defecto, colocamos 4 cards: índices 0,1,2,3. Las siguientes quedan fuera y entrarán al viewport con animación. */
+  {% comment %}
+    * El JS escrito más abajo calculará la posición left de cada card según su índice y el slide activo.
+    * Aquí solo definimos un estilo “base”. 
+  {% endcomment %}
+  /* (Este bloque lo dejamos en blanco porque el JS manejará left dinámicamente) */
+
+  /* 7) RESPONSIVE: MÓVIL (≤ 767px) */
+  @media screen and (max-width: 767px) {
+    .banner-slider__left,
+    .banner-slider__right {
+      width: 100%;
+      float: none;
+      height: auto;
+    }
+    .banner-slider__left {
+      height: 300px;
+    }
+    .slide-left__overlay {
+      padding: 20px;
+    }
+    .slide-left__title {
+      font-size: 36px;
+    }
+    .slide-left__description {
+      font-size: 14px;
+      max-width: 100%;
+    }
+    .slide-left__button {
+      font-size: 14px;
+      padding: 10px 20px;
+    }
+    .cards-wrapper {
+      height: 180px;
+    }
+    .card {
+      width: 120px;
+      height: 180px;
+    }
+    .card--active {
+      transform: translateY(-50%) scale(1);
+    }
+    .card__prefix {
+      font-size: 10px;
+    }
+    .card__title {
+      font-size: 14px;
+    }
+    .slide-number {
+      font-size: 20px;
+      bottom: 10px;
+      right: 10px;
+    }
+    .progress-line {
+      bottom: 5px;
+      left: 10px;
+      width: calc(100% - 20px);
+    }
+  }
+</style>
+
+<!-- ─────────────────────────────────────────
+     JAVASCRIPT: CONTROL DE SLIDER Y ANIMACIONES
+     ───────────────────────────────────────── -->
+<script>
+  (function() {
+    document.addEventListener('DOMContentLoaded', function() {
+      var sectionId = '{{ section.id }}';
+      var container = document.getElementById('banner-slider-' + sectionId);
+      if (!container) return;
+
+      // Colectamos todas las "slide-left" y todas las "card"
+      var slidesLeft = container.querySelectorAll('.slide-left');
+      var cards = container.querySelectorAll('.card');
+      var totalSlides = slidesLeft.length;
+      var activeIndex = 0; // inicia en 0
+      var slideNumberEl = container.querySelector('.slide-number');
+      var progressFillEl = container.querySelector('.progress-fill');
+      var prevBtn = container.querySelector('.slider-control--prev');
+      var nextBtn = container.querySelector('.slider-control--next');
+
+      // Tiempo para avance automático (ms). Si no quieres autoplay, elimina esta sección.
+      var autoplay = true;
+      var autoplayInterval = 8000; // 8 segundos por slide
+      var autoplayTimer;
+
+      // Inicializamos posiciones de las cards
+      function positionCards() {
+        /*
+          En el estado “activo” (activeIndex), queremos mostrar 4 cards:
+          - Empiezan desde “activeIndex + 1” hasta “activeIndex + 4” (mod totalSlides).
+          - Cada card tendrá una posición horizontal: por ejemplo:
+            * La primera de las visibles debe estar en left:   0px;
+            * La segunda en left:  (cardWidth + gap) * 1 px; 
+            * Etc.
+        */
+        var wrapperWidth = container.querySelector('.cards-wrapper').offsetWidth;
+        var cardWidth = cards[0].offsetWidth;
+        var gap = 16; // espacio entre cards (px)
+        var visibleCount = 4; // queremos mostrar 4 cards siempre
+        var startIndex = (activeIndex + 1) % totalSlides;
+
+        // Para cada uno de los totalSlides, calculamos su posición:
+        for (var i = 0; i < totalSlides; i++) {
+          var card = cards[i];
+          card.classList.remove('card--active');
+
+          // calculamos cuántos lugares “adelante” está esta card respecto al activeIndex
+          var relativeIndex = (i - activeIndex + totalSlides) % totalSlides;
+
+          if (relativeIndex >= 1 && relativeIndex <= visibleCount) {
+            // Esta card debe estar visible
+            var pos = (relativeIndex - 1) * (cardWidth + gap);
+            card.style.left = pos + 'px';
+            card.style.opacity = '0.6';
+            // Active la primera (relativeIndex == 1)
+            if (relativeIndex === 1) {
+              card.classList.add('card--active');
+            }
+          } else {
+            // Fuera del viewport derecho
+            card.style.left = wrapperWidth + 'px';
+            card.style.opacity = '0';
+          }
+        }
+      }
+
+      // Actualiza la parte izquierda (slide active)
+      function updateLeftSlide() {
+        slidesLeft.forEach(function(slide) {
+          slide.classList.remove('slide-left--active');
+        });
+        slidesLeft[activeIndex].classList.add('slide-left--active');
+      }
+
+      // Actualiza número de slide y barra de progreso
+      function updateSlideNumber() {
+        var displayIndex = activeIndex + 1;
+        slideNumberEl.textContent = (displayIndex < 10 ? '0' : '') + displayIndex;
+        // Progreso (en porcentaje): (activeIndex / (totalSlides - 1)) * 100
+        var percent = ((activeIndex) / (totalSlides - 1)) * 100;
+        progressFillEl.style.width = percent + '%';
+      }
+
+      // Avanzar al siguiente slide
+      function goToNext() {
+        activeIndex = (activeIndex + 1) % totalSlides;
+        updateLeftSlide();
+        positionCards();
+        updateSlideNumber();
+      }
+
+      // Retroceder al slide anterior
+      function goToPrev() {
+        activeIndex = (activeIndex - 1 + totalSlides) % totalSlides;
+        updateLeftSlide();
+        positionCards();
+        updateSlideNumber();
+      }
+
+      // Eventos de clic en flechas
+      prevBtn.addEventListener('click', function() {
+        pauseAutoplay();
+        goToPrev();
+      });
+      nextBtn.addEventListener('click', function() {
+        pauseAutoplay();
+        goToNext();
+      });
+
+      // Autoplay
+      function startAutoplay() {
+        if (!autoplay) return;
+        autoplayTimer = setInterval(function() {
+          goToNext();
+        }, autoplayInterval);
+      }
+      function pauseAutoplay() {
+        if (autoplayTimer) {
+          clearInterval(autoplayTimer);
+        }
+      }
+      function resumeAutoplay() {
+        if (!autoplay) return;
+        pauseAutoplay();
+        startAutoplay();
+      }
+
+      // Iniciar todo
+      updateLeftSlide();
+      positionCards();
+      updateSlideNumber();
+      startAutoplay();
+
+      // Al pasar el ratón por encima de la sección, pausamos el autoplay.
+      container.addEventListener('mouseenter', pauseAutoplay);
+      container.addEventListener('mouseleave', resumeAutoplay);
+
+      // Si hay un cambio de tamaño de ventana, recalculamos posiciones:
+      window.addEventListener('resize', function() {
+        positionCards();
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Banner Slider",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Intervalo Autoplay (segundos)",
+      "min": 3,
+      "max": 15,
+      "step": 1,
+      "unit": "seg",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide / Destino",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "bg_image",
+          "label": "Imagen de fondo (lado izquierdo)"
+        },
+        {
+          "type": "text",
+          "id": "bg_alt_text",
+          "label": "Texto alternativo (alt) para la imagen de fondo"
+        },
+        {
+          "type": "text",
+          "id": "prefix_text",
+          "label": "Texto prefijo pequeño (ej. “Switzerland Alps”)",
+          "default": "Switzerland Alps"
+        },
+        {
+          "type": "text",
+          "id": "title_text",
+          "label": "Título grande (ej. “Saint Antönien”)",
+          "default": "Saint Antönien"
+        },
+        {
+          "type": "textarea",
+          "id": "description_text",
+          "label": "Descripción / Párrafo corto",
+          "default": "Mauris malesuada nisi sit amet augue accumsan tincidunt. Maecenas tincidunt, velit et porttitor pulvinar, tortor eros facilisis libero."
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Texto del botón (ej. “Discover Location”)",
+          "default": "Discover Location"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Enlace del botón"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Imagen de la card (slider derecho)"
+        },
+        {
+          "type": "text",
+          "id": "card_alt_text",
+          "label": "Texto alternativo (alt) para la imagen de la card"
+        },
+        {
+          "type": "text",
+          "id": "card_prefix",
+          "label": "Texto prefijo card (ej. “Japan Alps”)",
+          "default": "Japan Alps"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Título card (ej. “Nagano Prefecture”)",
+          "default": "Nagano Prefecture"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner Slider",
+      "category": "Banner"
+    }
+  ]
+}
+{% endschema %} 

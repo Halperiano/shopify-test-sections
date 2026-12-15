@@ -1,0 +1,68 @@
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+<style>
+.page{width:100%;max-width:var(--global-max-width)}
+</style>
+<h1 data-item="section-heading">
+	{{ page.title }}
+</h1>
+<div data-item="rte-content">
+	{{ page.content }}
+</div>
+<style>
+{{id}}
+{
+    margin:{{set["margin"]}};
+    padding:{{set["padding-general"]}} var(--global-space);
+} 
+@media screen and (max-width: 768px) 
+{
+    {{id}}
+    { 
+        margin:{{set["margin-mobile"]}};
+        padding:{{set["padding-mobile-top"]}} var(--global-space);
+    }
+}	
+</style>
+
+{% schema %}
+{
+	"name": "Pages",
+	"class": "page",
+	"settings": 
+	[
+		{
+			"type": "header",
+			"content": "📌 Padding & Margin"
+		},	        
+        {
+            "type": "text",
+            "id": "padding-general",
+            "label": "Padding top & bottom",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "100px"
+        },
+        {
+            "type": "text",
+            "id": "padding-mobile-top",
+            "label": "Padding top & bottom ( mobile )",
+            "info":"Sintaxis : Top Right Bottom Left", 
+            "default": "50px"
+        },        	        
+        {
+            "type": "text",
+            "id": "margin",
+            "label": "Margin",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "0 auto 0 auto"
+        },        	        
+        {
+            "type": "text",
+            "id": "margin-mobile",
+            "label": "Margin ( mobile )",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "0 auto 0 auto"
+        }		
+	]
+}
+{% endschema %}

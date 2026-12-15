@@ -1,0 +1,105 @@
+<div class="landing-hero">
+  <div class="container">
+
+    {% if section.settings.pretitle != blank %}
+      <p class="landing-hero__pretitle">{{ section.settings.pretitle }}</p>
+    {% endif %}
+
+    {% if section.settings.title != blank %}
+      <h1 class="landing-hero__title">{{ section.settings.title }}</h1>
+    {% endif %}
+
+    {% if section.settings.subtitle != blank %}
+      <p class="landing-hero__subtitle">{{ section.settings.subtitle }}</p>
+    {% endif %}
+
+    {% if section.settings.hero_image != blank %}
+      <img
+        class="landing-hero__image"
+        src="{{ section.settings.hero_image | image_url: width: 100 }}"
+        alt="{{ section.settings.title | escape }}"
+        width="{{ section.settings.hero_image.width }}"
+        height="{{ section.settings.hero_image.height }}"
+        loading="lazy"
+      >
+    {% endif %}
+
+    {% if section.settings.cta_link != blank and section.settings.cta_text != blank %}
+      <a href="{{ section.settings.cta_link }}" class="landing-hero__btn btn">
+        {{ section.settings.cta_text }}
+      </a>
+    {% endif %}
+
+  </div>
+</div>
+
+<div class="landing-features">
+  {% for block in section.blocks %}
+    <div class="feature-item" {{ block.shopify_attributes }}>
+      {% if block.settings.feature_title != blank %}
+        <h3 class="feature-item__title">{{ block.settings.feature_title }}</h3>
+      {% endif %}
+
+      {% if block.settings.feature_text != blank %}
+        <p class="feature-item__text">{{ block.settings.feature_text }}</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Landing Product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pretitle",
+      "label": "Pre-título",
+      "default": "Nuevo"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título grande",
+      "default": "Lanza tu mejor manicure"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Monómero profesional, secado rápido y cuidado de uñas"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Imagen hero"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Link del CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Texto del CTA",
+      "default": "Comprar ahora"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "feature_title", "label": "Título" },
+        { "type": "textarea", "id": "feature_text", "label": "Descripción" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing Product"
+    }
+  ]
+}
+{% endschema %}

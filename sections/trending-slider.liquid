@@ -1,0 +1,312 @@
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+{%- assign target_collection = set.collection -%}
+{%- assign max_cards = set.max_cards | default: 8 -%}
+<style>.sfy-trending-slider{padding:40px var(--global-space);overflow:hidden;position:relative;min-height:600px;display:flex;flex-direction:column;justify-content:center;background:#111;transition:background .8s ease}.sfy-trending-slider.is-loaded{background:#fff}.sfy-trending-slider.is-loaded .trending-canvas{opacity:0}.sfy-trending-slider.is-loaded .trending-header h2{color:#000}.sfy-trending-slider.is-loaded .trending-header p{color:#282828}.sfy-trending-slider .trending-canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:1;transition:opacity .8s ease}.sfy-trending-slider .trending-content{max-width:var(--global-max-width, 1400px);margin:0 auto;width:100%;padding:0;position:relative;z-index:2}.sfy-trending-slider .trending-header h2,.sfy-trending-slider .trending-header p{transform:translateX(100px);opacity:0}.sfy-trending-slider .skims-skeleton{transform:translateX(-60px);opacity:0}.sfy-trending-slider.is-animating-in .trending-header h2{animation:slideInText 1s cubic-bezier(0.16, 1, 0.3, 1) forwards}.sfy-trending-slider.is-animating-in .trending-header p{animation:slideInText 1s cubic-bezier(0.16, 1, 0.3, 1) .2s forwards}.sfy-trending-slider.is-animating-in .skims-skeleton:nth-child(1){animation:slideInLeft .8s forwards .3s,pulseSkeleton 1.5s infinite linear}.sfy-trending-slider.is-animating-in .skims-skeleton:nth-child(2){animation:slideInLeft .8s forwards .4s,pulseSkeleton 1.5s infinite linear}.sfy-trending-slider.is-animating-in .skims-skeleton:nth-child(3){animation:slideInLeft .8s forwards .5s,pulseSkeleton 1.5s infinite linear}.sfy-trending-slider.is-animating-in .skims-skeleton:nth-child(4){animation:slideInLeft .8s forwards .6s,pulseSkeleton 1.5s infinite linear}.sfy-trending-slider.is-animating-in .skims-skeleton:nth-child(5){animation:slideInLeft .8s forwards .7s,pulseSkeleton 1.5s infinite linear}.sfy-trending-slider .trending-header{text-align:left;margin-bottom:30px}.sfy-trending-slider .trending-header h2{font-size:clamp(18px,4vw,28px);font-weight:700;text-transform:uppercase;margin:0 0 10px 0;line-height:1.1;color:#fff;transition:color .8s ease}.sfy-trending-slider .trending-header p{max-width:600px;margin:0;font-size:14px;line-height:1.5;color:#fff;transition:color .8s ease}.sfy-trending-slider .trending-slider-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 20px 20px 0px;min-height:400px}.sfy-trending-slider .trending-slider-track::-webkit-scrollbar{display:none}.sfy-trending-slider .trending-slider-track .skims-card{scroll-snap-align:start;flex-shrink:0;width:calc((100% - 64px)/4.1)}@media(max-width: 768px){.sfy-trending-slider .trending-slider-track .skims-card{width:75vw}}.sfy-trending-slider .skims-skeleton{height:100%;min-height:400px;border-radius:8px;background:linear-gradient(90deg, rgba(255, 255, 255, 0.199) 25%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.1) 75%);background-size:200% 100%;box-shadow:0 4px 15px rgba(0,0,0,.1)}.sfy-trending-slider .hologram-boom{opacity:0;animation:explodeHologram .7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards}@keyframes slideInText{to{transform:translateX(0);opacity:1}}@keyframes slideInLeft{to{transform:translateX(0);opacity:1}}@keyframes pulseSkeleton{0%{background-position:200% 0}100%{background-position:-200% 0}}@keyframes explodeHologram{0%{transform:scale(0.8) translateY(30px);opacity:0;filter:blur(10px)}50%{transform:scale(1.05) translateY(-5px);opacity:1;filter:blur(0px) brightness(1.5)}100%{transform:scale(1) translateY(0);opacity:1;filter:blur(0px) brightness(1)}}</style>
+
+<div class="trending-wrapper" data-collection-url="{{ target_collection.url }}" data-max-cards="{{ max_cards }}">
+	<canvas id="glcanvas-{{ section.id }}" class="trending-canvas"></canvas>
+	<div class="trending-content">
+		<header class="trending-header">
+    <h1 style="font-size: 10px; text-transform: uppercase; margin-bottom: 8px; color: #282828; letter-spacing: 1px; opacity: 0.5;">Utopick | Insumos y Acrílicos Profesionales para Uñas</h1>
+		<h2>{{ set.title | default: target_collection.title | default: 'Tendencias' }}</h2>
+		{%- if set.description != blank -%}
+			<p>{{ set.description }}</p>
+		{%- endif -%}
+		</header>
+		<div class="trending-slider-track"> {%- for i in (1..5) -%} <article class="skims-card skims-skeleton"></article> {%- endfor -%} </div>
+	</div>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const section = document.querySelector('{{ id }}');
+  if (!section) return;
+  const wrapper = section.querySelector('.trending-wrapper');
+  const track = section.querySelector('.trending-slider-track');
+  const canvas = document.getElementById('glcanvas-{{ section.id }}');
+  
+  if (!wrapper || !track || !canvas) return;
+
+  const url = wrapper.dataset.collectionUrl;
+  const maxCards = parseInt(wrapper.dataset.maxCards, 10);
+  let hasInitiated = false;
+
+  // ==========================================
+  // WEBGL NOISY GRADIENT INITIALIZATION[cite: 1]
+  // ==========================================
+  const gl = canvas.getContext('webgl');
+  if (gl) {
+    const vsSource = `attribute vec2 position;varying vec2 vUv;void main(){vUv=position*0.5+0.5;gl_Position=vec4(position,0.0,1.0);}`;
+    
+    const psychedelic = `precision highp float;varying vec2 vUv;uniform float uTime;uniform vec2 uResolution;uniform vec3 uColors[5];uniform int uColorCount;uniform float uSpeed;uniform float uFrequency;uniform float uBrightness;uniform float uGrainAmount;uniform float uGrainSize;vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}vec2 mod289(vec2 x){return x-floor(x*(1.0/289.0))*289.0;}vec3 permute(vec3 x){return mod289(((x*34.0)+1.0)*x);}float snoise(vec2 v){const vec4 C=vec4(0.211324865405187,0.366025403784439,-0.577350269189626,0.024390243902439);vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);vec2 i1=(x0.x>x0.y)?vec2(1.0,0.0):vec2(0.0,1.0);vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod289(i);vec3 p=permute(permute(i.y+vec3(0.0,i1.y,1.0))+i.x+vec3(0.0,i1.x,1.0));vec3 m=max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.0);m=m*m;m=m*m;vec3 x=2.0*fract(p*C.www)-1.0;vec3 h=abs(x)-0.5;vec3 ox=floor(x+0.5);vec3 a0=x-ox;m*=1.79284291400159-0.85373472095314*(a0*a0+h*h);vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.0*dot(m,g);}float grainNoise(vec2 pt){return fract(sin(dot(pt,vec2(12.9898,78.233)))*43758.5453);}void main(){float t=uTime*uSpeed;vec2 uv=vUv*(uResolution.xy/max(uResolution.x,uResolution.y));vec2 q=vec2(snoise(uv*uFrequency+vec2(0.0,t)),snoise(uv*uFrequency+vec2(5.2,t*1.2)));vec2 r=vec2(snoise(uv*uFrequency+q*2.5+vec2(1.7,t*0.5)),snoise(uv*uFrequency+q*3.0+vec2(9.2,t*0.7)));float liquidMix=snoise(uv*uFrequency+r*3.5);liquidMix=sin(liquidMix*4.0+t)*0.5+0.5;vec3 finalColor=uColors[0];if(uColorCount>=2){finalColor=mix(finalColor,uColors[1],liquidMix);}if(uColorCount>=3){float secondaryMix=clamp(length(q),0.0,1.0);finalColor=mix(finalColor,uColors[2],secondaryMix*liquidMix);}if(uColorCount>=4){float thirdMix=clamp(r.x*r.y*2.0,0.0,1.0);finalColor=mix(finalColor,uColors[3],thirdMix);}if(uColorCount>=5){finalColor=mix(finalColor,uColors[4],vec3(liquidMix*0.5).x);}finalColor*=uBrightness;vec2 grainCoord=gl_FragCoord.xy/uGrainSize;float rawNoise=grainNoise(grainCoord);float luminance=dot(finalColor,vec3(0.2126,0.7152,0.0722));float grainResponse=(rawNoise-0.5)*uGrainAmount*(1.0-luminance*0.5);finalColor+=vec3(grainResponse);gl_FragColor=vec4(finalColor,1.0);}`;
+    
+    const halo=`precision highp float;varying vec2 vUv;uniform float uTime;uniform vec2 uResolution;uniform vec3 uColors[5];uniform int uColorCount;uniform float uSpeed;uniform float uFrequency;uniform float uBrightness;uniform float uGrainAmount;uniform float uGrainSize;vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}vec2 mod289(vec2 x){return x-floor(x*(1.0/289.0))*289.0;}vec3 permute(vec3 x){return mod289(((x*34.0)+1.0)*x);}float snoise(vec2 v){const vec4 C=vec4(0.211324865405187,0.366025403784439,-0.577350269189626,0.024390243902439);vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);vec2 i1=(x0.x>x0.y)?vec2(1.0,0.0):vec2(0.0,1.0);vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod289(i);vec3 p=permute(permute(i.y+vec3(0.0,i1.y,1.0))+i.x+vec3(0.0,i1.x,1.0));vec3 m=max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.0);m=m*m;m=m*m;vec3 x=2.0*fract(p*C.www)-1.0;vec3 h=abs(x)-0.5;vec3 ox=floor(x+0.5);vec3 a0=x-ox;m*=1.79284291400159-0.85373472095314*(a0*a0+h*h);vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.0*dot(m,g);}float grainNoise(vec2 pt){return fract(sin(dot(pt,vec2(12.9898,78.233))) *43758.5453);}void main(){float t=uTime*uSpeed;vec2 uv=vUv*(uResolution.xy/max(uResolution.x,uResolution.y));float n1=snoise(uv*uFrequency*0.3+vec2(t*0.5,t*0.2))*0.5+0.5;float n2=snoise(uv*uFrequency*0.5-vec2(t*0.3,-t*0.4))*0.5+0.5;float n3=snoise(uv*uFrequency*0.4+vec2(-t*0.2,t*0.3))*0.5+0.5;vec3 finalColor=uColors[0];if(uColorCount>=2){finalColor=mix(finalColor,uColors[1],n1);}if(uColorCount>=3){finalColor=mix(finalColor,uColors[2],n2*0.8);}if(uColorCount>=4){finalColor=mix(finalColor,uColors[3],n3*0.7);}if(uColorCount>=5){finalColor=mix(finalColor,uColors[4],vec3(n1*n2).x*0.6);}finalColor*=uBrightness;vec2 grainCoord=gl_FragCoord.xy/uGrainSize;float rawNoise=grainNoise(grainCoord);float luminance=dot(finalColor,vec3(0.2126,0.7152,0.0722));float grainResponse=(rawNoise-0.5)*uGrainAmount*(1.0-luminance*0.5);finalColor+=vec3(grainResponse);gl_FragColor=vec4(finalColor,1.0);}`;
+
+    function createShader(gl, type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      return shader;
+    }
+
+    const program = gl.createProgram();
+    gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vsSource));
+    gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, {{ section.settings.animation_style }}));
+    gl.linkProgram(program);
+    gl.useProgram(program);
+
+    const vertices = new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+    const positionLocation = gl.getAttribLocation(program, 'position');
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+    const uniforms = {
+      time: gl.getUniformLocation(program, 'uTime'),
+      resolution: gl.getUniformLocation(program, 'uResolution'),
+      colors: gl.getUniformLocation(program, 'uColors'),
+      colorCount: gl.getUniformLocation(program, 'uColorCount'),
+      speed: gl.getUniformLocation(program, 'uSpeed'),
+      frequency: gl.getUniformLocation(program, 'uFrequency'),
+      brightness: gl.getUniformLocation(program, 'uBrightness'),
+      grainAmount: gl.getUniformLocation(program, 'uGrainAmount'),
+      grainSize: gl.getUniformLocation(program, 'uGrainSize')
+    };
+
+    function hexToRgb(hex) {
+      const r = parseInt(hex.slice(1, 3), 16) / 255;
+      const g = parseInt(hex.slice(3, 5), 16) / 255;
+      const b = parseInt(hex.slice(5, 7), 16) / 255;
+      return [r, g, b];
+    }
+
+    const rawColors = [];
+    {%- for block in section.blocks -%}
+      {% if block.type == 'color_picker' %}
+        rawColors.push('{{ block.settings.color }}');
+      {% endif %}
+    {%- endfor -%}
+    if (rawColors.length === 0) {
+      rawColors.push('#ff5005', '#dbba95', '#d0bce1');
+    }
+    const colorArray = new Float32Array(15);
+    const count = Math.min(rawColors.length, 5);
+    for (let i = 0; i < count; i++) {
+      const rgb = hexToRgb(rawColors[i]);
+      colorArray[i * 3] = rgb[0];
+      colorArray[i * 3 + 1] = rgb[1];
+      colorArray[i * 3 + 2] = rgb[2];
+    }
+
+    function resize() {
+      const parent = canvas.parentElement;
+      if (canvas.width !== parent.clientWidth || canvas.height !== parent.clientHeight) {
+        canvas.width = parent.clientWidth;
+        canvas.height = parent.clientHeight;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function render(time) {
+      resize();
+      if (canvas.width === 0 || canvas.height === 0) {
+        requestAnimationFrame(render);
+        return;
+      }
+      gl.uniform1f(uniforms.time, time * 0.001);
+      gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
+      gl.uniform3fv(uniforms.colors, colorArray);
+      gl.uniform1i(uniforms.colorCount, count);
+      gl.uniform1f(uniforms.speed, {{ section.settings.speed }});
+      gl.uniform1f(uniforms.frequency, {{ section.settings.frequency }});
+      gl.uniform1f(uniforms.brightness, {{ section.settings.brightness }});
+      gl.uniform1f(uniforms.grainAmount, {{ section.settings.grain_amount }});
+      gl.uniform1f(uniforms.grainSize, {{ section.settings.grain_size }});
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+  }
+
+  // ==========================================
+  // FETCH LOGIC & HOLOGRAM ANIMATION[cite: 4]
+  // ==========================================
+  async function loadCollection() {
+    const minimumTimePromise = new Promise(resolve => setTimeout(resolve, 2500)); 
+    const fetchPromise = fetch(url)
+      .then(res => res.text())
+      .then(html => {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        return Array.from(doc.querySelectorAll('.skims-card')).slice(0, maxCards);
+      })
+      .catch(err => {
+        console.error('Error fetching collection:', err);
+        return [];
+      });
+
+    const [_, cardsHtml] = await Promise.all([minimumTimePromise, fetchPromise]);
+
+    section.classList.add('is-loaded'); 
+    track.innerHTML = ''; 
+    
+    cardsHtml.forEach((cardNode, index) => {
+      setTimeout(() => {
+        const imgs = cardNode.querySelectorAll('img');
+        imgs.forEach(img => {
+          if(!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
+        });
+
+        cardNode.classList.add('hologram-boom');
+        track.appendChild(cardNode);
+      }, index * 200);
+    });
+  }
+
+  // Intersection Observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !hasInitiated) {
+        hasInitiated = true;
+        section.classList.add('is-animating-in');
+
+        if(url) {
+          loadCollection();
+        } else {
+          track.innerHTML = '<p style="color:white; padding: 0 20px;">Asigna una colección en el editor.</p>';
+        }
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    rootMargin: '0px 0px -50px 0px', 
+    threshold: 0.2                  
+  });
+
+  observer.observe(section);
+});
+</script>
+
+
+
+{%- schema -%}
+{
+  "name": "Trending Slider AJAX",
+  "tag": "section",
+  "class": "sfy-trending-slider",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Colección a Cargar"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título (H2)",
+      "default": "Productos en Tendencia"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Descripción",
+      "default": "Descubre lo que está arrasando esta temporada."
+    },
+    {
+      "type": "range",
+      "id": "max_cards",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "label": "Máximo de tarjetas a cargar",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "📌 Configuración Fondo Noisy"
+    },
+    {
+      "type": "select",
+      "id": "animation_style",
+      "label": "Animation style",
+      "options": [
+          { "value": "halo", "label": "Cosmic Halo (Smooth)" },
+          { "value": "psychedelic", "label": "Psychedelic Flow (Liquid)" }
+      ],
+      "default": "halo"
+    },        
+    {
+      "type": "text",
+      "id": "speed",
+      "label": "Velocity",
+      "default": "0.2"
+    },
+    {
+      "type": "text",
+      "id": "frequency", 
+      "label": "Distortion frequency",
+      "default": "3"
+    },
+    {
+      "type": "text",
+      "id": "brightness",
+      "label": "Brightness",
+      "default": "1.2"
+    },
+    {
+      "type": "text",
+      "id": "grain_amount",                        
+      "label": "Grain intensity",
+      "default": "0.2"
+    },
+    {
+      "type": "text",
+      "id": "grain_size",
+      "label": "Grain size",
+      "default": "20" 
+    }
+  ],
+  "blocks": [
+    {
+      "type": "color_picker",
+      "name": "Add Color",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Block Label",
+          "placeholder": "e.g., Color 1 - Base"
+        },                
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Select color",
+          "default": "#ff5005" 
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trending Slider AJAX",
+      "category": "Sectionfy",
+      "blocks": [
+        {
+          "type": "color_picker",
+          "settings": { "heading": "Base", "color": "#1b8b99" }
+        },
+        {
+          "type": "color_picker",
+          "settings": { "heading": "Accent", "color": "#d43c21" }
+        } 
+      ]
+    }
+  ]
+}
+{%- endschema -%}

@@ -1,0 +1,33 @@
+{{ 'section-main-page.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+
+
+<div class="body-page">{{- page.content -}}</div>
+
+
+
+
+{%- schema -%}
+{
+	"name":"Main page",
+	"class": "main-page",
+    "tag":"section",
+	"settings":
+	[        
+        {
+            "type": "text",
+            "id": "home",
+            "label":"Open (Home)",
+            "default":"Home"
+        }        
+	],
+    "presets":
+    [
+        {
+            "name":"Main page"
+        }    
+    ]
+}
+{%- endschema -%}

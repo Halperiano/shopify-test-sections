@@ -1,0 +1,54 @@
+// =====================
+// Marquee / Ticker SCSS
+// =====================
+$ticker-height: 48px;
+$ticker-gap: 2rem; // separación entre items
+$ticker-shadow: 0 1px 0 rgba(255,255,255,.06) inset;
+
+// Keyframes: deslizar medio ancho para loop perfecto con 2 grupos
+@keyframes ticker-marquee 
+{
+  from { transform: translate3d(0,0,0); }
+  to   { transform: translate3d(-50%,0,0); }
+}
+
+.sfy-ticker
+{
+    z-index: 5;
+    user-select: none;
+    .ticker__viewport 
+    {
+        overflow: hidden;
+        width: 100%;
+    }
+    .sfy-separato
+    {
+        margin: 0 20px;
+    }
+    .ticker__track 
+    {
+        display: inline-flex;
+        align-items: center;
+        gap: $ticker-gap;
+        white-space: nowrap;
+        height: $ticker-height;
+        line-height: $ticker-height;
+        will-change: transform;        
+        &:hover { animation-play-state: paused !important; }
+    }
+
+    .ticker__item {
+        display: inline-flex;
+        align-items: center;
+        padding: 0 .9rem;        
+        white-space: nowrap;
+    }
+}
+@media (prefers-reduced-motion: reduce) 
+{
+    .sfy-ticker.ticker__track 
+    {
+        animation: none !important;
+        transform: none !important;
+    }
+}

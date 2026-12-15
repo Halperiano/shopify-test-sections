@@ -1,0 +1,226 @@
+{{ 'section-reviews-carousel.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+<div class="reviews-carousel">
+
+    <div class="reviews-carousel__header">
+        <div class="reviews-carousel__title">
+            {{ set.title }}
+        </div>
+        <div class="reviews-carousel__subtitle">
+            {{ set.subtitle }}
+        </div>
+
+        <div class="reviews-carousel__nav">
+            <button class="prev">‹</button>
+            <button class="next">›</button>
+        </div>
+    </div>
+
+    <div class="reviews-carousel__wrapper">
+        <div class="reviews-carousel__track">
+
+            {% for block in section.blocks %}
+            <div class="review-card">
+
+                <div class="review-card__stars">
+                    {%- for i in (1..block.settings.stars) -%}★{%- endfor -%}
+                </div>
+
+                <div class="review-card__desc">
+                    {{ block.settings.description }}
+                </div>
+
+                <div class="review-card__footer">
+
+                    <div class="review-card__user">
+                        <img class="lazy-load" data-calculate="15" data-src="{{ block.settings.avatar | image_url: width: 1 }}" alt="{{ block.settings.name }} | {{ shop.name }}">
+                        <div>
+                            <strong>{{ block.settings.name }}</strong><br><span>{{ block.settings.role }}</span>
+                        </div>
+                    </div>
+                        
+                    {% if block.settings.product_image != blank %}
+                    <!--
+                    <div class="review-card__product">
+                        <img src="{{ block.settings.product_image | image_url }}" alt="">
+                    </div>
+                    -->
+                    {% endif %}
+
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <div class="reviews-carousel__dots"></div>
+
+</div>
+
+
+<style>
+</style>
+
+
+<script>
+sectionfy.ready(function()
+{
+	let section=document.querySelector("{{id}}");
+
+    let startX = 0;
+    let currentX = 0;
+    let isDragging = false;
+
+    const track = section.querySelector('.reviews-carousel__track');
+    const cards = section.querySelectorAll('.review-card');
+    const next = section.querySelector('.next');
+    const prev = section.querySelector('.prev');
+    const dotsContainer = section.querySelector('.reviews-carousel__dots');
+
+    let index = 0;
+
+    function updateCarousel()
+    {
+        let cardWidth = cards[0].offsetWidth + 24;
+        track.style.transform = "translateX(-" + (index * cardWidth) + "px)";
+
+        dotsContainer.querySelectorAll('span').forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+        });
+    }
+
+    function createDots()
+    {
+        cards.forEach((_, i) => {
+            let dot = document.createElement('span');
+            dot.addEventListener('click', () => {
+                index = i;
+                updateCarousel();
+            });
+            dotsContainer.appendChild(dot);
+        });
+    }
+
+    next.addEventListener('click', () => {
+        if(index < cards.length - 1){
+            index++;
+            updateCarousel();
+        }
+    });
+
+    prev.addEventListener('click', () => {
+        if(index > 0){
+            index--;
+            updateCarousel();
+        }
+    });
+
+    track.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        isDragging = true;
+    });
+
+    track.addEventListener('touchmove', (e) => {
+        if(!isDragging) return;
+        currentX = e.touches[0].clientX;
+    });
+
+    track.addEventListener('touchend', () => {
+        if(!isDragging) return;
+
+        let diff = startX - currentX;
+
+        // sensibilidad (puedes ajustar)
+        if(diff > 50 && index < cards.length - 1){
+            index++;
+        }
+        else if(diff < -50 && index > 0){
+            index--;
+        }
+
+        updateCarousel();
+        isDragging = false;
+    });    
+
+    createDots();
+    updateCarousel();
+
+});
+</script>
+
+
+{% schema %}
+{
+    "name": "Reviews Carousel",
+    "class": "reviews-carousel",
+    "tag": "section",
+    "settings": [
+        {
+            "type": "richtext",
+            "id": "title",
+            "label": "Title",
+            "default": "<h2>What <strong>Our Clients</strong> Say</h2>"
+        },
+        {
+            "type": "richtext",
+            "id": "subtitle",
+            "label": "Subtitle",
+            "default": "<p>Hear directly from our satisfied partners</p>"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "review",
+            "name": "Review",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "avatar",
+                    "label": "Person Image"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "product_image",
+                    "label": "Product Image"
+                },
+                {
+                    "type": "range",
+                    "id": "stars",
+                    "label": "Stars",
+                    "min": 1,
+                    "max": 5,
+                    "step": 1,
+                    "default": 5
+                },
+                {
+                    "type": "richtext",
+                    "id": "description",
+                    "label": "Review Description",
+                    "default": "<p>This product changed everything for our workflow.</p>"
+                },
+                {
+                    "type": "text",
+                    "id": "name",
+                    "label": "Name",
+                    "default": "John Doe"
+                },
+                {
+                    "type": "text",
+                    "id": "role",
+                    "label": "Role",
+                    "default": "CEO at Company"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Reviews Carousel"
+        }
+    ]
+}
+{% endschema %}

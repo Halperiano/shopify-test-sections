@@ -1,0 +1,111 @@
+.main-list-collections
+{
+    // Variables de colores pasteles y sombras Material
+    $bg-color: #fdfbfb;
+    $card-bg: #fdfff5;
+    $accent-pastel: #ff595a; // Azul pastel suave
+    $shadow-idle: 0 2px 4px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.12);
+    $shadow-hover: 0 10px 20px rgba(0,0,0,0.1), 0 6px 6px rgba(0,0,0,0.1);
+
+    max-width: var(--global-max-width);
+    padding: 40px var(--global-space) 60px var(--global-space); 
+    margin: 0 auto;     
+  
+    .section-title 
+    {
+        font-size: clamp(18px, 4vw, 28px);
+        font-weight: 700;
+        text-transform: uppercase;
+        margin: 0 0 10px 0;
+        line-height: 1.1;
+    }
+    .section-description
+    {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #555555;
+        max-width: 800px;        
+    }
+
+    .collections-grid 
+    {
+        padding: 20px 0;
+        display: grid;
+        gap: 30px;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+
+    .collection-card {
+    background: $card-bg;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: $shadow-idle;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: $shadow-hover;
+        
+        .card-button 
+        {
+            background-color: #ffbdc0;
+            color: #282828;
+        }
+    }
+
+    .card-image-wrapper {
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background-color: #f0f0f0;
+
+        img, .placeholder-svg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+        }
+    }
+
+    .card-content {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .card-title 
+    {
+        margin-bottom:12px;
+        font-size: 16px;
+        color: #282828;
+        font-weight: 500;
+    }
+
+    .card-description 
+    {
+        font-size: 12px;
+        color: #282828;
+        line-height: 1.5;
+        margin-bottom: 20px;
+        flex-grow: 1;
+    }
+
+    .card-button {
+        align-self: flex-start;
+        padding: 8px 16px;
+        background-color: #ff595a;
+        color: #fff;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: background 0.2s;
+    }
+    }
+
+}
+

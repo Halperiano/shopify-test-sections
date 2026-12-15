@@ -1,0 +1,214 @@
+{{ 'section-hero.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+{% assign total = 0 %}
+<div class="progress"><div class="bar">&nbsp;</div></div>
+
+
+<div class="swiper fami-swiper-bg">
+    <div class="swiper-wrapper">
+      {%- for block in section.blocks -%}
+          <div class="swiper-slide">
+          {%- case block.type -%}
+              {%- when "img" -%}      
+                {% assign total = total |  plus: 1 %}      
+                {% if block.settings['image'] != blank %}
+                    <img bg-total src="{{ block.settings['image'] | image_url: width: 1600 }}">
+                {% endif %}              
+                 
+                <div class="content-text">
+                    {% if  block.settings['image-card'] != blank %}
+                        <img flying src="{{ block.settings['image-card'] | image_url: width: 300 }}"> 
+                    {% endif %}
+                    <div class="title">{{block.settings["title"]}}</div>
+                    <div class="description">{{block.settings["description"]}}</div>
+                </div>
+                <div class="custom-black">&nbsp;</div>
+          {%- endcase -%}   
+          </div>  
+      {%- endfor -%}     
+    </div>
+</div>  
+
+
+<div class="content-cards" data-total="{{total}}">
+    <div data-require="swiper" class="swiper fami-swiper-cards">
+        <div class="swiper-wrapper">
+          {%- for block in section.blocks -%}
+              <div class="swiper-slide">
+            <div class="content-image shadow-3">                
+              {%- case block.type -%}
+                  {%- when "img" -%}                          
+                    {% if block.settings['image-card'] != blank %}
+                        <img product class="" draggable="true" src="{{ block.settings['image-card'] | image_url: width: 300 }}"> 
+                    {% endif %}
+                        &nbsp;
+                        <img bg src="{{ block.settings['image'] | image_url: width: 1600 }}">  
+              {%- endcase -%}  
+              </div> 
+              </div>  
+          {%- endfor -%}     
+        </div>
+    </div>        
+    <div class="controls">
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>     
+        <div class="swiper-pagination"></div>
+    </div>    
+</div>
+
+   
+
+<style>
+{{id}}
+{
+    background-color:#ccc;
+    width: {{set["width-section"]}};
+    min-height: {{set["height-section"]}}; 
+    max-height: {{set["height-section"]}}; 
+    overflow: hidden;
+} 
+@media screen and (max-width: 768px) 
+{
+    {{id}}
+    {
+        background-color: red !important;
+    }
+}
+</style>
+<script>
+sectionfy.ready(function() 
+{
+    let total={{total}};
+    let showme=3.5;
+    let loop=true;
+    if(total <= 3)
+    {
+        showme=total-0.5;
+        loop=true;
+    }
+    famiVerify.swiper(function()
+    {
+        let section=document.querySelector("{{id}}");       
+        const swiperBg = new Swiper(section.querySelector(".fami-swiper-bg"), {
+            loop: loop,
+            slidesPerView: 1,    
+            spaceBetween: 0 ,  
+            mousewheel: false,       
+            freeMode: false,
+            watchSlidesProgress: true, 
+            navigation: {
+                nextEl: '{{id}} .swiper-button-next',
+                prevEl: '{{id}} .swiper-button-prev',
+            },   
+            on:
+            {
+                slideChange: function () 
+                {
+                    let total=this.realIndex + 1;
+                    if(total<=9){ total=`0${total}`}
+                    document.querySelector("{{id}} .swiper-pagination").innerHTML=`<span>${total}</span>`; 
+                }                                      
+            }                                                            
+        });        
+        const swiperCards = new Swiper(section.querySelector(".fami-swiper-cards"), 
+        {
+            autoplay: {delay: 3500 },           
+            slidesPerView: showme,
+            speed: 400,
+            loop: loop,
+            centeredSlides: false,
+            slideToClickedSlide:true,
+            spaceBetween: 30,
+            thumbs: 
+            {
+                swiper: swiperBg
+            },            
+            on: 
+            {
+                autoplayTimeLeft(a,b,c) 
+                {   
+                    let total=100-(100*c);                    
+                    document.querySelector("{{id}} .bar").style.width=`${total}%`;                   
+                },
+                slideChange: function () 
+                {
+                    let total=this.realIndex + 1;
+                    if(total<=9){ total=`0${total}`}
+                    document.querySelector("{{id}} .swiper-pagination").innerHTML=`<span>${total}</span>`;                                         
+                }                                      
+            }            
+        }); 
+        section.addEventListener("click", (e) => 
+        {
+            swiperCards.autoplay.stop();
+            document.querySelector("{{id}} .bar").style.width=`${0}%`
+        });                         
+    });
+})
+//swiper.slideNext();  
+</script>
+{%- schema -%}
+{
+    "name":"Hero slider banner",
+    "class": "hero all-center",
+    "tag":"section",
+    "settings":
+    [
+        {
+            "type": "header",
+            "content": "⭐ Section configuration"
+        },                                                                             
+        {
+            "type": "text",
+            "id": "width-section",
+            "label": "Width section",
+            "default": "100%"
+        },  
+        {
+            "type": "text",
+            "id": "height-section",
+            "label": "Height section",
+            "default": "650px"
+        }
+    ],
+    "blocks":
+    [
+        {
+            "name":"Background image",
+            "type":"img",
+            "settings":
+            [
+                {
+                    "type": "richtext",
+                    "id": "title",
+                    "label":"Title",
+                    "default":"<p>Custom title</p>"
+                },  
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Background image"
+                },                 
+                {
+                    "type": "image_picker",
+                    "id": "image-card",
+                    "label": "Image product ( transparent )"
+                },                                 
+                {
+                    "type": "richtext",
+                    "id": "description",
+                    "label":"Description",
+                    "default":"<p>Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto. </p>"
+                }                                                      
+            ]            
+        }        
+    ],    
+    "presets":
+    [
+        {
+            "name":"Hero slider banner"
+        }    
+    ]
+}
+{%- endschema -%}

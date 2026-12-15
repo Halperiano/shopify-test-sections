@@ -1,0 +1,243 @@
+{{ 'contact.min.css' | asset_url | stylesheet_tag }} 
+
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+
+<style>
+  {{ id }} {
+    background-color: {{ set.bg_color }};
+    padding-top: {{ set.padding_top }}px;
+    padding-bottom: {{ set.padding_bottom }}px;
+  }
+</style>
+
+<!-- SEO Schema.org para Página de Contacto -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": {{ page.title | default: set.custom_title | json }},
+  "description": {{ set.custom_description | default: page.content | strip_html | json }},
+  "url": {{ shop.url | append: page.url | json }},
+  "mainEntity": {
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "url": {{ shop.url | json }},
+    "logo": {{ shop.brand.logo | image_url: width: 500 | prepend: "https:" | json }},
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+573103747721",
+      "contactType": "customer service",
+      "areaServed": "CO",
+      "availableLanguage": ["Spanish"]
+    }
+  }
+}
+</script>
+
+<div class="utopick-contact">
+  <div class="utopick-contact__container">
+    
+    <!-- Encabezado SEO -->
+    <header class="utopick-contact__header">
+      <h1 class="utopick-contact__title">
+        {%- if set.custom_title != blank -%}
+          {{ set.custom_title }}
+        {%- else -%}
+          {{ page.title }}
+        {%- endif -%}
+      </h1>
+      
+      <p class="utopick-contact__subtitle">
+        {%- if set.custom_description != blank -%}
+          {{ set.custom_description }}
+        {%- else -%}
+          ¿Tienes dudas sobre nuestros acrílicos, geles o tus pedidos? Escríbenos y nuestro equipo te asesorará en minutos.
+        {%- endif -%}
+      </p>
+    </header>
+
+    <div class="utopick-contact__grid">
+      
+      <!-- Columna Izquierda: Tarjetas de Información e Integración con WhatsApp -->
+      <aside class="utopick-contact__info">
+        
+        <!-- Tarjeta Interactiva de WhatsApp -->
+        <div class="utopick-contact__card utopick-contact__card--wa" id="utopick-wa-trigger">
+          <div class="utopick-contact__card-icon utopick-contact__card-icon--wa">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 49 48" fill="none">
+              <path d="M0.441406 47.6345L3.88788 34.9859C1.92186 31.4395 0.914739 27.4417 0.96593 23.3871C1.01712 19.3325 2.12482 15.3614 4.17975 11.8657C6.23468 8.37008 9.16578 5.4708 12.6836 3.4541C16.2015 1.4374 20.1844 0.373022 24.2393 0.366039C27.3579 0.281295 30.4619 0.822351 33.3678 1.95725C36.2738 3.09215 38.9229 4.79788 41.1586 6.9737C43.3943 9.14952 45.1715 11.7513 46.3849 14.6254C47.5983 17.4995 48.2234 20.5876 48.2234 23.7073C48.2234 26.827 47.5983 29.9151 46.3849 32.7892C45.1715 35.6633 43.3943 38.2651 41.1586 40.4409C38.9229 42.6167 36.2738 44.3225 33.3678 45.4574C30.4619 46.5923 27.3579 47.1333 24.2393 47.0486C20.385 47.0403 16.5938 46.0688 13.2106 44.2225L0.441406 47.6345ZM13.7793 39.4836L14.5891 39.9661C17.4625 41.6615 20.7324 42.5686 24.0685 42.5956C27.4047 42.6227 30.6889 41.7687 33.5893 40.1201C36.4898 38.4714 38.9037 36.0864 40.5873 33.2061C42.2708 30.3258 43.1644 27.0522 43.1777 23.7159C43.1777 18.6886 41.1805 13.8671 37.6257 10.3123C34.0708 6.7574 29.2494 4.7603 24.2221 4.7603C19.1947 4.7603 14.3733 6.7574 10.8184 10.3123C7.26352 13.8671 5.26645 18.6886 5.26645 23.7159C5.26467 27.1783 6.2252 30.573 8.04084 33.5211L8.5234 34.3311L6.62777 41.3964L13.7793 39.4836Z" fill="#FFF"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M32.9247 26.9553C32.4591 26.5879 31.9173 26.3291 31.3389 26.1979C30.7605 26.0668 30.1601 26.0665 29.5816 26.1971C28.72 26.559 28.1685 27.9204 27.5998 28.6097C27.4818 28.7732 27.308 28.888 27.1113 28.9325C26.9145 28.9769 26.7083 28.9479 26.5314 28.8509C23.3542 27.601 20.6898 25.3189 18.9665 22.3715C18.8205 22.1867 18.7515 21.9527 18.774 21.7183C18.7965 21.4839 18.9086 21.2673 19.087 21.1136C19.7266 20.4939 20.2007 19.7236 20.4657 18.8734C20.5092 17.9538 20.2942 17.0405 19.8452 16.2368C19.4942 15.092 18.8176 14.0741 17.898 13.3073C17.4263 13.0873 16.9005 13.0109 16.3857 13.0875C15.871 13.1641 15.3901 13.3903 15.0029 13.7381C14.3345 14.3106 13.8033 15.0259 13.4484 15.8312C13.0935 16.6365 12.9239 17.5113 12.9523 18.3909C12.9633 18.8901 13.0269 19.3869 13.1419 19.8728C13.4481 21.0282 13.9244 22.1316 14.555 23.147C15.0203 23.9224 15.5027 24.6807 16.0369 25.4044C17.7781 27.785 19.9602 29.8091 22.4646 31.3668C23.7257 32.1418 25.0733 32.7665 26.4798 33.2279C27.9317 33.9024 29.5429 34.159 31.1325 33.9689C32.0413 33.8315 32.9027 33.4739 33.6416 32.9273C34.3804 32.3806 34.9744 31.6615 35.3716 30.8326C35.5967 30.3242 35.6628 29.7595 35.5612 29.2128C35.3199 28.1444 33.8897 27.4896 32.9247 26.9553Z" fill="#FFF"/>
+            </svg>
+          </div>
+          <div class="utopick-contact__card-body">
+            <h3>Hablemos por WhatsApp</h3>
+            <p>Atención directa para pedidos, asesoría y envíos en Colombia.</p>
+            <span class="utopick-contact__wa-btn">Chatear ahora</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Correo / Atención -->
+        <div class="utopick-contact__card">
+          <div class="utopick-contact__card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <div class="utopick-contact__card-body">
+            <h3>Correo Electrónico</h3>
+            <p>Escríbenos a <a href="mailto:{{ set.email_address }}">{{ set.email_address }}</a></p>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Cobertura -->
+        <div class="utopick-contact__card">
+          <div class="utopick-contact__card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="utopick-contact__card-body">
+            <h3>Envíos Nacionales</h3>
+            <p>Despachos a todo el país desde Colombia.</p>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Columna Derecha: Formulario Limpio de Contacto -->
+      <main class="utopick-contact__form-wrapper">
+        {%- form 'contact', id: 'UtopickContactForm', class: 'utopick-contact__form' -%}
+          
+          {%- if form.posted_successfully? -%}
+            <div class="utopick-contact__alert utopick-contact__alert--success">
+              ¡Gracias por escribirnos! Hemos recibido tu mensaje y te responderemos lo antes posible.
+            </div>
+          {%- elsif form.errors -%}
+            <div class="utopick-contact__alert utopick-contact__alert--error">
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          <div class="utopick-contact__form-row">
+            <div class="utopick-contact__field">
+              <label for="ContactFormName">Nombre completo *</label>
+              <input type="text" id="ContactFormName" name="contact[name]" value="{% if form.name %}{{ form.name }}{% endif %}" placeholder="Ej. Ana María" required>
+            </div>
+
+            <div class="utopick-contact__field">
+              <label for="ContactFormEmail">Correo electrónico *</label>
+              <input type="email" id="ContactFormEmail" name="contact[email]" value="{% if form.email %}{{ form.email }}{% endif %}" placeholder="tu@email.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="utopick-contact__form-row">
+            <div class="utopick-contact__field">
+              <label for="ContactFormPhone">Teléfono / WhatsApp</label>
+              <input type="tel" id="ContactFormPhone" name="contact[phone]" value="{% if form.phone %}{{ form.phone }}{% endif %}" placeholder="300 123 4567">
+            </div>
+
+            <div class="utopick-contact__field">
+              <label for="ContactFormSubject">Asunto</label>
+              <input type="text" id="ContactFormSubject" name="contact[subject]" placeholder="Consulta de producto, envío, etc.">
+            </div>
+          </div>
+
+          <div class="utopick-contact__field">
+            <label for="ContactFormMessage">Mensaje *</label>
+            <textarea rows="5" id="ContactFormMessage" name="contact[body]" placeholder="Escribe aquí tu consulta..." required>{% if form.body %}{{ form.body }}{% endif %}</textarea>
+          </div>
+
+          <button type="submit" class="utopick-contact__submit">Enviar Mensaje</button>
+        {%- endform -%}
+      </main>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function redirectUtopickWhatsApp() {
+    var number = "{{ set.whatsapp_number }}";
+    var msg = "{{ set.whatsapp_message | url_encode }}";
+    if (window.innerWidth > 998) {
+      location.href = "https://web.whatsapp.com/send?phone=" + number + "&text=" + msg + ".&app_absent=0";
+    } else {
+      location.href = "https://wa.me/" + number + "?text=" + msg;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var waTrigger = document.getElementById('utopick-wa-trigger');
+    if (waTrigger) {
+      waTrigger.addEventListener('click', redirectUtopickWhatsApp);
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Página de Contacto",
+  "tag": "section",
+  "class": "main-contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_title",
+      "label": "Título H1 Personalizado",
+      "default": "Contacto y Asesoría Utopick"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_description",
+      "label": "Subtítulo / Descripción SEO",
+      "default": "¿Tienes dudas sobre nuestros acrílicos, geles o tus pedidos? Escríbenos y nuestro equipo te asesorará en minutos."
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "Número de WhatsApp (con código de país)",
+      "default": "573103747721"
+    },
+    {
+      "type": "textarea",
+      "id": "whatsapp_message",
+      "label": "Mensaje predeterminado de WhatsApp",
+      "default": "Hola Utopick, estoy en la página de contacto y me gustaría recibir asesoría sobre insumos de uñas."
+    },
+    {
+      "type": "text",
+      "id": "email_address",
+      "label": "Correo Electrónico de Contacto",
+      "default": "info@utopick.co"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Color de Fondo",
+      "default": "#fdfff5"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Superior",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Inferior",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Página de Contacto Utopick"
+    }
+  ]
+}
+{% endschema %}

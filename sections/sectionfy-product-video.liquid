@@ -1,0 +1,40 @@
+
+
+{{ 'sectionfy-product-video.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+{%- assign device = "sfy-desktop" -%}
+{%- for media in product.media -%}
+    {%- if media.media_type == "video" -%}
+        <video class="{{device}}" playsinline="playsinline" autoplay="autoplay" controls loop="loop" muted="muted" preload="metadata">
+            {%- for source in media.sources -%}
+                {%- if source.mime_type == "video/mp4" -%}
+                    <source src="{{source.url}}" type="{{source.mime_type}}">                                                                                            
+                    {%- break -%}
+                {%- endif -%}
+            {%- endfor -%}
+        </video>  
+        {%- assign device = "sfy-mobile" -%}          
+    {%- endif -%}                        
+{%- endfor -%}                
+
+
+
+{%- schema -%}
+{
+	"name":"Sfy product video",
+	"class": "sfy-product-video",
+    "tag":"section",
+	"settings":
+	[
+	],
+    "presets":
+    [
+        {
+            "name":"Sfy product video",
+            "category": "Sectionfy product"
+        }    
+    ]
+}
+{%- endschema -%} 

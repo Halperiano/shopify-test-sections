@@ -1,0 +1,37 @@
+<div class="black-window">&nbsp</div>
+<style>video::-webkit-media-controls-volume-slider, video::-webkit-media-controls-mute-button { display: none; } .shopify-challenge__container { height: 100vh; min-height: 400px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; }</style>
+<script>
+sectionfy.ready(function()
+{
+    return false;
+    const productImages = document.querySelectorAll(`.sfy-card-img[data-src2]`);
+
+    productImages.forEach((img) => {
+        const originalSrc = img.getAttribute("src");
+        const hoverSrc = img.getAttribute("data-src2");
+
+        // Precarga opcional para evitar el parpadeo blanco la primera vez que se hace hover
+        const preloader = new Image();
+        preloader.src = hoverSrc;
+
+        // Buscamos el contenedor padre directo de la tarjeta (para que el hover funcione en toda la card)
+        const cardContainer = img.closest('.product-card') || img.closest('a') || img;
+
+        cardContainer.addEventListener("mouseenter", () => {
+        img.style.opacity = "0"; // Desvanecimiento inicial
+        setTimeout(() => {
+            img.setAttribute("src", hoverSrc);
+            img.style.opacity = "1"; // Aparece la nueva imagen
+        }, 150); // Tiempo exacto que tarda en desvanecerse en CSS
+        });
+
+        cardContainer.addEventListener("mouseleave", () => {
+        img.style.opacity = "0";
+        setTimeout(() => {
+            img.setAttribute("src", originalSrc);
+            img.style.opacity = "1";
+        }, 150);
+        });
+    });    
+});
+</script>

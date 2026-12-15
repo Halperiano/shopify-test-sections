@@ -1,0 +1,441 @@
+<style>.menu{width:100%;height:60px;max-width:var(--global-max-width);padding:0 var(--global-space);margin:0 auto}@media(max-width: 768px){.menu{font-size:12px}}.menu .window-black{cursor:pointer;display:none;position:fixed;width:100%;height:100%;background-color:rgba(0,0,0,.4);left:0;top:0;z-index:1}.menu .window-black.opened{display:flex}.menu .menu-mobile{display:none}.menu .menu-mobile li{padding:0}@media(max-width: 768px){.menu .menu-mobile{display:flex}}.menu .menu-mobile svg{width:25px;height:25px;fill:#fff}@media(max-width: 768px){.menu .menu-options{left:-100vw;top:0;display:none;position:fixed;background:#fff;height:100vh;width:200px;align-items:flex-start;justify-content:flex-start;flex-wrap:wrap;align-content:flex-start;padding:80px 16px;transition:left .6s}.menu .menu-options li{margin-top:20px;width:100%}}.menu nav{width:100%;height:100%;position:relative;display:flex;justify-content:space-between;align-items:center;font-size:14px}.menu nav ul{z-index:2;position:relative}.menu nav.opened .menu-options{display:flex;left:0;transition:left .6s;z-index:999}.menu .logo{display:flex;justify-content:flex-start;align-items:center;font-weight:300;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;z-index:1;width:80px;max-height:60px;overflow:hidden}.menu .logo img{width:40px;height:auto}@media(max-width: 768px){.menu .logo{position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);width:auto;max-width:150px;justify-content:center;z-index:0}}.menu ul{list-style:none;display:flex;justify-content:flex-start;align-items:center;flex-wrap:nowrap;gap:20px}.menu ul li>ul{display:none}.menu .custom-icons{list-style:none;display:flex;justify-content:flex-end;align-items:center;flex-wrap:nowrap;gap:20px}.menu .custom-icons a{width:100%;height:100%;display:flex;align-content:center;justify-content:center}.menu .custom-icons svg{width:25px;height:25px;fill:#000}@media(max-width: 768px){.menu .custom-icons svg{width:21px;height:21px}}.menu .custom-icons li{padding:0}.menu .custom-icons .famicodes-search.search-installed{opacity:1}.menu .custom-icons .famicodes-search svg{width:22px;height:22px}@media(max-width: 768px){.menu .custom-icons .famicodes-search svg{width:19px;height:19px}}.menu .fami-mega-wrapper{position:absolute;top:60px;left:0;width:100%;background-color:#fff;z-index:1000;box-shadow:0 15px 30px rgba(0,0,0,.05);padding:50px 0;clip-path:circle(0px at var(--origin-x, 50%) var(--origin-y, 0%));transition:clip-path .7s cubic-bezier(0.19, 1, 0.22, 1),opacity .5s ease;opacity:0;pointer-events:none}.menu .fami-mega-wrapper.is-active{clip-path:circle(150% at var(--origin-x, 50%) var(--origin-y, 0%));opacity:1;pointer-events:auto}.menu .fami-mega-close-mobile{display:none}.menu .fami-mega-container{display:flex;justify-content:space-between;align-items:flex-start;max-width:var(--global-max-width);margin:0 auto;padding:0 var(--global-space);gap:40px}.menu .fami-mega-col-links{flex:0 0 200px}.menu .fami-mega-col-links ul{display:flex;flex-direction:column;gap:25px;align-items:flex-start}.menu .fami-mega-col-links li{display:flex;flex-direction:column;width:100%}.menu .fami-mega-col-links a{color:#282828;font-size:14px;text-transform:capitalize;transition:color .3s}.menu .fami-mega-col-links a:hover{color:#ff595a}.menu .fami-mega-promos-wrapper{display:flex;gap:15px;flex:1;justify-content:flex-start;flex-wrap:nowrap}.menu .fami-mega-promo{display:flex;flex-direction:column;flex:1 1 0;min-width:0;max-width:240px}.menu .fami-mega-promo a{display:flex;flex-direction:column;gap:15px}.menu .fami-mega-promo img{width:100%;aspect-ratio:4/5;-o-object-fit:cover;object-fit:cover;border-radius:8px;transition:transform .4s ease}.menu .fami-mega-promo a:hover img{transform:scale(1.03)}.menu .fami-mega-promo .fami-mega-promo-text{font-size:12px;color:#282828;width:100%;text-align:center}.menu .fami-skeleton-hologram{width:100%;aspect-ratio:4/5;border-radius:8px;background:linear-gradient(90deg, #f4f4f4 25%, #e8e8e8 50%, #f4f4f4 75%);background-size:200% 100%;animation:hologramShimmer 1.5s infinite linear;box-shadow:inset 0 0 15px rgba(255,255,255,.5)}@keyframes hologramShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}.menu .fami-mega-promo img.fami-image-loaded{animation:hologramFadeIn .5s ease forwards}@keyframes hologramFadeIn{from{opacity:0;transform:scale(0.98)}to{opacity:1;transform:scale(1)}}@media(max-width: 768px){.menu .fami-mega-wrapper{position:fixed;top:0;height:100vh;overflow-y:auto;padding:60px 20px 40px 20px}.menu .fami-mega-close-mobile{display:block;position:absolute;top:20px;right:20px;background:none;border:none;cursor:pointer;color:#282828}.menu .fami-mega-container{flex-direction:column;gap:40px;padding:0}.menu .fami-mega-col-links{max-width:100%}.menu .fami-mega-promos-wrapper{width:100%;overflow-x:auto;justify-content:flex-start;padding-bottom:20px;scroll-snap-type:x mandatory;flex-wrap:nowrap}.menu .fami-mega-promos-wrapper::-webkit-scrollbar{display:none}.menu .fami-mega-promo{flex:0 0 80%;max-width:none;scroll-snap-align:center}.menu .fami-mega-promo img{height:300px}}.famicodes-search-bar{position:absolute;top:0;left:0;width:100%;height:100%;background-color:#fff;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 var(--global-space, 20px);clip-path:circle(0px at var(--search-origin-x, 90%) var(--search-origin-y, 50%));transition:clip-path .6s cubic-bezier(0.19, 1, 0.22, 1),opacity .4s ease;opacity:0;pointer-events:none}.famicodes-search-bar.is-active{clip-path:circle(150% at var(--search-origin-x, 90%) var(--search-origin-y, 50%));opacity:1;pointer-events:auto}@media(max-width: 768px){.famicodes-search-bar.is-active{clip-path:circle(250% at var(--search-origin-x, 90%) var(--search-origin-y, 50%))}}.famicodes-search-bar form{display:flex;flex:1;height:100%;align-items:center;gap:15px;margin-right:20px}.famicodes-search-bar input[type=text]{width:100%;border:none;outline:none;font-size:16px;background:rgba(0,0,0,0);color:#282828}.famicodes-search-bar input[type=text]::-moz-placeholder{color:#888}.famicodes-search-bar input[type=text]::placeholder{color:#888}.famicodes-search-bar .search-submit,.famicodes-search-bar .search-close{background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:5px}.famicodes-predictive-results{position:absolute;top:100%;left:0;width:100%;background-color:#fff;box-shadow:0 15px 30px rgba(0,0,0,.08);border-top:1px solid #f0f0f0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:all .3s ease;max-height:75vh;overflow-y:auto;z-index:999}.famicodes-predictive-results.is-active{opacity:1;visibility:visible;transform:translateY(0)}.famicodes-predictive-results .predictive-results-inner{display:grid;grid-template-columns:repeat(4, 1fr);gap:20px;padding:30px var(--global-space, 20px);max-width:var(--global-max-width);margin:0 auto}.famicodes-predictive-results .predictive-results-inner .predictive-msg{grid-column:1/-1;text-align:center;color:#777;padding:20px 0}.famicodes-predictive-results .predictive-view-all{display:block;text-align:center;padding:15px;background:#f9f9f9;color:#282828;font-weight:600;text-decoration:none;text-transform:uppercase;font-size:13px;transition:background .3s}.famicodes-predictive-results .predictive-view-all:hover{background:#f0f0f0;color:#ff595a}@media(max-width: 1024px){.famicodes-predictive-results .predictive-results-inner{grid-template-columns:repeat(3, 1fr)}}@media(max-width: 768px){.famicodes-predictive-results .predictive-results-inner{grid-template-columns:repeat(2, 1fr);gap:10px;padding:20px 12px}}</style>
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+    <div class="famicodes-search-bar">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="famicodes-search-form">
+            <button type="submit" class="search-submit" aria-label="Buscar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.01 612.01" width="20" height="20"><path d="M606.209 578.714 448.198 423.228C489.576 378.272 515 318.817 515 253.393 514.98 113.439 399.704 0 257.493 0S.006 113.439.006 253.393s115.276 253.393 257.487 253.393c61.445 0 117.801-21.253 162.068-56.586l158.624 156.099c7.729 7.614 20.277 7.614 28.006 0a19.29 19.29 0 0 0 .018-27.585M257.493 467.8c-120.326 0-217.869-95.993-217.869-214.407S137.167 38.986 257.493 38.986c120.327 0 217.869 95.993 217.869 214.407S377.82 467.8 257.493 467.8" fill="#282828"></path></svg></button>
+            <input type="text" name="q" placeholder="Buscar productos..." value="{{ search.terms | escape }}" autocomplete="off" aria-label="Buscar en la tienda">
+            <input type="hidden" name="options[prefix]" value="last">
+            <input type="hidden" name="type" value="product">
+        </form>
+        <button type="button" class="search-close" aria-label="Cerrar búsqueda"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="#282828" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></button>
+        <div class="famicodes-predictive-results">
+            <div class="predictive-results-inner skims-search__grid"></div>
+            <a href="#" class="predictive-view-all" style="display:none;">Ver todos los resultados</a>
+        </div>
+    </div>
+<nav>
+    <ul class="menu-mobile">
+        <li>
+            <a title="menu" href="#!"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 24 24" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path fill="#282828" fill-rule="evenodd" d="M3 6a1 1 0 0 1 1-1h16a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1zm0 6a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1zm0 6a1 1 0 0 1 1-1h5a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1z" clip-rule="evenodd" opacity="1" data-original="#282828" class=""></path></g></svg></a>
+        </li>
+    </ul>
+
+{%- for block in section.blocks -%}    
+    {%- case block.type -%}
+        {%- when "image" -%}                                     
+            <a class="logo" href="/">
+                {%- if block.settings['image'] != blank -%} 
+                    <img alt="logo {{shop.name |  escape }}" width="80px" height="80px" src="{{ block.settings['image'] | image_url: width: 88 }}">
+                {%- endif -%}  
+            </a>                                               
+        {%- when "menu" -%}            
+            <ul class="menu-options">
+            {%- if block.settings.menu != blank -%}                                    
+                {%- for link in linklists[block.settings.menu].links -%}
+                    <li data-levels="{{link.levels}}" data-current="{{link.current}}">
+                        <a class="primary-color" data-child-active="{{ link.child_active }}" data-child-current="{{link.child_current}}" data-active="{{link.active}}" data-type="{{link.type}}" href="{{ link.url }}">
+                            {{ link.title }}
+                        </a>
+                        {%- if link.links.size > 0 -%}
+                            <ul>
+                            {%- for link_child in link.links -%}
+                                <li data-current="{{link.current}}">
+                                    <a class="primary-color" data-child-active="child_active" data-child-current="{{link_child.child_current}}" data-active="{{link_child.active}}" data-level="{{link_child.levels}}" data-type="{{link_child.type}}" href="{{ link_child.url }}">
+                                        {{ link_child.title }}
+                                    </a>
+                                    {%- if link_child.links.size > 0 -%}
+                                        <ul>
+                                            {%- for child in link_child.links -%}
+                                                <li data-current="{{link.current}}">
+                                                    <a class="primary-color" data-child-active="child_active" data-child-current="{{child.child_current}}" data-active="{{child.active}}" data-level="{{child.levels}}" data-type="{{child.type}}" href="{{ child.url }}">
+                                                        {{ child.title }}
+                                                    </a>
+                                                </li>                                       
+                                            {%- endfor -%}                                     
+                                        </ul>
+                                    {%- endif -%}
+                                </li>                        
+                            {%- endfor -%}
+                            </ul>
+                        {%- endif -%}
+                    </li>
+                {%- endfor -%}                                           
+            {%- endif -%}                                                     
+            </ul>           
+    {%- endcase -%}  
+{%- endfor -%}
+    
+    <ul class="custom-icons">
+        {% if customer %}
+            {% if customer.accepts_marketing %}
+                <!--suscrito--->
+            {% endif %}
+        {% endif %}
+        {%- comment -%}
+            <li style="display: none !important;"><a user-icon title="My account {{customer.name}}" data-icon="user" data-levels="0" href="/account"></a></li>                
+        {%- endcomment -%}
+        <li class="famicodes-search"><a href="#!" aria-label="Buscar click aquí"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 612.01 612.01" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path d="M606.209 578.714 448.198 423.228C489.576 378.272 515 318.817 515 253.393 514.98 113.439 399.704 0 257.493 0S.006 113.439.006 253.393s115.276 253.393 257.487 253.393c61.445 0 117.801-21.253 162.068-56.586l158.624 156.099c7.729 7.614 20.277 7.614 28.006 0a19.29 19.29 0 0 0 .018-27.585M257.493 467.8c-120.326 0-217.869-95.993-217.869-214.407S137.167 38.986 257.493 38.986c120.327 0 217.869 95.993 217.869 214.407S377.82 467.8 257.493 467.8" fill="#282828" opacity="1" class=""></path></g></svg></a></li>
+        <li><a title="My cart" cart-install data-levels="0" href="/cart"></a></li> 
+    </ul>  
+
+    <!-- === MEGA MENU BUILDER DYNAMIC === -->
+    {%- assign mega_triggers = "" -%}
+    {%- for block in section.blocks -%}
+        {%- if block.type == 'mega_menu' and block.settings.trigger_url != blank -%}
+            {%- assign trigger_str = block.settings.trigger_url | append: "|||" -%}
+            {%- unless mega_triggers contains trigger_str -%}
+                {%- assign mega_triggers = mega_triggers | append: trigger_str -%}
+            {%- endunless -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- assign triggers_array = mega_triggers | split: "|||" -%}
+
+    {%- for trigger in triggers_array -%}
+        {%- if trigger != blank -%}
+            <div class="fami-mega-wrapper" data-trigger-url="{{ trigger }}">
+                <div class="fami-mega-container">
+                    
+                    <button class="fami-mega-close-mobile" aria-label="Cerrar MegaMenu"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></button>
+                    <div class="fami-mega-col-links">
+                        <ul>
+                        {%- for block in section.blocks -%}
+                            {%- if block.type == 'mega_menu' and block.settings.trigger_url == trigger -%}
+                                <li {{ block.shopify_attributes }}>
+                                    <a href="{{ block.settings.link }}{{ block.settings.filter }}">{{ block.settings.title }}</a>
+                                </li>
+                            {%- endif -%}
+                        {%- endfor -%}
+                        </ul>
+                    </div>
+
+                    <!-- Columnas Derechas: N Imágenes desde los bloques -->
+                    <div class="fami-mega-promos-wrapper">
+                        {%- for block in section.blocks -%}
+                            {%- if block.type == 'mega_menu' and block.settings.trigger_url == trigger -%}
+                                <div class="fami-mega-promo" {{ block.shopify_attributes }}>
+                                    <a href="{{ block.settings.link }}{{ block.settings.filter }}">
+                                        {%- if block.settings.image != blank -%}
+                                            <div class="fami-skeleton-hologram" data-src="{{ block.settings.image | image_url: width: 400 }}" data-alt="{{ block.settings.title | escape }}"></div>
+                                        {%- endif -%}
+                                        {%- if block.settings.subtitle != blank -%}
+                                            <span class="fami-mega-promo-text">{{ block.settings.subtitle }}</span>
+                                        {%- endif -%}
+                                    </a>
+                                </div>
+                            {%- endif -%}
+                        {%- endfor -%}
+                    </div>
+
+                </div>
+            </div>
+        {%- endif -%}
+    {%- endfor -%}
+    <!-- =================================== -->
+
+</nav>
+
+<div class="window-black"></div>
+
+<style>
+{{id}}{ {%- if set["background-color"] != blank -%} background-color:{{set["background-color"]}} !important {%- endif -%} }
+{{id}} li a,{{id}} .logo{ color:{{set["text-color"]}}; }
+{{id}} svg,{{id}} svg path{ fill:{{set["text-color"]}}; }
+.menu { border-bottom: solid 1px #dfdfdf; }
+body a:hover, body a:focus,body  a, body  a:visited { color: #ff595a; text-decoration: none; }
+</style>
+
+<script>
+sectionfy.ready(function() {
+    let section = document.querySelector('{{id}}');
+    if (!section) return;
+
+    function scaleBody() {        
+        let headerGroup = section.closest(".header-group");
+        if(!headerGroup){ return false; }
+        document.body.style.paddingTop = (headerGroup.clientHeight) + "px";
+    }
+    scaleBody();
+    window.addEventListener("resize", scaleBody);
+
+    let nav = section.querySelector("nav");
+    let black = section.querySelector(".window-black");
+    
+    // --- LÓGICA DEL MEGA MENU ---
+    const mainLinks = section.querySelectorAll('.menu-options > li > a');
+    const megaMenus = section.querySelectorAll('.fami-mega-wrapper');
+
+    megaMenus.forEach(mega => {
+        const targetUrl = mega.getAttribute('data-trigger-url');
+        if(!targetUrl) return;
+
+        const link = Array.from(mainLinks).find(a => a.getAttribute('href') === targetUrl);
+
+        if(link) {
+            link.setAttribute('href', '#!');
+            link.classList.add('has-mega-trigger');
+
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const linkRect = link.getBoundingClientRect();
+                const clickX = linkRect.left + (linkRect.width / 2);
+                const isMobile = window.innerWidth <= 768;
+                const clickY = isMobile ? linkRect.top : 0; 
+                
+                mega.style.setProperty('--origin-x', `${clickX}px`);
+                mega.style.setProperty('--origin-y', `${clickY}px`);
+
+                const isAlreadyOpen = mega.classList.contains('is-active');
+
+                megaMenus.forEach(m => m.classList.remove('is-active'));
+                
+                if(!isAlreadyOpen) 
+                {
+                    mega.classList.add('is-active');
+                    black.classList.add('opened');
+                    if(isMobile) nav.classList.remove("opened");
+
+                    const skeletons = mega.querySelectorAll('.fami-skeleton-hologram:not([data-loaded="true"])');
+                    skeletons.forEach(skeleton => {
+                        // Previene múltiples intentos de descarga si el usuario hace clics muy rápidos
+                        skeleton.setAttribute('data-loaded', 'true'); 
+                        
+                        const src = skeleton.getAttribute('data-src');
+                        const alt = skeleton.getAttribute('data-alt') || '';
+
+                        if(src) 
+                        {
+                            const img = new Image();                            
+                            img.onload = () => 
+                            {
+                                img.classList.add('fami-image-loaded'); // Detona la animación CSS de aparición
+                                skeleton.replaceWith(img);              // Destruye el skeleton y coloca la imagen real
+                            };                          
+                            
+                            // Asignar el src inicia la descarga
+                            img.src = src;
+                            img.alt = alt;
+                        }
+                    });
+                    // -----------------------------------------
+
+                } else {
+                    mega.classList.remove('is-active');
+                    black.classList.remove('opened');
+                }
+            });
+
+            const closeBtn = mega.querySelector('.fami-mega-close-mobile');
+            if(closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    mega.classList.remove('is-active');
+                    black.classList.remove('opened');
+                });
+            }
+        }
+    });
+
+    black.addEventListener("click", function() {
+        nav.classList.remove("opened");
+        black.classList.remove("opened");
+        megaMenus.forEach(m => m.classList.remove('is-active')); 
+    });    
+
+    nav.querySelector(".menu-mobile a").addEventListener("click", function(e) {
+        e.preventDefault();
+        nav.classList.add("opened");
+        black.classList.add("opened");
+    });
+    // --- LÓGICA DEL BUSCADOR MATERIAL & LIVE SEARCH ---
+    let search = section.querySelector(".famicodes-search");
+    let searchBar = section.querySelector(".famicodes-search-bar");
+    
+    if(search && searchBar) 
+    {
+        search.parentElement.classList.add("search-installed");
+        
+        let searchClose = searchBar.querySelector(".search-close");
+        let searchForm = searchBar.querySelector(".famicodes-search-form");
+        let searchInput = searchBar.querySelector('input[type="text"]');
+        let predictiveContainer = searchBar.querySelector(".famicodes-predictive-results");
+        let predictiveInner = searchBar.querySelector(".predictive-results-inner");
+        let viewAllBtn = searchBar.querySelector(".predictive-view-all");
+        let debounceTimer;
+
+        // 1. Abrir la animación Material Design
+        search.addEventListener("click", function(e) {
+            e.preventDefault();
+            const btnRect = search.getBoundingClientRect();
+            const navRect = nav.getBoundingClientRect();
+            const clickX = btnRect.left - navRect.left + (btnRect.width / 2);
+            const clickY = btnRect.top - navRect.top + (btnRect.height / 2);
+
+            searchBar.style.setProperty('--search-origin-x', `${clickX}px`);
+            searchBar.style.setProperty('--search-origin-y', `${clickY}px`);
+            searchBar.classList.add("is-active");
+            
+            setTimeout(() => searchInput.focus(), 100);
+        });
+
+        // 2. Cerrar buscador
+        if(searchClose) {
+            searchClose.addEventListener("click", function(e) {
+                e.preventDefault();
+                searchBar.classList.remove("is-active");
+                predictiveContainer.classList.remove("is-active");
+                searchInput.value = ""; // Limpiar al cerrar
+            });
+        }
+
+        // 3. Live Search usando Fetch + DOMParser
+        searchInput.addEventListener("input", function() {
+            clearTimeout(debounceTimer);
+            let term = this.value.trim();
+
+            if (term.length < 2) {
+                predictiveContainer.classList.remove("is-active");
+                return;
+            }
+
+            // Esperamos 400ms después de que el usuario deje de escribir
+            debounceTimer = setTimeout(() => {
+                predictiveInner.innerHTML = '<div class="predictive-msg">Buscando...</div>';
+                predictiveContainer.classList.add("is-active");
+                viewAllBtn.style.display = "none";
+
+                // Construimos la URL igual que si el form se enviara por GET
+                let fetchUrl = `${searchForm.action}?q=${encodeURIComponent(term)}&type=product&options[prefix]=last`;
+
+                fetch(fetchUrl)
+                    .then(response => response.text())
+                    .then(html => {
+                        // Convertimos la respuesta en un documento HTML navegable
+                        let parser = new DOMParser();
+                        let doc = parser.parseFromString(html, 'text/html');
+                        
+                        // Extraemos las cards usando la clase del grid que creamos en main-search.liquid
+                        let searchGrid = doc.querySelectorAll('.skims-search__grid .skims-card');
+
+                        if(searchGrid.length > 0) 
+                        {
+                            // Extraemos las primeras 8 cards para no saturar la vista rápida
+                            let cards = Array.from(searchGrid).slice(0, 6);
+                            predictiveInner.innerHTML = '';
+                            cards.forEach(card => predictiveInner.appendChild(card));
+                            
+                            viewAllBtn.style.display = "block";
+                            viewAllBtn.href = fetchUrl;
+                        } else { 
+                            predictiveInner.innerHTML = '<div class="predictive-msg">No encontramos productos para tu búsqueda.</div>';
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Error fetching search: ", err);
+                        predictiveInner.innerHTML = '<div class="predictive-msg">Ocurrió un error al buscar.</div>';
+                    });
+            }, 400); 
+        });
+
+        // 4. Cerrar la ventana blanca al dar click fuera
+        document.addEventListener("click", function(e) {
+            if (searchBar.classList.contains("is-active") && !searchBar.contains(e.target) && !search.contains(e.target)) {
+                searchBar.classList.remove("is-active");
+                predictiveContainer.classList.remove("is-active");
+            }
+        });
+        search.classList.add("search-installed");
+    }
+        
+
+});    
+</script>
+
+{%- schema -%}
+{
+    "name":"Header",
+    "class": "menu primary-bg",
+    "tag":"div",
+    "settings": [
+        {
+            "type": "color",
+            "id": "background-color",
+            "label": "Background color" 
+        },   
+        {
+            "type": "color",
+            "id": "text-color",
+            "label": "Text color",
+            "default": "#000"
+        }              
+    ],
+    "blocks": [
+        {
+            "name":"Menu options",
+            "type":"menu",
+            "settings": [        
+                {
+                    "type": "link_list",
+                    "label": "Menu",
+                    "id": "menu"
+                }                                
+            ]            
+        },        
+        {
+            "name":"Logo / Image",
+            "type":"image",
+            "settings": [        
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "image"
+                }                            
+            ]            
+        },
+        {
+            "name": "Mega Menu Item",
+            "type": "mega_menu",
+            "settings": [
+                {
+                    "type": "url",
+                    "id": "trigger_url",
+                    "label": "URL Activadora (Asocia al menú principal)",
+                    "info": "Ej: /collections/all. Todos los bloques con esta misma URL se agruparán en la misma ventana."
+                },
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Nombre del enlace",
+                    "default": "Productos"
+                },
+                {
+                    "type": "url",
+                    "id": "link",
+                    "label": "Enlace de destino"
+                },
+                {
+                    "type": "text",
+                    "id": "filter",
+                    "label": "Filtros ( opcional )"
+                },                
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Imagen (Derecha)"
+                },
+                {
+                    "type": "text",
+                    "id": "subtitle",
+                    "label": "Texto bajo la imagen",
+                    "default": "Colección Marina"
+                }
+            ]
+        }
+    ],    
+    "presets": [
+        {
+            "name":"Header" 
+        }    
+    ]
+}
+{%- endschema -%}

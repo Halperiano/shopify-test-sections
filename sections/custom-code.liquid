@@ -1,0 +1,24 @@
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+{{- set["code"] -}}
+{%- schema -%}
+{
+	"name":"Custom code",
+	"class": "custom-code",
+    "tag":"section",
+	"settings":
+	[
+        {
+            "type": "textarea",
+            "id": "code",
+            "label":"Code"
+        }        
+	],
+    "presets":
+    [
+        {
+            "name":"Custom code"
+        }    
+    ]
+}
+{%- endschema -%}

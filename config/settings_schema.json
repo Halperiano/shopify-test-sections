@@ -1,0 +1,205 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Famicodes",
+    "theme_version": "1",
+    "theme_author": "Famicodes",
+    "theme_documentation_url": "https:\/\/famicodes.com\/shopify\/themes\/famicodes-cloth-light-theme\/documentation",
+    "theme_support_url": "https:\/\/famicodes.com\/shopify\/themes\/famicodes-cloth-light-theme\/support"
+  },
+  {
+    "name": "Branding",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Social image"
+      },      
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Google icon"
+      },
+      {
+        "type": "text",
+        "id": "shop-title",
+        "label": "Shop title"
+      }
+    ]
+  },
+  {
+    "name": "Color & Appearance",
+    "settings": [
+      {
+        "type": "select",
+        "id": "theme",
+        "label": "Theme",
+        "default": "dark",
+        "options": [
+          {
+            "label": "Dark",
+            "value": "dark"
+          },
+          {
+            "label": "Light",
+            "value": "light"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Background configuration"
+      },
+      {
+        "type": "color",
+        "id": "primary",
+        "label": "Primary color",
+        "default": "#ff592c"
+      },
+      {
+        "type": "color",
+        "id": "color2",
+        "label": "Color #2",
+        "default": "#7bc795"
+      },
+      {
+        "type": "color",
+        "id": "color3",
+        "label": "Color #3",
+        "default": "#7bc795"
+      },   
+      {
+        "type": "color",
+        "id": "color4",
+        "label": "Color #4",
+        "default": "#23b701"
+      },                  
+      {
+        "type": "header",
+        "content": "Font configuration"
+      },
+      {
+        "type": "color",
+        "id": "font-primary",
+        "label": "Primary font color",
+        "default": "#ff592c"
+      },
+      {
+        "type": "color",
+        "id": "font-secondary",
+        "label": "Secondary font color",
+        "default": "#7bc795"
+      }
+    ]
+  },
+  {
+    "name": "Padding ( Espacio )",
+    "settings": [
+      {
+        "type": "range",
+        "id": "global-padding",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 50,
+        "unit": "px",
+        "label": "Global padding"
+      },
+      {
+        "type": "range",
+        "id": "global-padding-mobile",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 16,
+        "unit": "px",
+        "label": "Global padding ( mobile )"
+      },
+      {
+        "type": "range",
+        "id": "padding-top",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "px",
+        "label": " padding_top"
+      },
+      {
+        "type": "range",
+        "id": "padding-bottom",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "px",
+        "label": " padding_bottom"
+      },
+      {
+        "type": "range",
+        "id": "padding-left",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "px",
+        "label": " padding_left"
+      },
+      {
+        "type": "range",
+        "id": "padding-right",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "px",
+        "label": " padding_right"
+      }
+    ]
+  },
+  {
+    "name": "Margin ( Margen )",
+    "settings": [
+      {
+        "type": "range",
+        "id": "margin-top",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "px",
+        "label": "margin_top"
+      },
+      {
+        "type": "range",
+        "id": "margin-bottom",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "px",
+        "label": "margin_bottom"
+      },
+      {
+        "type": "range",
+        "id": "margin-left",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "px",
+        "label": "margin_left"
+      },
+      {
+        "type": "range",
+        "id": "margin-right",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "px",
+        "label": "margin_right"
+      }
+    ]
+  }
+]

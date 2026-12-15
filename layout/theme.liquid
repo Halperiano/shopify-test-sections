@@ -1,0 +1,11 @@
+<!doctype html>
+<html class="no-js" data-iso="{{ cart.currency.iso_code }}" lang="{{ request.locale.iso_code }}" dir="{{ settings.text_direction }}">
+	<head>{%- render 'head' -%}{{ content_for_header }}</head>	
+	<body style="padding-top: 100px;" theme="{{settings.theme}}" class="sticky" data-template="{{template.name}}" data-suffix="{{template.suffix}}">
+		<header class="header-group">{%- sections 'header-group' -%}</header>
+		<main>{{ content_for_layout }}</main>                
+		{%- sections 'group-overlay' -%}
+		{%- sections 'footer-group'  -%}        
+		{%- render   'global-footer' -%}		
+  	</body>
+</html>

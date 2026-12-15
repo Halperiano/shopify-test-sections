@@ -1,0 +1,384 @@
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000">
+<meta name="google-site-verification" content="XOpa3EZCnhpwp-V2RVu8MOoHjco-HIsuz5mhGE_QWFY" />
+<style>
+:root
+{ 
+	--global-space:{{settings["global-padding"]}}px;
+	--global-max-width:1720px; 
+
+	--primary:{{settings.primary}};
+	--color2:{{settings.color2}};
+	--color3:{{settings.color3}};	 
+	--color4:{{settings.color4}};
+}
+@media screen and (max-width: 768px) 
+{
+    :root
+    {
+        --global-space:{{settings["global-padding-mobile"]}}px;        
+    }  
+	div
+	{
+		font-size: 12px;
+	}	
+}	
+.primary-bg{background-color:{{settings.primary}} !important}
+.secondary-bg{background-color:{{settings.secondary}} !important}
+.secondary-color{color:{{settings["font-secondary"]}}}
+.primary-color{color:{{settings["font-primary"]}}}	
+a,a:visited{ color:{{settings.primary}} }
+a[data-active="true"],a:hover{ color:{{settings.secondary}} } 
+</style>
+<style>@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 300; font-display: swap; src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url(https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } /* devanagari */ @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z11lFc-K.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } /* devanagari */ @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z11lFc-K.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } /* devanagari */ @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z11lFc-K.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 800; font-display: swap; src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDD4Z1xlFQ.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 900; font-display: swap; src: url(https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLBT5Z1xlFQ.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } </style>
+<style>.black-window{background-color:rgba(40,40,40,.5)}.skims-card{display:flex;flex-direction:column;text-decoration:none;color:inherit}.skims-card .skims-card__options-summary{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.skims-card .skims-card__option-tag{font-size:11px;color:#666;background-color:#f4f4f4;padding:2px 6px;border-radius:4px;font-weight:500;text-transform:lowercase}.skims-card:hover .skims-card__img--primary{opacity:0}.skims-card:hover .skims-card__img--secondary{opacity:1}.skims-card:hover .skims-card__quick-add{transform:translateY(0)}.skims-card__media{position:relative;aspect-ratio:3/4;overflow:hidden;background-color:#f6f6f6;margin-bottom:12px}.skims-card__img{width:100%;height:100%;-o-object-fit:cover;object-fit:cover;transition:opacity .4s ease}.skims-card__img--secondary{position:absolute;top:0;left:0;opacity:0}.skims-card__btn{width:100%;padding:10px;background:rgba(255,255,255,.95);border:1px solid #282828;color:#282828;font-size:12px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background .2s}.skims-card__btn:hover{background:#282828;color:#fdfff5}.skims-card__info{display:flex;flex-direction:column;gap:4px}.skims-card__title{font-size:14px;font-weight:500;margin:0;line-height:1.3}.skims-card__title>a{color:#000 !important}.skims-card__price{font-size:13px;font-weight:600;display:flex;gap:8px}.skims-card__price-compare{color:#888;text-decoration:line-through}.product-card__badge-custom{position:absolute;top:12px;left:12px;z-index:3;background-color:#ff4757;color:#fff;padding:6px 12px;font-size:11px;font-weight:900;text-transform:uppercase;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;line-height:1}*::-moz-placeholder{font-family:"Poppins",sans-serif;font-weight:400;font-style:normal}html,body,textarea,*::placeholder{font-family:"Poppins",sans-serif;font-weight:400;font-style:normal}.sectionfy{display:none !important}img{transition:opacity .6s}.lazy-load{opacity:.1}html,body{background-color:#f8f9fa}p{margin-top:0;margin-bottom:6px;color:#282828}main{display:flex;flex-wrap:wrap;max-width:var(--global-max-width);margin:0 auto}ul{list-style:none;margin:0;padding:0}.none{display:none !important}.header-group{width:100%}.sticky .header-group{position:fixed;left:0;top:0;z-index:800}body[data-template=product] main{justify-content:space-around}div::-webkit-scrollbar{width:.5em}div::-webkit-scrollbar-track{box-shadow:none}div::-webkit-scrollbar-thumb{background-color:#282828 !important;outline:none}body{padding-top:150px}body,h1,h2,h3,h4,h5,h6{margin:0;padding:0}*,*::after,*::before{box-sizing:border-box;box-shadow:none;resize:none;outline:none;-webkit-tap-highlight-color:rgba(0,0,0,0)}h2{font-size:25px;font-weight:500;line-height:1.1}h3{font-size:20px;font-weight:500;line-height:1.1}video{width:100%;height:auto}body{max-width:100%}html{padding-bottom:0 !important}section{box-sizing:border-box}[theme=dark] .theme-bg-apply{background-color:#141416;color:#fff}[theme=light] .theme-bg-apply{background-color:#fff;color:#141416}a{text-decoration:none}textarea{resize:none}button,input{height:30px;padding:0 12px;border-radius:25px;display:flex;align-items:center;border:none}input{justify-content:flex-start}button,.button{border:none;justify-content:center;text-decoration:none}button,[action-btn]{cursor:pointer}section{width:100%}.black-window{display:none}.w-100{width:100%}.w-50{width:50%}.w-33{width:33.33%}.w-25{width:33.33%}.all-center{display:flex;justify-content:center;align-content:center;align-items:center}.swiper{visibility:hidden}.swiper.swiper-initialized{visibility:visible}@keyframes shine{to{background-position:100% 0,0 0}}.skeleton-loader{width:100%;height:15px;display:block;background:linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 80%),#d3d3d3;color:rgba(0,0,0,0);background-repeat:repeat-y;background-size:50px 200px;background-position:0 0;animation:shine 1s infinite}[user-on] [user-icon]{position:relative}[user-on] [user-icon]::after{content:" ";position:absolute;background-color:#adff2f;border-radius:100%;width:8px;height:8px;top:-7px;right:-2px}.shopify-policy__container{margin-bottom:100px}.shopify-policy__container h2{padding:20px 0}.shopify-policy__container h3{padding:15px 0}.shopify-policy__title{padding:30px 0}.sfy-desktop{display:block}.sfy-mobile{display:none}@media screen and (max-width: 768px){.sfy-desktop{display:none}.sfy-mobile{display:block}}.magic{display:inline-block;position:relative;--purple: #ff595a;--violet: #a57a28;--pink: #ffeb3b;font-weight:900;font-size:12px}.magic>.magic-star{--size: 6px;animation:scale 700ms ease forwards;display:block;height:var(--size);left:var(--star-left);position:absolute;top:var(--star-top);width:var(--size)}.magic>.magic-star>svg{animation:rotate 1000ms linear infinite;display:block;opacity:.7}.magic>.magic-star>svg>path{fill:var(--violet)}.magic>.magic-text{animation:background-pan 3s linear infinite;background:linear-gradient(to right, var(--purple), var(--violet), var(--pink), var(--purple));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:rgba(0,0,0,0);white-space:nowrap}.famicodes-search{opacity:0}h1,h2,.title{font-weight:800;text-transform:uppercase}#insta-feed{padding:0 var(--global-space);min-height:290px;margin:auto}.menta{background-color:#cceae7;color:#282828}.menta button,.menta a.btn{background-color:#282828;color:#fff}.chicle{background-color:#fec5c4;color:#fff}.chicle button,.chicle a.btn{background-color:#fff;color:#fec5c4}div{font-size:14px}h2.title{color:var(--primary);font-size:clamp(1.35rem,2vw,3rem);font-weight:600;letter-spacing:.01em}#PBarNextFrameWrapper{display:none}[user-icon]{display:none}.jdgm-prev-badge[data-number-of-reviews="0"]{display:none !important}</style>
+
+<script>
+let cartIcons=
+{
+	icon:`<svg xmlns="http://www.w3.org/2000/svg" id="Isolation_Mode" data-name="Isolation Mode" viewBox="0 0 505.75 445.62"><path d="M-931.64,518.63h20.85q179,0,357.94.09c3.87,0,5.14-1.5,6-4.81,1.66-6.78,3.51-13.52,5.45-20.22,2-6.9,7.34-10.19,13.54-8.55,5.88,1.55,8.84,7.44,7,14.35Q-545.29,589.24-569.76,679c-3.48,12.73-15.34,21.42-29.21,22.75-24.68,2.36-49.34,5.07-74,7.69q-39,4.15-77.95,8.4-39.21,4.22-78.44,8.46c-19.69,2.14-39.37,4.41-59.07,6.38-3.1.32-4.21,1.46-5,4.3-2.52,9.65-5.37,19.21-8.05,28.82-1.57,5.63-.3,7.23,5.71,7.23h262.45q19,0,38,0c7.82,0,12.79,4.31,12.66,10.93-.11,6.33-5.08,10.6-12.59,10.61q-90.24,0-180.48,0c-38.49,0-77,.06-115.48-.07-4.93,0-10.1-.3-14.74-1.77-13.56-4.3-20.36-17.68-16.55-31.45,3.23-11.69,6.61-23.35,9.72-35.08a15.36,15.36,0,0,0,.11-6.78c-1.45-7.17-3.26-14.26-4.87-21.4-1.7-7.57,1.45-13.26,8.07-14.71,5.91-1.3,10.89,2.45,12.75,9.69a88.32,88.32,0,0,1,2.6,11.67c.6,5.34,2.73,7.17,8.34,6.38,13-1.82,26.14-2.95,39.21-4.38q30.27-3.3,60.56-6.63,39.71-4.32,79.43-8.59,39.46-4.24,78.94-8.48c10.43-1.11,20.85-2.23,31.29-3.22,4.3-.41,5.19-3.55,6.09-6.83Q-581.11,639.45-572,606q8.24-30.32,16.43-60.65c.43-1.59.8-3.19,1.29-5.17H-931.37c1.86,8.54,3.69,16.9,5.51,25.26.25,1.13.61,2.25.79,3.4,1.09,7.08-2.19,12.39-8.41,13.66-5.76,1.18-10.92-2.63-12.5-9.39-3.25-13.92-6.47-27.85-9.55-41.8a13.2,13.2,0,0,1,.38-5.35c3-14,6.06-27.94,9-41.93,1.12-5.34-.58-7.23-6.36-7.23-20.5,0-41,0-61.5,0-8.3,0-13.6-6.15-11.78-13.51,1.28-5.19,5.73-8,12.84-8.05,18.66,0,37.33,0,56,.06a43,43,0,0,1,10.9,1c8.74,2.37,15.82,7.55,19.57,15.82a24.82,24.82,0,0,1,1.71,13.37C-926.44,496.26-929.13,506.9-931.64,518.63Z" transform="translate(1026.14 -455.23)"></path><path d="M-880.1,900.85c-22.42,0-42.89-20.52-42.85-42.9s20.77-42.91,43-42.88,42.91,20.8,42.91,43S-857.69,900.87-880.1,900.85Zm.39-64.17c-13.54-.13-21.67,7.62-21.93,20.93s7.88,21.68,21.07,22c13.54.29,21.91-7.78,22.15-21.34C-858.19,845-866.26,836.81-879.71,836.68Z" transform="translate(1026.14 -455.23)"></path><path d="M-626,900.84c-22.22-.11-43-21.15-42.72-43.19s21.45-42.83,43.51-42.57,42.54,20.86,42.62,42.86C-582.54,880.42-603.32,901-626,900.84Zm-21.12-43.28c-.11,13.75,7.86,21.94,21.4,22,13.18.08,21.7-8.24,21.8-21.29.1-13.28-8-21.52-21.29-21.61C-638.83,836.58-647,844.41-647.15,857.56Z" transform="translate(1026.14 -455.23)"></path><path d="M-907.37,604q37.49,0,75,0c5.75,0,9.58,3.14,10.87,8.44A10.25,10.25,0,0,1-827.22,624a17.47,17.47,0,0,1-6.78,1.23q-73.74.12-147.47.06c-7.14,0-12.1-4.44-12.19-10.52-.1-6.38,4.9-10.84,12.3-10.85q37,0,74,0Z" transform="translate(1026.14 -455.23)"></path><path d="M-929.06,667.87h-73.48c-7.54,0-12.4-4.18-12.39-10.62s4.83-10.62,12.44-10.62q73.49,0,147,0c8.19,0,12.84,3.93,12.83,10.64,0,6.27-4.48,10.54-11.38,10.55Q-891.57,667.93-929.06,667.87Z" transform="translate(1026.14 -455.23)"></path></svg>`,
+	delete:`<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path d="M436 60h-75V45c0-24.813-20.187-45-45-45H196c-24.813 0-45 20.187-45 45v15H76c-24.813 0-45 20.187-45 45 0 19.928 13.025 36.861 31.005 42.761L88.76 470.736C90.687 493.875 110.385 512 133.604 512h244.792c23.22 0 42.918-18.125 44.846-41.271l26.753-322.969C467.975 141.861 481 124.928 481 105c0-24.813-20.187-45-45-45zM181 45c0-8.271 6.729-15 15-15h120c8.271 0 15 6.729 15 15v15H181V45zm212.344 423.246c-.643 7.712-7.208 13.754-14.948 13.754H133.604c-7.739 0-14.305-6.042-14.946-13.747L92.294 150h327.412l-26.362 318.246zM436 120H76c-8.271 0-15-6.729-15-15s6.729-15 15-15h360c8.271 0 15 6.729 15 15s-6.729 15-15 15z" fill="#282828" opacity="1" data-original="#282828" class=""></path><path d="m195.971 436.071-15-242c-.513-8.269-7.67-14.558-15.899-14.043-8.269.513-14.556 7.631-14.044 15.899l15 242.001c.493 7.953 7.097 14.072 14.957 14.072 8.687 0 15.519-7.316 14.986-15.929zM256 180c-8.284 0-15 6.716-15 15v242c0 8.284 6.716 15 15 15s15-6.716 15-15V195c0-8.284-6.716-15-15-15zM346.927 180.029c-8.25-.513-15.387 5.774-15.899 14.043l-15 242c-.511 8.268 5.776 15.386 14.044 15.899 8.273.512 15.387-5.778 15.899-14.043l15-242c.512-8.269-5.775-15.387-14.044-15.899z" fill="#282828" opacity="1" data-original="#282828" class=""></path></g></svg>`
+};
+</script>
+<script> 
+let sectionfy={	
+	url:'{{ request.origin }}',
+	routes:{
+		add: '{{ routes.cart_add_url }}',
+		change: '{{ routes.cart_change_url }}',
+		update: '{{ routes.cart_update_url }}',
+		cart: '{{ routes.cart_url }}',
+		predictive: '{{ routes.predictive_search_url }}'
+	},
+	action:
+	{
+		cart:
+		{
+			add(form)
+			{
+				this.updates={};		
+				fetch(`${sectionfy.routes.add}.js`,{method: 'POST',headers: {'Content-Type': 'application/json'},body: JSON.stringify(form)})
+				.then(response => { return response.json() })
+				.then(data => 
+				{  
+					let item,response;
+					let newItems={};
+					let oldItems={};
+					for(let i in data.items)
+					{
+						item=data.items[i];	
+						response=sectionfy.apps.cart.getByKey(item.key);
+						if(response.status==false)
+						{
+							sectionfy.cart.items.unshift(item);
+							sectionfy.apps.cart.updates[item.key]=true;
+						}
+						else
+						{
+							sectionfy.apps.cart.updateItem(item);
+						}
+					}													         
+					location.href=sectionfy.routes.cart;			
+				})
+				.catch((error) => { console.error('Error:', error) });
+			}
+		}
+	},
+	apps:{},
+	ready(fn){ if (document.readyState === "complete" || document.readyState === "interactive") { setTimeout(fn, 1); } else { document.addEventListener("DOMContentLoaded", fn); } },
+	all(q){ return document.querySelectorAll(q); }
+};
+</script>	
+<script>sectionfy.cart={{ cart | json }};</script>
+<script>
+sectionfy.convert = function(price, cero = false) 
+{
+	let number = (parseFloat(price) || 0) / 100;
+	if(cero) 
+	{
+		return number.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+	}
+	return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+};
+</script>
+<script>  
+sectionfy.ready(function()
+{
+
+	window.addEventListener("load",function()
+	{      
+		window.addEventListener("resize",function()
+		{ 
+			windowControll.get();
+			console.log("=== [ RESIZE! ] ===");
+		});      
+	})	       
+});
+sectionfy.ready(function()
+{
+	document.querySelectorAll("[data-icon]").forEach(function(el)
+	{
+		let id=el.dataset.icon;
+		if(typeof globalIcons[id] != "undefined") 
+		{
+			el.innerHTML=globalIcons[id];
+		}
+	})
+});
+</script>
+
+<script>function convert_price_to_usd(price, cero = false) {price=parseInt(price);var array_number = price.toString().split(""); array_number.reverse(); var new_price = ""; var coma = ""; var count = 0; var limit = array_number.length - 1; if (cero) { initial = 0; array_number.forEach(function(num, i) { if (i <= 1) { new_price += num; } }); new_price += "."; } array_number.forEach(function(num, i) { if (i > 1) { count += 1; if (count >= 3 && i < limit) { coma = ","; count = 0; } new_price += num + coma; coma = ""; } }); array_number = new_price.toString().split(""); array_number.reverse(); new_price = ""; array_number.forEach(function(num, i) { new_price += num; }); return new_price; }</script>
+<script>function getCookie(cname) { let name = cname + "="; let decodedCookie = decodeURIComponent(document.cookie); let ca = decodedCookie.split(';'); for (let i = 0; i < ca.length; i++) { let c = ca[i]; while (c.charAt(0) == ' ') { c = c.substring(1); } if (c.indexOf(name) == 0) { return c.substring(name.length, c.length); } } return false; }</script>
+<script>function setCookie(cname, cvalue, exdays = 1) { const d = new Date(); d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000)); let expires = "expires=" + d.toUTCString(); document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/"; }</script>
+
+
+{%- if settings.favicon != blank -%}<link rel="shortcut icon" type="image/svg+xml" href="{{ settings.favicon | image_url: width: 512 }}">{%- endif -%}
+<link rel="canonical" href="{{ canonical_url }}">
+
+
+{%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}<link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>{%- endunless -%}
+
+{%- case request.page_type -%}
+	{%- when 'list-collections' -%}
+    	{%- assign page_title = 'Colecciones de insumos para uñas' -%}
+    	{%- assign page_description = 'Explora las colecciones de acrílicos e insumos profesionales para uñas de Utopick. Encuentra productos para tus técnicas y diseños.' -%}   	
+{%- endcase -%}
+<title>
+	{{- page_title -}}
+	{%- if current_tags %} – tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+  	{%- if current_page != 1 %} – Page {{ current_page }}{% endif -%}
+	{%- unless page_title contains "Utopick" %} | Utopick Colombia{% endunless -%}
+</title>
+{%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+
+
+{%- if page_image -%}
+  <meta property="og:image" content="http:{{ page_image | image_url: width: 1200 }}">
+  <meta property="og:image:secure_url" content="https:{{ page_image | image_url: width: 1200 }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+{%- else  -%}  
+  <meta property="og:image" content="http:{{ settings.image | image_url: width: 1200 }}">
+  <meta property="og:image:secure_url" content="https:{{ page_image | image_url: width: 1200 }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+{%- endif -%}
+
+
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:type" content="website">
+<meta property="og:description" content="{{ page_description | default: shop.description | escape }}">
+
+
+{%- if request.page_type == 'product' -%}
+  <meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
+  <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
+{%- endif -%}
+
+{%- if settings.social_twitter_link != blank -%}
+  <meta name="twitter:site" content="{{ settings.social_twitter_link | split: '://twitter.com' | last | prepend: '@' }}">
+{%- endif -%}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ page_description | default: shop.description | escape }}">
+{%- if page_image -%}
+  <meta name="twitter:image" content="https:{{ page_image | image_url: width: 1200 }}">
+{%- else -%}
+  <meta name="twitter:image" content="https:{{ settings.image | image_url: width: 1200 }}">
+{%- endif -%}
+
+<script>let globalIcons={user:`<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 64 64" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path d="M32 2C15.462 2 2.007 15.455 2.007 31.993c0 9.651 4.68 18.751 12.519 24.364.066.063.146.135.262.205C19.833 60.12 25.784 62 32 62s12.167-1.88 17.212-5.438c.116-.069.196-.141.262-.205a30.015 30.015 0 0 0 12.519-24.364C61.993 15.455 48.538 2 32 2zM16.116 55.051c-.015-.122-.031-.243-.042-.37-.008-.089-.017-.177-.023-.269-.019-.3-.031-.612-.031-.956 0-8.796 7.168-15.952 15.979-15.952s15.979 7.156 15.979 15.952c0 .344-.012.656-.031.956-.006.092-.015.18-.023.269-.011.127-.027.248-.042.37C43.214 58.29 37.728 60 31.998 60s-11.215-1.711-15.884-4.949zm6.908-28.536c0-4.949 4.026-8.976 8.976-8.976s8.976 4.026 8.976 8.976S36.95 35.491 32 35.491s-8.976-4.026-8.976-8.976zm26.955 26.926c0-.327-.032-.646-.05-.969-.016-.285-.015-.574-.044-.855-.035-.337-.1-.665-.153-.997-.042-.26-.068-.526-.121-.783-.072-.352-.175-.692-.267-1.036-.061-.227-.107-.459-.177-.682-.107-.343-.243-.672-.37-1.006-.081-.213-.147-.433-.236-.642-.154-.362-.335-.708-.511-1.057-.085-.169-.157-.345-.247-.51-.203-.372-.431-.726-.659-1.082-.084-.131-.156-.27-.243-.398-.233-.344-.49-.669-.746-.995-.099-.127-.188-.263-.29-.387-.266-.322-.556-.624-.844-.926-.108-.114-.206-.237-.318-.349-.292-.291-.605-.56-.916-.831-.123-.107-.236-.224-.362-.328-.308-.254-.636-.484-.961-.718-.143-.103-.277-.218-.424-.316-.32-.216-.658-.407-.992-.602-.165-.097-.322-.206-.491-.298-.354-.192-.723-.357-1.09-.525-.162-.074-.316-.162-.481-.231a17.974 17.974 0 0 0-1.317-.482c-.113-.038-.22-.087-.333-.122-.09-.028-.184-.044-.274-.071 3.507-1.834 5.91-5.503 5.91-9.727 0-6.052-4.924-10.976-10.976-10.976S21.02 20.464 21.02 26.516c0 4.224 2.403 7.893 5.91 9.727-.09.026-.185.043-.274.071-.106.033-.206.079-.311.114-.453.15-.904.306-1.34.491-.135.057-.262.13-.396.19-.397.18-.794.359-1.175.566-.169.092-.325.201-.491.298-.334.195-.672.386-.992.602-.146.099-.281.213-.424.316-.325.233-.652.464-.961.718-.126.104-.239.221-.362.328-.311.271-.624.54-.916.831-.111.111-.209.235-.318.349-.288.303-.577.604-.844.926-.103.124-.191.26-.29.387-.256.326-.513.652-.746.995-.087.128-.159.267-.243.398-.227.355-.456.71-.659 1.082-.085.156-.152.322-.233.481-.182.359-.367.715-.525 1.087-.081.191-.141.392-.216.586-.135.351-.277.7-.39 1.061-.07.223-.116.456-.177.682-.093.344-.195.684-.267 1.036-.053.257-.079.522-.121.783-.053.332-.118.659-.153.997-.029.281-.029.57-.044.855-.018.323-.05.642-.05.969A28.022 28.022 0 0 1 3.998 31.995c0-15.436 12.558-27.993 27.993-27.993S59.984 16.56 59.984 31.995c0 8.3-3.707 16.165-10.014 21.447z" fill="#282828" opacity="1" data-original="#282828"></path></g></svg>`};</script>
+<script>let famiVerify={ swiper(fn) { if(typeof Swiper == "undefined") { return setTimeout(() => { famiVerify.swiper(fn) }, 500); } return fn(); } };</script>
+<script>	
+window.addEventListener("load",function() 
+{
+	function getResource(src)
+	{
+		return fetch(src)
+		.then(response => { return response.text() })
+		.then(resource =>
+		{
+			return resource
+		});		
+	}
+	async function getPack(pack)
+	{
+		let styleData = await getResource(pack.style);
+		let scriptData = await getResource(pack.script);
+
+		let styleTag=document.createElement("style");
+		let scriptTag=document.createElement("script");
+
+		styleTag.innerHTML=styleData;
+		scriptTag.innerHTML=scriptData;
+
+		document.body.append(styleTag);				
+		document.body.append(scriptTag);						
+	}
+	exist={};
+	document.querySelectorAll("[data-require]").forEach(element => 
+	{
+		exist[element.dataset.require]=1;
+	});	
+
+
+})
+</script>
+<script>
+let windowControll=
+{
+	W:null,
+	H:null,
+	get:function()
+	{
+		this.W=window.innerWidth;
+		this.H=window.innerHeight;
+	}
+}
+sectionfy.ready(function()
+{
+  const lazyImages = document.querySelectorAll('img.lazy-load');
+
+  const imageObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        // Pasamos el data-src al src real
+		if(windowControll.W==null){ windowControll.get();}
+		let total=windowControll.W;
+		if(typeof img.dataset.calculate != "undefined")
+		{
+			let porcen=parseFloat(img.dataset.calculate);
+			total=(windowControll.W * porcen ) / 100;
+			if(typeof img.dataset.min != "undefined")
+			{
+				let min=parseInt(img.dataset.min);
+				if(min>total)
+				{
+					total=min;
+				}
+			}
+		}
+		img.src = img.dataset.src.replace('width=1', `width=${total}`);
+		if(typeof img.dataset.src2 != "undefined")
+		{
+			img.dataset.src2 = img.dataset.src2.replace('width=1', `width=${total}`);
+		}
+        img.classList.remove('lazy-load');
+        // Dejamos de observar esta imagen
+        observer.unobserve(img);
+      }
+    });
+  }, {
+    // rootMargin: "0px 0px 50% 0px" activa la carga cuando el 
+    // elemento está a un 50% de distancia de entrar al viewport
+    rootMargin: "0px 0px 50% 0px", 
+    threshold: 0.01
+  });
+  lazyImages.forEach(image => imageObserver.observe(image));	
+})
+</script>
+<!---[ head ]--->
+<!-- [SEO] Schema Organization & WebSite Optimizado -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ shop.url }}/#organization",
+      "name": {{ shop.name | json }},
+      "url": "{{ shop.url }}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{% if settings.logo != blank %}{{ settings.logo | image_url: width: 500 | prepend: 'https:' }}{% else %}{{ 'logo-utopick-lab.svg' | asset_url | prepend: 'https:' }}{% endif %}"
+      },
+      "sameAs": [
+        "https://www.facebook.com/utopickcolombia",
+        "https://www.instagram.com/u_topick"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": {{ shop.phone | json }},
+        "contactType": "customer service",
+        "areaServed": "CO",
+        "availableLanguage": "Spanish"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ shop.url }}/#website",
+      "url": "{{ shop.url }}",
+      "name": {{ shop.name | json }},
+      "publisher": {
+        "@id": "{{ shop.url }}/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "{{ shop.url }}/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>
+<!-- [SEO] Schema BreadcrumbList Dinámico -->
+{%- unless request.page_type == 'index' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "{{ shop.url }}"
+    }
+    {%- if request.page_type == 'collection' -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ collection.title | json }},
+      "item": "{{ shop.url }}{{ collection.url }}"
+    }
+    {%- elsif request.page_type == 'product' -%}
+      {%- if collection -%}
+      ,{
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ collection.title | json }},
+        "item": "{{ shop.url }}{{ collection.url }}"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": {{ product.title | json }},
+        "item": "{{ shop.url }}{{ product.url }}"
+      }
+      {%- else -%}
+      ,{
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ product.title | json }},
+        "item": "{{ shop.url }}{{ product.url }}"
+      }
+      {%- endif -%}
+    {%- elsif request.page_type == 'page' -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ page.title | json }},
+      "item": "{{ shop.url }}{{ page.url }}"
+    }
+    {%- endif -%}
+  ]
+}
+</script>
+{%- endunless -%}

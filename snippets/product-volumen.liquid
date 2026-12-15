@@ -1,0 +1,207 @@
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- if product.metafields.custom["volumen_precios"] != blank -%}
+{%- assign index = 1 -%}
+{% assign customW = 150 %}
+{%- capture img -%}<img src="{{ 'loader.svg' | asset_url }}" data-min="customW" data-calculate="33" class="lazy-load" data-src="{{ product.featured_image | image_url: width: customW }}" alt="{{ product.featured_image.alt | escape }}"    width="{{customW}}" height="{{ customW | divided_by: product.featured_image.aspect_ratio | round }}" >{%- endcapture -%}
+
+<div class="volumen" style="display:none;min-height: 212px;">
+    <h2>Lleva más, paga menos</h2>
+    <ul class="volumen-cards">
+        <li data-quantity="{{index}}" class="selected">  
+            {{ img  }}              
+            <div class="precios">
+                {%- if product.compare_at_price > product.price -%}
+                    <s>{{ product.compare_at_price |  times: index | money_without_trailing_zeros  }}</s>
+                {%- endif -%}
+                <b>{{ product.price | money_without_trailing_zeros  }}</b>
+            </div>
+        </li>
+        {%- for price in product.metafields.custom.volumen_precios.value -%}
+            {%- assign index = index |  plus: 1 -%}
+            <li data-quantity="{{index}}">     
+                <div class="carton">&nbsp;</div>
+                {{ img  }}           
+                <div class="card-discount">X{{index}}</div> 
+                <div class="precios">
+                    <s>{{ product.price |  times: index | money_without_trailing_zeros  }}</s>
+                    <b>{{ price | money_without_trailing_zeros  }}</b>
+                </div>
+            </li>
+        {%- endfor -%}
+    </ul> 
+</div>
+   
+<style>
+.volumen
+{
+    width: 100%;
+    padding: 10px 0;
+    flex-shrink: 0;
+}
+.volumen h2 
+{
+    font-size: 16px;   
+    margin-bottom: 25px; 
+}
+.volumen-cards
+{
+    gap: 4px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-content: flex-start;
+    justify-content: flex-start;
+}
+.volumen-cards img  
+{
+    width: 100%;
+    height: 100px;
+    object-fit: cover;    
+}
+.volumen-cards .precios
+{
+    width: 100%;
+    text-align: left;
+}
+.volumen-cards b
+{
+    font-size: 12px;    
+}
+.volumen-cards s
+{
+    font-size: 10px;
+    color: #949494;
+    margin-right: 6px;
+}
+.volumen-cards .card-discount
+{
+    background: #ff595a;
+    color: #282828;
+    font-weight:900;
+    font-size: 14px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    box-shadow: 1px 1px 7px #282828;
+}
+.volumen-cards li
+{
+    background-color: #ff595a;
+    width: calc( 33.33% - 10px );
+    max-width: 150px;
+    height: 150px;
+    cursor: pointer;
+    padding: 6px;
+    border: 1px solid #ff595a;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: column;
+    align-content: center;
+    flex-wrap: nowrap;  
+    position: relative;
+    border-radius: 3px;
+}  
+.volumen-cards li .carton
+{
+        width: 100%;
+        height: 14px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color:#ff595a;
+        z-index: 2;
+        border-radius: 12px;
+}
+.volumen-cards li:nth-child(2)::before,
+.volumen-cards li:nth-child(3)::before  
+{
+    content: " Más popular";
+    position: absolute;
+    right: 0px;
+    top: -11px;
+    background: #ff595a;
+    width: 100px;
+    height: 20px;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+}
+.volumen-cards li:nth-child(2)::after,
+.volumen-cards li:nth-child(3)::after  
+{
+    content: " ";
+    position: absolute;
+    right: 83px;
+    top: -9px;
+    background: #8b703d;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    rotate: 99deg;
+}
+.volumen-cards li:nth-child(3)::before  
+{
+    content: "Mejor precio";
+}
+.volumen-cards li.selected
+{
+    border-color: #337061;
+}
+@media screen and (max-width: 768px) 
+{
+    .volumen-cards b,
+    .volumen-cards s
+    {
+        width: 100%;
+        font-size: 12px;
+    }
+    .volumen-cards .precios
+    {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: center;    
+    }
+}
+</style>
+<script>
+sectionfy.ready(function()
+{
+    let section=document.querySelector("{{id}}");
+    let quantity=section.querySelector(".product-form .quantity");
+    let all=section.querySelectorAll(".volumen-cards li");
+    let select=section.querySelector('[name="id"]');   
+    all.forEach(function(card) {
+        card.addEventListener("click", function() {
+            // 1. Asignar el valor
+            quantity.value = this.dataset.quantity;
+
+            // 2. Limpiar la clase "selected" de todos
+            all.forEach(function(c) { 
+                c.classList.remove("selected"); 
+            });
+
+            // 3. Agregar clase al elemento clickeado
+            this.classList.add("selected");
+
+
+        });
+    });
+    section.querySelector(".volumen").style.display="block";
+});    
+</script>
+{%- endif -%}

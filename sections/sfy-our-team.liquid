@@ -1,0 +1,212 @@
+{{ 'section-sfy-our-team.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+
+<h1 class="about-title">{{set.title}}</h1>
+
+<div class="carousel-container">
+    <button class="nav-arrow left">‹</button>
+    <div class="carousel-track">
+        {%- for block in section.blocks -%}
+        <div class="card" data-index="{{ forloop.index0 }}">
+            <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.name | escape }}">
+        </div>
+        {%- endfor -%}
+    </div>
+    <button class="nav-arrow right">›</button>
+</div>
+
+<div class="member-info">
+    <h2 class="member-name">{{ section.blocks.first.settings.name }}</h2>
+    <p class="member-role">{{ section.blocks.first.settings.role }}</p>
+</div>
+
+<div class="dots">
+    {%- for block in section.blocks -%}
+    <div class="dot {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}"></div>
+    {%- endfor -%}
+</div>
+
+<style>
+{{id}}
+{
+    margin: {{set["margin"]}};
+    padding: {{set["padding"]}};
+}
+@media screen and (max-width: 768px)
+{
+    {{id}}
+    {
+        margin: {{set["margin-mobile"]}};
+        padding: {{set["padding-mobile"]}};
+    }
+}
+</style>
+
+<script>
+const teamMembers = [
+    {% for block in section.blocks %}
+    { name: "{{ block.settings.name }}", role: "{{ block.settings.role }}" }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+];
+
+const cards = document.querySelectorAll(".card");
+const dots = document.querySelectorAll(".dot");
+const memberName = document.querySelector(".member-name");
+const memberRole = document.querySelector(".member-role");
+const leftArrow = document.querySelector(".nav-arrow.left");
+const rightArrow = document.querySelector(".nav-arrow.right");
+
+let currentIndex = 0;
+let isAnimating = false;
+
+function updateCarousel(newIndex) {
+    if (isAnimating) return;
+    isAnimating = true;
+
+    currentIndex = (newIndex + cards.length) % cards.length;
+
+    cards.forEach((card, i) => {
+        const offset = (i - currentIndex + cards.length) % cards.length;
+
+        card.classList.remove("center","left-1","left-2","right-1","right-2","hidden");
+
+        if (offset === 0) card.classList.add("center");
+        else if (offset === 1) card.classList.add("right-1");
+        else if (offset === 2) card.classList.add("right-2");
+        else if (offset === cards.length - 1) card.classList.add("left-1");
+        else if (offset === cards.length - 2) card.classList.add("left-2");
+        else card.classList.add("hidden");
+    });
+
+    dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentIndex);
+    });
+
+    memberName.style.opacity = "0";
+    memberRole.style.opacity = "0";
+
+    setTimeout(() => {
+        memberName.textContent = teamMembers[currentIndex].name;
+        memberRole.textContent = teamMembers[currentIndex].role;
+        memberName.style.opacity = "1";
+        memberRole.style.opacity = "1";
+    }, 300);
+
+    setTimeout(() => {
+        isAnimating = false;
+    }, 800);
+}
+
+leftArrow.addEventListener("click", () => updateCarousel(currentIndex - 1));
+rightArrow.addEventListener("click", () => updateCarousel(currentIndex + 1));
+
+dots.forEach((dot, i) => dot.addEventListener("click", () => updateCarousel(i)));
+cards.forEach((card, i) => card.addEventListener("click", () => updateCarousel(i)));
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") updateCarousel(currentIndex - 1);
+    else if (e.key === "ArrowRight") updateCarousel(currentIndex + 1);
+});
+
+let touchStartX = 0, touchEndX = 0;
+document.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; });
+document.addEventListener("touchend", (e) => { touchEndX = e.changedTouches[0].screenX; handleSwipe(); });
+
+function handleSwipe() {
+    const swipeThreshold = 50;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) updateCarousel(currentIndex + 1);
+        else updateCarousel(currentIndex - 1);
+    }
+}
+
+updateCarousel(0);
+</script>
+
+{% schema %}
+{
+    "name": "⭐Sfy Our team",
+    "class": "sfy-our-team",
+    "settings": 
+	[
+		{
+			"id": "title",
+			"type": "text",
+			"label": "Section title",
+			"default": "OUR TEAM"
+		},		
+        {
+            "type": "header",
+            "content": "General Styles"
+        },
+        {
+            "type": "color",
+            "id": "color",
+            "label": "Text color",
+            "default": "#282828"
+        },
+        {
+            "type": "color_background",
+            "id": "background",
+            "label": "Background color"
+        },
+        {
+            "type": "text",
+            "id": "padding",
+            "label": "Padding",
+            "default": "0"
+        },
+        {
+            "type": "text",
+            "id": "padding-mobile",
+            "label": "Padding (mobile)",
+            "default": "0"
+        },
+        {
+            "type": "text",
+            "id": "margin",
+            "label": "Margin",
+            "default": "0 auto"
+        },
+        {
+            "type": "text",
+            "id": "margin-mobile",
+            "label": "Margin (mobile)",
+            "default": "0 auto"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "member",
+            "name": "Team Member",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Member Image"
+                },
+                {
+                    "type": "text",
+                    "id": "name",
+                    "label": "Member Name",
+                    "default": "John Doe"
+                },
+                {
+                    "type": "text",
+                    "id": "role",
+                    "label": "Member Role",
+                    "default": "Founder"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "⭐Sfy Our team",
+            "category": "Sectionfy"
+        }
+    ]
+}
+{% endschema %}

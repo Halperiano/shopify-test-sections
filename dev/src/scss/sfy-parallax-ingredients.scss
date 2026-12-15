@@ -1,0 +1,262 @@
+.utopick-hero {
+  position: relative;
+  width: 100%;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding-top: 60px;
+  box-sizing: border-box;
+
+  &__floating-wrapper {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  &__floating-item {
+    position: absolute;
+    left: var(--pos-x);
+    top: var(--pos-y);
+    z-index: var(--z-index);
+    transform: translate(-50%, -50%) scale(var(--scale));
+    will-change: transform;    
+    /* Se eliminó transition: transform para no generar desfase o temblor con requestAnimationFrame */
+
+    img {
+      display: block;
+      width: auto;
+      max-width: 180px;
+      height: auto;
+    }
+  }
+
+  &__container {
+    position: relative;
+    z-index: 3;
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    align-items: center;
+    gap: 20px;
+    flex-grow: 1;
+  }
+
+	&__col 
+	{
+		display: flex;
+		flex-direction: column;
+		gap: 15px;
+
+		&--left {
+		text-align: left;
+		align-items: flex-start;
+		}
+
+		&--right 
+		{
+			text-align: right;
+			align-items: flex-end;
+			
+			.utopick-hero__title 
+			{
+				color: #ffffff; 
+				text-transform: unset;
+				font-size: clamp(1.2rem, 3vw, 1.8rem); /* Tamaño base del texto "libre de..." */
+				
+				b
+				{
+					text-transform: uppercase;
+					font-size: 2.5em;
+					line-height: 1;  				
+				}
+			}
+		}
+
+		&--center {
+		justify-content: center;
+		align-items: center;
+		}
+  }
+
+	&__title 
+	{
+			font-family: "Poppins", sans-serif;
+			font-weight: 800;
+			font-size: clamp(2.2rem, 4vw, 3.8rem);
+			color: #ff595a;
+			margin-bottom: 0;
+			line-height: 1.1;
+			margin-top: 0;
+			margin-left: 0;
+			margin-right: 0;
+			text-transform: uppercase;
+			text-shadow: 0 2px 10px rgba(0,0,0,.1);
+			display: block;			
+			gap: 0;
+
+			span.highlight-box
+			{
+				/* Estilos para el span .highlight-box */
+				background-color: #ff595a; /* Mismo rojo */
+				color: #ffdce0; /* Texto blanco dentro de la caja */
+				padding: 4px 14px;
+				display: inline-block;
+				font-size: 1em; /* Mismo tamaño interno que el título principal o ajustado */
+				font-weight: 800; /* Asegurar que la fuente interna también sea bold */
+				letter-spacing: 0.5px; 
+				text-shadow: none; /* Elimina la sombra para legibilidad interna */
+			} 
+      span.min
+    {
+        font-size: 12px;
+        width: 100%;
+        color: white;
+        display: flex;
+        margin-top: 15px;
+        @media (max-width: 991px) 
+        {
+          justify-content: center;          
+        }
+    }
+	}
+
+  &__subtitle {
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);  
+    color: #FFFFFF;
+    margin: 0;
+    font-weight: 500;
+  }
+
+  &__btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #ff595a;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+    &:hover {
+      background-color: #FFFFFF;
+      color: #ff595a !important;
+      transform: translateY(-3px);
+    }
+  }
+
+  &__main-image-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__main-image {
+    border-radius: 20px;
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15));
+  }
+
+  /* Marquee continuo */
+  &__marquee-bar {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    background-color: #fff;
+    color: #ff595a;
+    padding: 12px 0;
+    overflow: hidden;
+    margin-top: 30px;
+  }
+
+  &__marquee-track {
+    display: flex;
+    width: max-content;
+    animation: utopickMarquee var(--marquee-speed) linear infinite;
+  }
+
+  &__marquee-content {
+    display: flex;
+    white-space: nowrap;
+
+    span 
+    {
+      font-weight:900;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0 30px;
+      display: inline-flex;
+      align-items: center;
+
+      &::after {
+        content: "•";
+        margin-left: 60px;
+      }
+    }
+  }
+
+  /* Media Queries Responsive */
+  @media (max-width: 991px) {
+    &__container {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 30px;
+    }
+
+    &__col {
+      &--left,
+      &--right {
+        text-align: center;
+        align-items: center;
+      }
+
+      &--left {
+        order: 1;
+      }
+
+      &--center {
+        order: 2;
+      }
+
+      &--right {
+        order: 3;
+      }
+    }
+  }
+
+@media (max-width: 768px) {
+    .hide-mobile {
+      display: none !important;
+    }
+
+    /* Asignamos las variables de móvil y removemos el límite de ancho para que el scale haga su trabajo */
+    &__floating-item {
+      left: var(--pos-x-mobile) !important;
+      top: var(--pos-y-mobile) !important;
+      --scale: var(--scale-mobile) !important;
+
+      img {
+        max-width: none; 
+      }
+    }
+  }
+}
+
+@keyframes utopickMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

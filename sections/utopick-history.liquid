@@ -1,0 +1,460 @@
+{{ 'utopick-lab.css' | asset_url | stylesheet_tag }}
+
+<div class="ul-wrap">
+  <section class="ul-section ul-history" id="historia">
+    <div class="ul-container ul-grid-2">
+
+      <!-- Imagen izquierda -->
+      <div class="ul-history__media">
+        <!-- Eyebrow solo visible en mobile, encima de la imagen -->
+        <span class="ul-eyebrow--mobile-top">{{ section.settings.eyebrow }}</span>
+        {%- if section.settings.image != blank -%}
+          <img
+            class="ul-img"
+            src="{{ section.settings.image | image_url: width: 1200 }}"
+            alt="{{ section.settings.title | escape }}"
+            loading="lazy"
+            width="1200" height="900">
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'ul-img' }}
+        {%- endif -%}
+      </div>
+
+      <!-- Texto derecho -->
+      <div class="ul-history__content">
+        <span class="ul-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2>{{ section.settings.title }}</h2>
+        <div class="ul-history__text">{{ section.settings.text }}</div>
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="ul-stats" id="ul-stats-{{ section.id }}">
+            {%- for block in section.blocks -%}
+              <div class="ul-stats__item" {{ block.shopify_attributes }}>
+                <!--
+                  data-counter: valor objetivo completo (ej: "56+", "300K", "34")
+                  Empieza mostrando "0" y el JS lo anima hasta el valor real
+                -->
+                <div class="num" data-counter="{{ block.settings.number }}">0</div>
+                <div class="lbl">{{ block.settings.label }}</div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<style>
+  .ul-history,
+  #shopify-section-{{ section.id }} {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    margin-top: 0 !important;
+    margin-bottom: -30px !important; /* Reducir espaciado entre Historia y Proceso en escritorio */
+  }
+
+  .ul-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .ul-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Efecto de resplandor morado detrás de la imagen */
+  .ul-history__media {
+    position: relative;
+  }
+  
+  .ul-history__media::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(138, 43, 226, 0.12) 0%, rgba(255,255,255,0) 65%);
+    z-index: -1;
+    border-radius: 50%;
+  }
+
+  .ul-img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Títulos y números: MADE OUTER SANS (BOLD) */
+  .ul-eyebrow, 
+  .ul-history__content h2,
+  .ul-stats__item .num {
+    font-weight:900 !important; 
+  }
+
+  /* Párrafos y etiquetas pequeñas: POPPINS */
+  .ul-history__text,
+  .ul-history__text p,
+  .ul-stats__item .lbl {
+    
+  }
+
+  /* Eyebrow clone: oculto en escritorio con !important para no ser anulado */
+  .ul-eyebrow--mobile-top {
+    display: none !important;
+  }
+
+  .ul-eyebrow {
+    display: block;
+    color: #8a2be2;
+    font-size: 14px; /* Ajustado a 14px en escritorio */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .ul-history__content h2 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: #111827;
+  }
+
+  .ul-history__text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #4b5563;
+    margin-bottom: 40px;
+  }
+
+  .ul-history__text p {
+    margin-bottom: 16px;
+  }
+
+  .ul-history__text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ul-history__text strong {
+    font-weight: 700;
+  }
+
+  /* --- Estadísticas --- */
+  .ul-stats {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 48px; 
+  }
+
+  .ul-stats__item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ul-stats__item .num {
+    font-size: 40px;
+    color: #8a2be2;
+    line-height: 1;
+    margin-bottom: 8px;
+    /* Transición suave al cambiar el número */
+    transition: opacity 0.1s ease;
+  }
+
+  .ul-stats__item .lbl {
+    font-size: 13px;
+    font-weight: 400;
+    color: #6b7280;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 991px) {
+    .ul-history,
+    #shopify-section-{{ section.id }} {
+      padding-bottom: 0 !important;
+      margin-bottom: -35px !important; /* Elimina la distancia del divisor hacia la siguiente sección en móvil */
+    }
+
+    .ul-grid-2 {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+
+    /* Mobile: badge centrado con fondo morado encima de la imagen */
+    .ul-eyebrow--mobile-top {
+      display: inline-block !important;
+      background-color: #7835BB !important;
+      color: #fdfff5 !important;
+      font-size: 15px !important;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-radius: 10px;
+      padding: 6px 18px;
+      margin-bottom: 14px;
+      
+      font-weight:900 !important;
+    }
+
+    /* Centrar el badge */
+    .ul-history__media {
+      text-align: center;
+    }
+
+    /* Ocultar eyebrow original en mobile con !important */
+    .ul-history__content .ul-eyebrow {
+      display: none !important;
+    }
+
+    /* Estadísticas en fila horizontal con divisor morado abajo */
+    #ul-stats-{{ section.id }} {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: flex-start !important;
+      justify-content: flex-start !important;
+      gap: 20px !important;
+      overflow-x: auto;
+      border-bottom: 2px solid #7835BB !important; /* Divisor morado abajo */
+      padding-bottom: 20px !important;
+      margin-bottom: 10px !important; /* Reducido de 20px a 10px para acercarlo al divisor */
+    }
+
+    #ul-stats-{{ section.id }} .ul-stats__item {
+      flex: 0 0 auto;
+    }
+
+    #ul-stats-{{ section.id }} .ul-stats__item .num {
+      font-size: 21px !important; /* Reducido 2px (era 40px) */
+    }
+
+    #ul-stats-{{ section.id }} .ul-stats__item .lbl {
+      font-size: 9.5px !important; /* Reducido 2px (era 13px) */
+    }
+  }
+
+  @media (max-width: 575px) {
+    .ul-history__content h2 {
+      font-size: 32px;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  /**
+   * Parsea un valor como "56+", "300K", "34", "1.5M", etc.
+   * Devuelve { num: número final, suffix: texto extra al final }
+   *
+   * Lógica:
+   *  - Extrae la parte numérica (puede incluir punto decimal)
+   *  - Detecta si tiene multiplicador: K = x1000, M = x1000000
+   *  - El resto (ej: "+") se añade como sufijo visual
+   */
+  function parseCounter(raw) {
+    var str = raw.trim();
+
+    // Detectar multiplicadores K / M (case-insensitive)
+    var multiplier = 1;
+    var suffix = '';
+
+    // Buscar el número al inicio
+    var numMatch = str.match(/^([\d.]+)/);
+    if (!numMatch) {
+      // Si no empieza con número, mostrar el valor tal cual sin animar
+      return { num: null, suffix: str };
+    }
+
+    var numStr   = numMatch[1];
+    var rest     = str.slice(numStr.length); // ej: "K", "+", "K+", "M", ""
+
+    // Detectar K o M al inicio del "rest"
+    if (/^[Kk]/.test(rest)) {
+      multiplier = 1000;
+      suffix = rest.slice(1); // lo que queda después de la K, ej "+"
+    } else if (/^[Mm]/.test(rest)) {
+      multiplier = 1000000;
+      suffix = rest.slice(1);
+    } else {
+      suffix = rest; // ej "+", ""
+    }
+
+    var num = parseFloat(numStr) * multiplier;
+
+    // Sufijo visual incluye el multiplicador original para mostrarlo en la UI
+    // ej: "300K" → sufijo visible = "K", "56+" → sufijo = "+"
+    var displaySuffix = (multiplier === 1000 ? 'K' : multiplier === 1000000 ? 'M' : '') + suffix;
+
+    return { num: num, displaySuffix: displaySuffix, multiplier: multiplier };
+  }
+
+  /**
+   * Formatea el número durante la animación.
+   * Si el valor final usa K/M, muestra con ese sufijo mientras cuenta.
+   */
+  function formatCount(current, parsed) {
+    if (parsed.multiplier === 1000) {
+      // Mostrar como número entero dividido entre 1000 con 0 decimales
+      var val = current / 1000;
+      return (Number.isInteger(val) ? val : val.toFixed(0)) + 'K' + (parsed.displaySuffix.replace('K','') || '');
+    } else if (parsed.multiplier === 1000000) {
+      var val = current / 1000000;
+      return (Number.isInteger(val) ? val : val.toFixed(1)) + 'M' + (parsed.displaySuffix.replace('M','') || '');
+    } else {
+      return Math.round(current) + (parsed.displaySuffix || '');
+    }
+  }
+
+  /**
+   * Anima un elemento .num desde 0 hasta su valor objetivo.
+   * Duración: ~1800ms con easing ease-out.
+   */
+  function animateCounter(el) {
+    var raw    = el.getAttribute('data-counter');
+    var parsed = parseCounter(raw);
+
+    // Si no hay número que animar, simplemente mostrar el valor original
+    if (parsed.num === null) {
+      el.textContent = raw;
+      return;
+    }
+
+    var target   = parsed.num;
+    var duration = 1800; // ms
+    var start    = null;
+
+    function easeOut(t) {
+      // Cubic ease-out: rápido al principio, lento al final
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function step(timestamp) {
+      if (!start) start = timestamp;
+      var elapsed  = timestamp - start;
+      var progress = Math.min(elapsed / duration, 1);
+      var eased    = easeOut(progress);
+      var current  = eased * target;
+
+      el.textContent = formatCount(current, parsed);
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        // Asegurar que el valor final sea exactamente el original
+        el.textContent = raw;
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  /**
+   * Inicia la animación de todos los contadores dentro de #ul-stats-<id>
+   * Solo se ejecuta UNA VEZ gracias al unobserve.
+   */
+  function initCounters(statsContainer) {
+    var counters = statsContainer.querySelectorAll('.num[data-counter]');
+
+    if (!counters.length) return;
+
+    // IntersectionObserver: dispara cuando la sección entra en pantalla al 30%
+    var observer = new IntersectionObserver(function(entries, obs) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          counters.forEach(function(el) {
+            animateCounter(el);
+          });
+          obs.unobserve(entry.target); // Solo animar una vez
+        }
+      });
+    }, {
+      threshold: 0.3 // 30% visible antes de disparar
+    });
+
+    observer.observe(statsContainer);
+  }
+
+  // Arrancar cuando el DOM esté listo
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      var container = document.getElementById('ul-stats-{{ section.id }}');
+      if (container) initCounters(container);
+    });
+  } else {
+    var container = document.getElementById('ul-stats-{{ section.id }}');
+    if (container) initCounters(container);
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Utopick · Historia",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen del laboratorio"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "QUIÉNES SOMOS"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Tu marca de cosméticos, sin estrés"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Descripción",
+      "default": "<p>Somos un laboratorio cosmético especializado en el desarrollo y fabricación de productos para la industria de las uñas y el cuidado corporal. Acompañamos a emprendedores y marcas en la creación de productos de alta calidad con respaldo técnico, regulatorio y productivo.</p><p>Nuestro objetivo es acompañarte en todo el proceso para que puedas crear tu propia línea de productos con respaldo técnico y regulatorio, <strong>sin estrés.</strong></p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Estadística",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Número / Valor",
+          "info": "Acepta formatos como: 34, 56+, 300K, 1.5M",
+          "default": "34"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Descripción",
+          "default": "Clientes activos"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Utopick · Historia",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "34", "label": "Clientes activos" } },
+        { "type": "stat", "settings": { "number": "56+", "label": "Marcas desarrolladas" } },
+        { "type": "stat", "settings": { "number": "300K", "label": "Unidades / mes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,309 @@
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+<style>
+.hero-slider-seo{position:relative;display:block;width:100%;overflow:hidden}.hero-slider-seo .seo-slider-wrapper{display:flex;width:100%;height:var(--slider-height-mobile);transition:transform .5s cubic-bezier(0.25, 1, 0.5, 1);will-change:transform;text-shadow:0 2px 2px rgba(0,0,0,.14),0 3px 1px rgba(0,0,0,.12),0 1px 5px rgba(0,0,0,.2)}@media(min-width: 768px){.hero-slider-seo .seo-slider-wrapper{height:var(--slider-height-desktop)}}.hero-slider-seo .seo-slide{position:relative;flex:0 0 100%;width:100%;height:100%;overflow:hidden}.hero-slider-seo .seo-slide__media{position:absolute;top:0;left:0;width:100%;height:100%;-o-object-fit:cover;object-fit:cover;pointer-events:none}.hero-slider-seo .seo-slide__overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:var(--overlay-bg);z-index:1}.hero-slider-seo .seo-slide__content{position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);z-index:2;width:90%;max-width:800px;text-align:var(--text-align);color:#fdfff5;padding:var(--global-space)}@media(max-width: 768px){.hero-slider-seo .seo-slide__content{top:unset;bottom:0%}}.hero-slider-seo .seo-slide__title{font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1.2;margin:0 0 15px 0}.hero-slider-seo .seo-slide__text{font-size:clamp(1rem,2vw,1.25rem);line-height:1.5;margin:0 0 25px 0;color:#fff}.hero-slider-seo .seo-slide__btn{display:inline-block;padding:12px 30px;background-color:var(--btn-bg-color);color:var(--btn-text-color);text-decoration:none;font-weight:600;border-radius:4px;transition:opacity .3s}.hero-slider-seo .seo-slide__btn:hover{opacity:.9}.hero-slider-seo .seo-slider-nav{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3}.hero-slider-seo .seo-slider-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.5);border:none;cursor:pointer;padding:0;transition:background .3s}.hero-slider-seo .seo-slider-dot--active{background:#fdfff5;width:24px;border-radius:6px}  
+</style>
+<style>
+  {{ id }} {
+    --slider-height-mobile: {{ set.height_mobile }}vh;
+    --slider-height-desktop: {{ set.height_desktop }}vh;
+    --overlay-bg: rgba(0, 0, 0, {{ set.overlay_opacity | cubic_bezier | divided_by: 100.0 }});
+    --text-align: {{ set.content_alignment }};
+    --btn-bg-color: {{ set.btn_bg_color }};
+    --btn-text-color: {{ set.btn_text_color }};
+  }
+</style>
+<div class="seo-slider-container" aria-label="Hero Showcase">
+  <div class="seo-slider-wrapper">
+    {%- for block in section.blocks -%}
+      {%- assign bset = block.settings -%}
+      <div class="seo-slide" {{ block.shopify_attributes }} data-index="{{ forloop.index0 }}">
+        <div class="seo-slide__overlay"></div>
+
+        {%- if bset.media_type == 'image' -%}
+          {%- if bset.image_desktop != blank -%}
+            <picture>
+              {%- if bset.image_mobile != blank -%}
+                <source media="(max-width: 767px)" 
+                        srcset="{{ bset.image_mobile | image_url: width: 400 }} 400w, {{ bset.image_mobile | image_url: width: 800 }} 800w" 
+                        sizes="100vw">
+              {%- endif -%}
+              <img 
+                src="{{ bset.image_desktop | image_url: width: 1200 }}"
+                srcset="{{ bset.image_desktop | image_url: width: 1200 }} 1200w, {{ bset.image_desktop | image_url: width: 1920 }} 1920w"
+                sizes="100vw"
+                alt="{{ bset.title | escape }}"
+                class="seo-slide__media"
+                {% if forloop.first %}
+                  fetchpriority="high"
+                  loading="eager"
+                {% else %}
+                  loading="lazy"
+                {% endif %}
+                width="{{ bset.image_desktop.width }}"
+                height="{{ bset.image_desktop.height }}"
+              >
+            </picture>
+          {%- endif -%}
+
+        {%- else -%}
+          {%- if bset.video_url != blank -%}
+            {%- if forloop.first -%}
+              {% comment %} Fallback LCP para video si está en primer slide (No recomendado, pero seguro) {% endcomment %}
+              <video class="seo-slide__media" autoplay loop muted playsinline poster="{{ bset.video_poster | image_url: width: 1920 }}">
+                <source src="{{ bset.video_url }}" type="video/mp4">
+              </video>
+            {%- else -%}
+              {% comment %} Lazyloading real de video nativo para slides secundarios {% endcomment %}
+              <video class="seo-slide__media lazy-video" loop muted playsinline data-src="{{ bset.video_url }}" poster="{{ bset.video_poster | image_url: width: 1200 }}">
+              </video>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+
+        <div class="seo-slide__content">
+          {%- if bset.title != blank -%}
+              <h1 class="seo-slide__title">{{ bset.title }}</h1>
+          {%- endif -%}
+          
+          {%- if bset.text != blank -%}
+            <p class="seo-slide__text">{{ bset.text }}</p>
+          {%- endif -%}
+
+          {%- if bset.btn_link != blank and bset.btn_label != blank -%}
+            <a href="{{ bset.btn_link }}" class="seo-slide__btn">{{ bset.btn_label }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="seo-slider-nav">
+      {%- for block in section.blocks -%}
+        <button class="seo-slider-dot{% if forloop.first %} seo-slider-dot--active{% endif %}" aria-label="Go to slide {{ forloop.index }}"></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const section = document.querySelector("{{ id }}");
+  if (!section) return;
+
+  const wrapper = section.querySelector(".seo-slider-wrapper");
+  const slides = section.querySelectorAll(".seo-slide");
+  const dots = section.querySelectorAll(".seo-slider-dot");
+  
+  if (slides.length <= 1) return;
+
+  let currentIndex = 0;
+  const totalSlides = slides.length;
+  const autoplaySpeed = {{ set.autoplay_speed | times: 1000 }};
+
+  function updateSlider(index) {
+    currentIndex = index;
+    wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+    
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("seo-slider-dot--active", i === currentIndex);
+    });
+
+    // Control dinámico de Lazyload de Videos en slides activos/adyacentes
+    const activeSlide = slides[currentIndex];
+    const video = activeSlide.querySelector(".lazy-video");
+    if (video && !video.src) {
+      video.src = video.dataset.src;
+      video.load();
+    }
+    
+    // Reproducir video actual, pausar los demás para ahorrar CPU (INP/CLS)
+    slides.forEach((slide, i) => {
+      const v = slide.querySelector("video");
+      if (v) {
+        if (i === currentIndex) {
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      }
+    });
+  }
+
+  // Intersección (Lazyload inteligente para no consumir hilos de ejecución antes de tiempo)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (autoplaySpeed > 0) {
+          setInterval(() => {
+            let nextIndex = (currentIndex + 1) % totalSlides;
+            updateSlider(nextIndex);
+          }, autoplaySpeed);
+        }
+        observer.unobserve(section);
+      }
+    });
+  }, { rootMargin: "100px" });
+
+  observer.observe(section);
+
+  // Eventos de Navegación por puntos
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => updateSlider(index));
+  });
+
+  // Soporte Swipe Móvil Táctil (Ligero, sin librerías)
+  let touchStartX = 0;
+  let touchEndX = 0;
+  
+  section.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+  section.addEventListener('touchend', e => {
+    touchEndX = e.changedTouches[0].screenX;
+    if (touchStartX - touchEndX > 50) updateSlider((currentIndex + 1) % totalSlides);
+    if (touchEndX - touchStartX > 50) updateSlider((currentIndex - 1 + totalSlides) % totalSlides);
+  }, {passive: true});
+});
+</script>
+
+{%- schema -%}
+{
+  "name": "SEO Hero Slider",
+  "tag": "section",
+  "class": "index-section-slider hero-slider-seo",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "label": "Altura en Escritorio (VH)",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Altura en Móvil (VH)",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "default": 65
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Opacidad del Overlay",
+      "min": 0,
+      "max": 80,
+      "step": 10,
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Alineación del Contenido",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Derecha" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Velocidad de Autoplay (Segundos)",
+      "info": "0 significa desactivado",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Color fondo Botón",
+      "default": "#282828"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Color texto Botón",
+      "default": "#fdfff5"
+    }
+  ],
+    "blocks": 
+    [
+        {
+            "type": "slide",
+            "name": "Slide",
+            "settings": 
+            [
+                {
+                    "type": "select",
+                    "id": "media_type",
+                    "label": "Tipo de Contenido",
+                    "options": 
+                    [
+                        { "value": "image", "label": "Imagen" },
+                        { "value": "video", "label": "Video Nativo (.mp4)" }
+                    ],
+                    "default": "image"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image_desktop",
+                    "label": "Imagen Escritorio (Recomendado 1920x1080)"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image_mobile",
+                    "label": "Imagen Móvil (Recomendado 800x1000)"},
+                    {
+                        "type": "text",
+                        "id": "video_url",
+                        "label": "URL del Video MP4",
+                        "info": "Sube el archivo a Shopify (Contenido > Archivos) y pega el enlace aquí."
+                    },
+                    {
+                        "type": "image_picker",
+                        "id": "video_poster",
+                        "label": "Imagen Poster del Video (Obligatorio para evitar CLS)"
+                    },
+                    {
+                        "type": "text",
+                        "id": "title",
+                        "label": "Título del Slide",
+                        "default": "Colección Exclusiva Utopick"
+                    },
+                    {
+                        "type": "textarea",
+                        "id": "text",
+                        "label": "Descripción",
+                        "default": "Descubre las últimas tendencias con un diseño pensado para ti."
+                    },
+                    {
+                        "type": "text",
+                        "id": "btn_label",
+                        "label": "Texto del Botón",
+                        "default": "Comprar Ahora"
+                    },
+                    {
+                        "type": "url",
+                        "id": "btn_link",
+                        "label": "Enlace del Botón"
+                    }
+                ]
+            }
+        ],
+        "presets": 
+        [
+            {
+                "name": "SEO Hero Slider",
+                "blocks": [{ "type": "slide" },{ "type": "slide" }]
+            }
+        ]
+    }
+{%- endschema -%}

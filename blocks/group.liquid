@@ -1,0 +1,17 @@
+{%- capture children -%}{%- content_for 'blocks' -%}{%- endcapture -%}
+{{- children -}}
+
+{% schema %} 
+{
+    "name": "Blocks > Grupo",
+    "tag": null,
+    "blocks": [{"type": "@theme"},{"type": "@app"},{"type": "_divider"}],
+    "settings": [],
+    "presets": [
+        {
+            "name": "Blocks > Grupo",
+            "category": "Diseño"
+        }
+    ]
+}
+{% endschema %}

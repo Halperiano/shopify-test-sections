@@ -1,0 +1,3 @@
+{% for line_item in cart.items %}
+    <br>{{line_item.title}} ( {{line_item.quantity}} ) <b>{{line_item.final_line_price | money }}</b>
+{% endfor %}

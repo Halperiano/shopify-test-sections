@@ -1,0 +1,451 @@
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+<style>.utopick-hero{position:relative;width:100%;min-height:85vh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding-top:60px;box-sizing:border-box}.utopick-hero__floating-wrapper{position:absolute;inset:0;pointer-events:none;z-index:2}.utopick-hero__floating-item{position:absolute;left:var(--pos-x);top:var(--pos-y);z-index:var(--z-index);transform:translate(-50%, -50%) scale(var(--scale));will-change:transform}.utopick-hero__floating-item img{display:block;width:auto;max-width:180px;height:auto}.utopick-hero__container{position:relative;z-index:3;max-width:1300px;width:100%;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:20px;flex-grow:1}.utopick-hero__col{display:flex;flex-direction:column;gap:15px}.utopick-hero__col--left{text-align:left;align-items:flex-start}.utopick-hero__col--right{text-align:right;align-items:flex-end}.utopick-hero__col--right .utopick-hero__title{color:#fff;text-transform:unset;font-size:clamp(1.2rem,3vw,1.8rem)}.utopick-hero__col--right .utopick-hero__title b{text-transform:uppercase;font-size:2.5em;line-height:1}.utopick-hero__col--center{justify-content:center;align-items:center}.utopick-hero__title{font-family:"Poppins",sans-serif;font-weight:800;font-size:clamp(2.2rem,4vw,3.8rem);color:#ff595a;margin-bottom:0;line-height:1.1;margin-top:0;margin-left:0;margin-right:0;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.1);display:block;gap:0}.utopick-hero__title span.highlight-box{background-color:#ff595a;color:#ffdce0;padding:4px 14px;display:inline-block;font-size:1em;font-weight:800;letter-spacing:.5px;text-shadow:none}.utopick-hero__title span.min{font-size:12px;width:100%;color:#fff;display:flex;margin-top:15px}@media(max-width: 991px){.utopick-hero__title span.min{justify-content:center}}.utopick-hero__subtitle{font-size:clamp(.9rem,1.5vw,1.2rem);color:#fff;margin:0;font-weight:500}.utopick-hero__btn{display:inline-block;padding:12px 28px;background-color:#ff595a;color:#fff !important;text-decoration:none;font-weight:600;border-radius:50px;transition:all .3s ease;box-shadow:0 4px 15px rgba(0,0,0,.15)}.utopick-hero__btn:hover{background-color:#fff;color:#ff595a !important;transform:translateY(-3px)}.utopick-hero__main-image-wrapper{width:100%;display:flex;justify-content:center}.utopick-hero__main-image{border-radius:20px;width:100%;max-width:550px;height:auto;-o-object-fit:contain;object-fit:contain;filter:drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15))}.utopick-hero__marquee-bar{position:relative;z-index:2;width:100%;background-color:#fff;color:#ff595a;padding:12px 0;overflow:hidden;margin-top:30px}.utopick-hero__marquee-track{display:flex;width:-moz-max-content;width:max-content;animation:utopickMarquee var(--marquee-speed) linear infinite}.utopick-hero__marquee-content{display:flex;white-space:nowrap}.utopick-hero__marquee-content span{font-weight:900;font-size:1.1rem;letter-spacing:1px;text-transform:uppercase;padding:0 30px;display:inline-flex;align-items:center}.utopick-hero__marquee-content span::after{content:"•";margin-left:60px}@media(max-width: 991px){.utopick-hero__container{grid-template-columns:1fr;text-align:center;gap:30px}.utopick-hero__col--left,.utopick-hero__col--right{text-align:center;align-items:center}.utopick-hero__col--left{order:1}.utopick-hero__col--center{order:2}.utopick-hero__col--right{order:3}}@media(max-width: 768px){.utopick-hero .hide-mobile{display:none !important}.utopick-hero__floating-item{left:var(--pos-x-mobile) !important;top:var(--pos-y-mobile) !important;--scale: var(--scale-mobile) !important}.utopick-hero__floating-item img{max-width:none}}@keyframes utopickMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}</style>
+<style>
+{{ id }} { background: radial-gradient(circle at 50% 40%, {{ set.bg_color_center }} 0%, {{ set.bg_color_edge }} 100%); }
+.ventana-flotante-shadowbox {
+	/* Posicionamiento absoluto para cubrir toda la pantalla */
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	
+	/* Asegura que se coloque por encima de los demás elementos */
+	z-index: 9999;
+
+	/* Caja opcional de centrado (por si metes contenido dentro de la ventana) */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	box-sizing: border-box;
+}
+
+</style>
+
+	<!-- Capa de elementos flotantes (Frutas con Parallax / Tilt) -->
+	<div class="utopick-hero__floating-wrapper" data-hero-floating>
+	<div class="ventana-flotante-shadowbox ">&nbsp;</div>
+	{%- for block in section.blocks -%}
+		{%- if block.settings.image != blank -%}
+		<div 
+			class="utopick-hero__floating-item {% if block.settings.hide_on_mobile %}hide-mobile{% endif %}"
+			{{ block.shopify_attributes }}
+			data-parallax-item
+			data-scroll-speed="{{ block.settings.scroll_speed }}"
+			data-mouse-speed="{{ block.settings.mouse_speed }}"
+			style="
+			--pos-x: {{ block.settings.pos_x }}%;
+			--pos-y: {{ block.settings.pos_y }}%; 
+			--scale: {{ block.settings.scale }};
+			--pos-x-mobile: {{ block.settings.pos_x_mobile }}%;
+			--pos-y-mobile: {{ block.settings.pos_y_mobile }}%; 
+			--scale-mobile: {{ block.settings.scale_mobile }};
+			--z-index: {{ block.settings.z_index }};
+			--float-duration: {{ block.settings.mobile_float_duration }}s;
+			"
+		>
+			<img 
+			src="{{ block.settings.image | image_url: width: 400 }}" 
+			alt="{{ block.settings.image.alt | default: 'Elemento flotante Utopick' | escape }}"
+			loading="eager"
+			width="{{ block.settings.image.width }}"
+			height="{{ block.settings.image.height }}"
+			>
+		</div>
+		{%- endif -%}
+	{%- endfor -%}
+	</div>
+
+	<!-- Contenido principal en 3 columnas -->
+	<div class="utopick-hero__container">
+	<!-- Columna Izquierda -->
+	<div class="utopick-hero__col utopick-hero__col--left">
+		{%- if set.left_title != blank -%}
+		<h2 class="utopick-hero__title">{{ set.left_title }}</h2>
+		{%- endif -%}
+		{%- if set.left_text != blank -%}
+		<p class="utopick-hero__subtitle">{{ set.left_text }}</p>
+		{%- endif -%}
+		{%- if set.left_btn_label != blank -%}
+		<a href="{{ set.left_btn_url }}" class="utopick-hero__btn">
+			{{ set.left_btn_label }}
+		</a>
+		{%- endif -%}
+	</div>
+
+	<!-- Columna Central (Productos) -->
+	<div class="utopick-hero__col utopick-hero__col--center">
+		{%- if set.center_image != blank -%}
+		<div class="utopick-hero__main-image-wrapper">
+			<img 
+			src="{{ set.center_image | image_url: width: 1000 }}" 
+			alt="{{ set.center_image.alt | default: 'Productos Utopick' | escape }}"
+			loading="eager"
+			fetchpriority="high"
+			width="{{ set.center_image.width }}"
+			height="{{ set.center_image.height }}"
+			class="utopick-hero__main-image"
+			>
+		</div>
+		{%- endif -%}
+	</div>
+
+	<!-- Columna Derecha -->
+	<div class="utopick-hero__col utopick-hero__col--right">
+		{%- if set.right_title != blank -%}
+		<h2 class="utopick-hero__title">{{ set.right_title }}</h2>
+		{%- endif -%}
+		{%- if set.right_text != blank -%}
+		<p class="utopick-hero__subtitle">{{ set.right_text }}</p>
+		{%- endif -%}
+		{%- if set.right_btn_label != blank -%}
+		<a href="{{ set.right_btn_url }}" class="utopick-hero__btn">
+			{{ set.right_btn_label }}
+		</a>
+		{%- endif -%}
+	</div>
+	</div>
+
+	<!-- Barra Inferior en Movimiento (Marquee continuous) -->
+	{%- if set.marquee_text != blank -%}
+	<div class="utopick-hero__marquee-bar">
+		<div class="utopick-hero__marquee-track" style="--marquee-speed: {{ set.marquee_speed }}s;">
+		<div class="utopick-hero__marquee-content">
+			<span>{{ set.marquee_text }}</span>
+			<span>{{ set.marquee_text }}</span>
+			<span>{{ set.marquee_text }}</span>
+			<span>{{ set.marquee_text }}</span>
+		</div>
+		<div class="utopick-hero__marquee-content" aria-hidden="true">
+			<span>{{ set.marquee_text }}</span>
+			<span>{{ set.marquee_text }}</span>
+			<span>{{ set.marquee_text }}</span>
+			<span>{{ set.marquee_text }}</span>
+		</div>
+		</div>
+	</div>
+	{%- endif -%}
+
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+	const section = document.querySelector('{{ id }}');
+	if (!section) return;
+
+	const items = section.querySelectorAll('[data-parallax-item]');
+
+	let mouseX = 0;
+	let mouseY = 0;
+	let currentMouseX = 0;
+	let currentMouseY = 0;
+
+	let touchStartX = 0;
+	let touchStartY = 0;
+	let isTouch = false;
+
+	// Mouse en PC
+	window.addEventListener('mousemove', function(e) {
+		isTouch = false;
+		mouseX = (e.clientX - window.innerWidth / 2);
+		mouseY = (e.clientY - window.innerHeight / 2);
+	});
+
+	// Captura inicial del toque
+	window.addEventListener('touchstart', function(e) {
+		if (e.touches.length > 0) {
+		isTouch = true;
+		touchStartX = e.touches[0].clientX;
+		touchStartY = e.touches[0].clientY;
+		}
+	}, { passive: true });
+
+	// Desplazamiento del dedo
+	window.addEventListener('touchmove', function(e) {
+		if (e.touches.length > 0) {
+		isTouch = true;
+		const deltaX = e.touches[0].clientX - touchStartX;
+		const deltaY = e.touches[0].clientY - touchStartY;
+
+		mouseX = deltaX * 1.5;
+		mouseY = deltaY * 1.5;
+		}
+	}, { passive: true });
+
+	// Render loop a 60 FPS
+	function animate() {
+		const ease = isTouch ? 0.05 : 0.05;
+		currentMouseX += (mouseX - currentMouseX) * ease;
+		currentMouseY += (mouseY - currentMouseY) * ease;
+
+		const sectionRect = section.getBoundingClientRect();
+		const isVisible = sectionRect.bottom > 0 && sectionRect.top < window.innerHeight;
+
+		if (isVisible) {
+		const relativeScroll = (window.innerHeight - sectionRect.top);
+
+		items.forEach(function(item) {
+			const scrollSpeed = parseFloat(item.getAttribute('data-scroll-speed')) || 0;
+			const mouseSpeed = parseFloat(item.getAttribute('data-mouse-speed')) || 0;
+
+			const touchFactor = isTouch ? 0.03 : 0.02;
+
+			const translateY = (relativeScroll * scrollSpeed * 0.22) + (currentMouseY * mouseSpeed * touchFactor);
+			const translateX = (currentMouseX * mouseSpeed * touchFactor);
+			const rotation = relativeScroll * (mouseSpeed * 0.04);
+
+			item.style.transform = `translate3d(calc(-50% + ${translateX}px), calc(-50% + ${translateY}px), 0) scale(var(--scale)) rotate(${rotation}deg)`;
+		});
+		}
+
+		requestAnimationFrame(animate);
+	}
+
+	requestAnimationFrame(animate);
+	});
+</script>
+
+{% schema %}
+{
+	"name": "Parallax Fruits",
+	"tag": "section",
+	"class": "section-utopick-hero utopick-hero",
+	"settings": [
+	{
+		"type": "header",
+		"content": "Colores de Fondo"
+	},
+	{
+		"type": "color",
+		"id": "bg_color_center",
+		"label": "Color Centro (Gradiente)",
+		"default": "#FFB2C3"
+	},
+	{
+		"type": "color",
+		"id": "bg_color_edge",
+		"label": "Color Bordes (Gradiente)",
+		"default": "#FF6B8B"
+	},
+	{
+		"type": "header",
+		"content": "Columna Izquierda"
+	},
+	{
+		"type": "html",
+		"id": "left_title",
+		"label": "Título Izquierdo",
+		"default": "REMOVEDOR <br><span class=\"highlight-box\">PROFESIONAL</span>"
+	},
+	{
+		"type": "text",
+		"id": "left_text",
+		"label": "Subtítulo / Texto",
+		"default": "Aroma a melocotón suave"
+	},
+	{
+		"type": "text",
+		"id": "left_btn_label",
+		"label": "Texto Botón"
+	},
+	{
+		"type": "url",
+		"id": "left_btn_url",
+		"label": "Enlace Botón"
+	},
+	{
+		"type": "header",
+		"content": "Columna Central"
+	},
+	{
+		"type": "image_picker",
+		"id": "center_image",
+		"label": "Imagen Principal de Productos"
+	},
+	{
+		"type": "header",
+		"content": "Columna Derecha"
+	},
+	{
+		"type": "html",
+		"id": "right_title",
+		"label": "Título Derecho",
+		"default": "<b>100%</b> libre de <br> acetona y metanol"
+	},
+	{
+		"type": "text",
+		"id": "right_text",
+		"label": "Subtítulo / Texto",
+		"default": "Acetona y metanol"
+	},
+	{
+		"type": "text",
+		"id": "right_btn_label",
+		"label": "Texto Botón"
+	},
+	{
+		"type": "url",
+		"id": "right_btn_url",
+		"label": "Enlace Botón"
+	},
+	{
+		"type": "header",
+		"content": "Cinta Inferior (Marquee)"
+	},
+	{
+		"type": "text",
+		"id": "marquee_text",
+		"label": "Texto de la Cinta",
+		"default": "REMUEVE TODO TIPO DE SISTEMAS • DELICIOSOS AROMAS • FORMULACIÓN PROFESIONAL"
+	},
+	{
+		"type": "range",
+		"id": "marquee_speed",
+		"min": 5,
+		"max": 60,
+		"step": 1,
+		"unit": "s",
+		"label": "Velocidad de Desplazamiento",
+		"default": 20
+	}
+	],
+	"blocks": [
+	{
+		"type": "floating_item",
+		"name": "Fruta / Elemento Flotante",
+		"settings": [
+		{
+			"type": "image_picker",
+			"id": "image",
+			"label": "Imagen PNG Transparente"
+		},
+		{
+			"type": "header",
+			"content": "Ajustes Desktop (PC)"
+		},
+		{
+			"type": "range",
+			"id": "pos_x",
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"unit": "%",
+			"label": "Posición Horizontal (X) - PC",
+			"default": 15
+		},
+		{
+			"type": "range",
+			"id": "pos_y",
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"unit": "%",
+			"label": "Posición Vertical (Y) - PC",
+			"default": 20
+		},
+		{
+			"type": "range",
+			"id": "scale",
+			"min": 0.2,
+			"max": 2.5,
+			"step": 0.1,
+			"label": "Escala / Tamaño - PC",
+			"default": 1.0
+		},
+		{
+			"type": "header",
+			"content": "Ajustes Móvil"
+		},
+		{
+			"type": "range",
+			"id": "pos_x_mobile",
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"unit": "%",
+			"label": "Posición Horizontal (X) - Móvil",
+			"default": 15
+		},
+		{
+			"type": "range",
+			"id": "pos_y_mobile",
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"unit": "%",
+			"label": "Posición Vertical (Y) - Móvil",
+			"default": 20
+		},
+		{
+			"type": "range",
+			"id": "scale_mobile",
+			"min": 0.2,
+			"max": 2.5,
+			"step": 0.1,
+			"label": "Escala / Tamaño - Móvil",
+			"default": 0.7
+		},
+		{
+			"type": "header",
+			"content": "Comportamiento Parallax"
+		},
+		{
+			"type": "range",
+			"id": "z_index",
+			"min": 1,
+			"max": 10,
+			"step": 1,
+			"label": "Profundidad (1 atrás, 5 adelante)",
+			"default": 4
+		},
+		{
+			"type": "range",
+			"id": "scroll_speed",
+			"min": -5,
+			"max": 5,
+			"step": 0.1,
+			"label": "Velocidad Parallax Scroll",
+			"default": 1.5
+		},
+		{
+			"type": "range",
+			"id": "mouse_speed",
+			"min": -5,
+			"max": 5,
+			"step": 0.1,
+			"label": "Sensibilidad Tilt (Mouse/Touch)",
+			"default": 1.0
+		},
+		{
+			"type": "checkbox",
+			"id": "hide_on_mobile",
+			"label": "Ocultar en Celulares",
+			"default": false
+		}
+		]
+	}
+	],
+	"presets": [
+	{
+		"name": "Parallax Fruits",
+		"blocks": [
+		{
+			"type": "floating_item",
+			"settings": { "pos_x": 10, "pos_y": 15, "scale": 1.2, "pos_x_mobile": 10, "pos_y_mobile": 15, "scale_mobile": 0.8, "scroll_speed": 1.5, "mouse_speed": 1.2 }
+		},
+		{
+			"type": "floating_item",
+			"settings": { "pos_x": 85, "pos_y": 20, "scale": 0.9, "pos_x_mobile": 80, "pos_y_mobile": 20, "scale_mobile": 0.6, "scroll_speed": -1.0, "mouse_speed": 0.8 }
+		},
+		{
+			"type": "floating_item",
+			"settings": { "pos_x": 25, "pos_y": 75, "scale": 1.1, "pos_x_mobile": 20, "pos_y_mobile": 80, "scale_mobile": 0.7, "scroll_speed": 2.0, "mouse_speed": 1.5 }
+		},
+		{
+			"type": "floating_item",
+			"settings": { "pos_x": 90, "pos_y": 70, "scale": 1.3, "pos_x_mobile": 85, "pos_y_mobile": 75, "scale_mobile": 0.8, "scroll_speed": -1.5, "mouse_speed": 1.8 }
+		}
+		]
+	}
+	]
+}
+{% endschema %}

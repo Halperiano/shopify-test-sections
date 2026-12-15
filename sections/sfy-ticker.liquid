@@ -1,0 +1,404 @@
+{{ 'sectionfy-ticker.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+<!-- TICKER INFINITO -->
+  <div class="ticker__viewport">
+    <div class="ticker__track" id="tickerTrack">
+       {%- for block in section.blocks -%}   
+        <span class="sfy-separator">{{set["separator"]}}</span><span class="ticker__item">{{block.settings["title"]}}</span>
+      {%- endfor -%}
+    </div>
+  </div> 
+        
+<style>
+{{id}}
+{
+    width: {{set["width-section"]}};
+    height: {{set["height-sec"]}};
+    display:{{set["display"]}};
+    color: {{set["color"]}};
+    rotate: {{set["rotation"]}}deg;
+    background-color:{{set["background-color"]}};
+    font-size: {{set["font-size"]}};
+
+    flex-wrap: {{set["flex-wrap"]}};
+    justify-content:{{set["justify-content"]}};
+    align-items:{{set["align-items"]}};
+    align-content:{{set["align-content"]}};
+
+    padding:{{set["padding"]}};
+    margin:{{set["margin"]}};
+
+
+    
+@media screen and (max-width: 768px) 
+{ 
+    {{id}}
+    { 
+        padding:{{set["padding-mobile"]}};
+        margin:{{set["margin-mobile"]}};
+        font-size: {{set["font-size-mobile"]}};
+    }    
+} 
+}     
+</style>    
+<style id="sfy-style-ticker">
+{{id}} .ticker__track{ animation: ticker-marquee {{set.velocity}}s linear infinite;} 
+{{id}} .ticker__viewport
+{
+    mask-image: linear-gradient(to right, transparent 0, {{set["background-color"]}} 2%, {{set["background-color"]}} 98%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, {{set["background-color"]}} 2%, {{set["background-color"]}} 98%, transparent 100%);    
+}
+</style> 
+<script> 
+(function () {
+    const ticker = document.querySelector('{{id}}');
+    if (!ticker) return;
+
+    const track = ticker.querySelector('#tickerTrack');
+    const viewport = ticker.querySelector('.ticker__viewport');
+    if (!track || !viewport) return;
+
+    const originalHTML = track.innerHTML.trim();
+
+    const fillTicker = () => {
+        // 1. Limpiamos y reseteamos el track
+        track.innerHTML = originalHTML;
+        
+        // 2. Medimos una sola vez el ancho base
+        let baseWidth = track.offsetWidth;
+        let viewportWidth = viewport.offsetWidth;
+
+        // Seguridad: Si el ancho es 0, evitamos el bucle
+        if (baseWidth <= 0) return;
+
+        // 3. Calculamos cuántas copias necesitamos matemáticamente 
+        // (En lugar de un bucle recursivo lento)
+        const targetWidth = viewportWidth * 2; // Queremos cubrir el doble del viewport
+        const copiesNeeded = Math.ceil(targetWidth / baseWidth);
+
+        // 4. Insertamos las copias necesarias de una sola vez (mejor performance)
+        let htmlBuilder = originalHTML;
+        for (let i = 0; i < copiesNeeded; i++) {
+            htmlBuilder += originalHTML;
+        }
+        track.innerHTML = htmlBuilder;
+    };
+
+    // Ejecución inicial
+    fillTicker();
+
+    // Resize optimizado con tiempo de espera (Debounce)
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(fillTicker, 250);
+    }, { passive: true });
+})();
+
+</script>
+
+{% schema %}
+{
+    "name":"Ticker ( infinity text )", 
+    "class": "sfy-ticker",
+    "tag":"section",
+    "settings":
+    [      
+        {
+            "type": "text",
+            "id": "separator",
+            "label":"Separator character",
+            "default":"●" 
+        },            
+        {
+            "type": "range",
+            "id": "velocity",
+            "label": "Velocity",
+            "default": 20,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "sec"
+        },    
+        {
+            "type": "range",
+            "id": "rotation",
+            "label": "Rotation bar",
+            "default": 3,
+            "min": -10,
+            "max": 10,
+            "step": 1,
+            "unit": "deg"
+        },        
+        {
+            "type": "header",
+            "content": "⭐ Section configuration"
+        },                                                         
+        {
+            "type": "text",
+            "id": "width-section",
+            "label": "Width section",
+            "default": "100%"
+        },  
+        {
+            "type": "text",
+            "id": "height-sec",
+            "label": "Height section",
+            "default": "60px"
+        },      
+        {
+            "type": "text",
+            "id": "height-sec-mobile",
+            "label": "Height section (mobile)",
+            "default": "40px"
+        },    
+        {
+            "type": "header",
+            "content": "⭐ Font configuration"
+        },        
+        {
+            "type": "text",
+            "id": "font-size",
+            "label": "Font size",
+            "default": "0.95rem"
+        },      
+        {
+            "type": "text",
+            "id": "font-size-mobile",
+            "label": "Font size (mobile)",
+            "default": "0.95rem"
+        },                 
+        {
+            "type": "header",
+            "content": "⭐ Display configuration"
+        },        
+        {
+            "type": "select",
+            "id": "display",
+            "label":"Display",
+            "default": "flex",
+            "options":
+            [
+                {
+                    "label": "Flex",
+                    "value": "flex"
+                },
+                {
+                    "label": "Block",
+                    "value": "block"
+                }
+            ]
+        },      
+        {
+            "type": "select",
+            "id": "flex-wrap",
+            "label":"Flex wrap",
+            "default": "wrap",
+            "options":
+            [
+                {
+                    "label": "Wrap",
+                    "value": "wrap"
+                },
+                {
+                    "label": "Nowrap",
+                    "value": "nowrap"
+                }
+            ]
+        },                
+        {
+            "type": "select",
+            "id": "justify-content",
+            "label":"Justify content",
+            "default": "center",
+            "options":
+            [
+                {
+                    "label": "Center",
+                    "value": "center"
+                },
+                {
+                    "label": "Flex start",
+                    "value": "flex-start"
+                },
+                {
+                    "label": "Flex end",
+                    "value": "flex-end"
+                },
+                {
+                    "label": "Space around",
+                    "value": "space-around"
+                },
+                {
+                    "label": "Space between",
+                    "value": "space-between"
+                },
+                {
+                    "label": "Space evenly",
+                    "value": "space-evenly"
+                },
+                {
+                    "label": "Normal",
+                    "value": "normal"
+                }
+            ]
+        },      
+        {
+            "type": "select",
+            "id": "align-items",
+            "label":"Align itemsins",
+            "default": "center",
+            "options":
+            [
+                {
+                    "label": "Center",
+                    "value": "center"
+                },
+                {
+                    "label": "Flex start",
+                    "value": "flex-start"
+                },
+                {
+                    "label": "Flex end",
+                    "value": "flex-end"
+                },
+                {
+                    "label": "Space around",
+                    "value": "space-around"
+                },
+                {
+                    "label": "Space between",
+                    "value": "space-between"
+                },
+                {
+                    "label": "Stretch",
+                    "value": "stretch"
+                },                        
+                {
+                    "label": "Baseline",
+                    "value": "baseline"
+                },                        
+                {
+                    "label": "Normal",
+                    "value": "normal"
+                }
+            ]
+        },      
+        {
+            "type": "select",
+            "id": "align-content",
+            "label":"Align content",
+            "default": "normal",
+            "options":
+            [
+                {
+                    "label": "Center",
+                    "value": "center"
+                },
+                {
+                    "label": "Flex start",
+                    "value": "flex-start"
+                },
+                {
+                    "label": "Flex end",
+                    "value": "flex-end"
+                },
+                {
+                    "label": "Space around",
+                    "value": "space-around"
+                },
+                {
+                    "label": "Space between",
+                    "value": "space-between"
+                },
+                {
+                    "label": "Stretch",
+                    "value": "stretch"
+                },
+                {
+                    "label": "Normal",
+                    "value": "normal"
+                }
+            ]
+        },          
+
+        {
+            "type": "header",
+            "content": "⭐ Background configuration"
+        },	              		
+        {
+            "type": "color",
+            "id": "background-color",
+            "label": "Background color",
+            "default": "#282828" 
+        },    
+        {
+            "type": "color",
+            "id": "color",
+            "label": "Text color",
+            "default": "#fdfff5" 
+        },                          
+		{
+			"type": "header",
+			"content": "📌 Padding & Margin"
+		},	        
+        {
+            "type": "text",
+            "id": "padding",
+            "label": "Padding",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "0px 0px 0px 0px"
+        },	   
+        {
+            "type": "text",
+            "id": "padding-mobile",
+            "label": "Padding ( mobile )",
+            "default": "0px 0px 0px 0px"
+        },	             
+        {
+            "type": "text",
+            "id": "margin",
+            "label": "Margin",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "0 0 0 0"
+        },      	        
+        {
+            "type": "text",
+            "id": "margin-mobile",
+            "label": "Margin ( mobile )",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "0 0 0 0"
+        }	                  
+                            
+    ],
+    "blocks":
+    [
+        {
+            "name":"Text",
+            "type":"text",
+            "settings":
+            [                                           
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label":"Text",
+                    "default": "Title text"
+                }                       
+            ]
+        }
+
+    ],    
+    "presets":
+    [
+        {
+            "name":"Ticker ( infinity text )",
+            "category": "Sectionfy",
+            "blocks": 
+            [
+				{ "type": "text" }
+			]            
+        }    
+    ]
+}
+{% endschema %}

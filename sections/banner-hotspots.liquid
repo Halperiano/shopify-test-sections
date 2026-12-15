@@ -1,0 +1,484 @@
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+
+<style>
+  {{ id }} {
+    
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+    background-color: {{ set.bg_color }};
+    padding: {{ set.padding_top }}px var(--global-space) {{ set.padding_bottom }}px var(--global-space);
+  }
+
+  {{ id }} .fami-hotspots-container {
+    margin: 0 auto;
+    position: relative;
+    /* overflow visible para que las tarjetas no se corten en los bordes */
+    overflow: hidden 
+  }
+
+  {{ id }} .fami-hotspots-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: {{ set.border_radius }}px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+
+  {{ id }} .fami-img-mobile {
+    display: none;
+  }
+
+  /* Hotspot Punto Base */
+  {{ id }} .fami-hotspot-point {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: {{ set.dot_color }};
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease;
+  }
+  
+  {{ id }} .fami-hotspot-point.is-active 
+  {
+    z-index: 99;
+  }
+
+  {{ id }} .fami-hotspot-point::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 2px solid {{ set.dot_color | color_modify: 'alpha', 0.6 }};
+    border-radius: 50%;
+    animation: famiPulse 1.5s infinite;
+  }
+
+  @keyframes famiPulse {
+    0% { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+
+  /* Tarjeta Flotante */
+  {{ id }} .fami-hotspot-card {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%) translateY(15px);
+    background: {{ set.card_bg }};
+    padding: 15px;
+    border-radius: 12px;
+    width: 220px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    text-align: center;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  /* Triángulo apuntador de la tarjeta */
+  {{ id }} .fami-hotspot-card::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 14px;
+    height: 14px;
+    background: {{ set.card_bg }};
+  }
+
+  /* Hover & Active States */
+  {{ id }} .fami-hotspot-point.is-active .fami-hotspot-card {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+
+  {{ id }} .fami-card-img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 12px;
+  }
+
+  {{ id }} .fami-card-title {
+    margin: 0 0 5px 0;
+    font-size: 15px;
+    font-weight:900;
+    color: {{ set.card_text }};
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  {{ id }} .fami-card-price {
+    font-weight: 600;
+    color: {{ set.card_price_color }};
+    margin-bottom: 15px;
+    font-size: 15px;
+    font-family: "Poppins", sans-serif;
+  }
+
+  {{ id }} .fami-card-btn {
+    display: block;
+    background: {{ set.btn_bg }};
+    color: {{ set.btn_text }};
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: "Poppins", sans-serif;
+    transition: all 0.3s ease;
+  }
+
+  {{ id }} .fami-card-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+
+  /* Inyección dinámica de Coordenadas por Bloque (Desktop) */
+  {%- for block in section.blocks -%}
+    {{ id }} .fami-hotspot-{{ block.id }} {
+      top: {{ block.settings.pos_y }}%;
+      left: {{ block.settings.pos_x }}%;
+    }
+  {%- endfor -%}
+
+  /* Responsive Mobile */
+  @media screen and (max-width: 768px) {
+    {{ id }} .fami-img-desktop { display: none; }
+    {{ id }} .fami-img-mobile { display: block; }
+    {{ id }} .fami-hotspots-container { 
+      padding: 0; 
+      border-radius: 0;
+    }
+    {{ id }} .fami-hotspots-img {
+      border-radius: 0;
+    }
+
+    /* Inyección dinámica de Coordenadas por Bloque (Mobile) */
+    {%- for block in section.blocks -%}
+      {{ id }} .fami-hotspot-{{ block.id }} {
+        top: {{ block.settings.pos_y_mobile }}%;
+        left: {{ block.settings.pos_x_mobile }}%;
+      }
+    {%- endfor -%}
+  }
+/* Botón General Inferior */
+  {{ id }} .fami-global-btn-wrapper {
+    text-align: center;
+    margin-top: 30px; /* Separación de la imagen */
+    position: relative;
+    z-index: 10;
+  }
+
+  {{ id }} .fami-global-btn {
+    display: inline-block;
+    background: {{ set.btn_global_bg }};
+    color: {{ set.btn_global_text_color }};
+    text-decoration: none;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: "Poppins", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  {{ id }} .fami-global-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    opacity: 0.9;
+  }  
+</style>
+
+<div class="fami-hotspots-container">
+  
+  <!-- Renderizado de Imágenes -->
+  {%- if set.image_desktop != blank -%}
+    {{ set.image_desktop | image_url: width: 1920 | image_tag: class: 'fami-hotspots-img fami-img-desktop', loading: 'lazy' }}
+  {%- else -%}
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'fami-hotspots-img fami-img-desktop' }}
+  {%- endif -%}
+
+  {%- if set.image_mobile != blank -%}
+    {{ set.image_mobile | image_url: width: 800 | image_tag: class: 'fami-hotspots-img fami-img-mobile', loading: 'lazy' }}
+  {%- elsif set.image_desktop != blank -%}
+    {{ set.image_desktop | image_url: width: 800 | image_tag: class: 'fami-hotspots-img fami-img-mobile', loading: 'lazy' }}
+  {%- else -%}
+    {{ 'lifestyle-2' | placeholder_svg_tag: 'fami-hotspots-img fami-img-mobile' }}
+  {%- endif -%}
+
+  <!-- Generación de Hotspots -->
+  {%- for block in section.blocks -%}
+    {%- assign prod = block.settings.product -%}
+    <div class="fami-hotspot-point fami-hotspot-{{ block.id }}" {{ block.shopify_attributes }}>
+      <div class="fami-hotspot-card">
+        {%- if prod != blank -%}
+          <img class="fami-card-img" src="{{ prod.featured_image | image_url: width: 400 }}" alt="{{ prod.title | escape }}" loading="lazy" width="200" height="200">
+          <h4 class="fami-card-title">{{ prod.title }}</h4>
+          <div class="fami-card-price">{{ prod.price | money }}</div>
+          <a href="{{ prod.url }}" class="fami-card-btn">Ver producto</a>
+        {%- else -%}
+          <h4 class="fami-card-title">Kit Ejemplo</h4>
+          <div class="fami-card-price">$45.000</div>
+          <a href="#" class="fami-card-btn">Ver producto</a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endfor -%}
+</div>
+<!-- Botón Global Inferior -->
+  {%- if set.btn_global_text != blank and set.btn_global_url != blank -%}
+    <div class="fami-global-btn-wrapper">
+      <a href="{{ set.btn_global_url }}" class="fami-global-btn">
+        {{ set.btn_global_text }}
+      </a>
+    </div>
+  {%- endif -%}
+<script>
+sectionfy.ready(function() {
+  const section = document.querySelector("{{ id }}");
+  if (!section) return;
+
+  const hotspots = section.querySelectorAll(".fami-hotspot-point");
+
+  // Lógica para pantallas táctiles: al tocar un punto se abre la tarjeta y cierra las demás
+  hotspots.forEach(hotspot => {
+    hotspot.addEventListener("click", function(e) {
+      // Evitar que el clic en el botón o dentro de la tarjeta cierre el hotspot
+      if (e.target.closest(".fami-hotspot-card")) return;
+
+      const isActive = this.classList.contains("is-active");
+      
+      // Reiniciar estado de todos
+      hotspots.forEach(h => h.classList.remove("is-active"));
+
+      // Alternar estado actual
+      if (!isActive) {
+        this.classList.add("is-active");
+      }
+    });
+  });
+
+  // Cerrar hotspots si se hace clic fuera de ellos
+  document.addEventListener("click", function(e) {
+    if (!e.target.closest(".fami-hotspot-point")) {
+      hotspots.forEach(h => h.classList.remove("is-active"));
+    }
+  });
+});
+</script>
+
+{%- schema -%}
+{
+  "name": "Banner Hotspots",
+  "class": "fami-hotspots-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "⭐ Imágenes"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Imagen Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Imagen Mobile"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Bordes redondeados (Desktop)",
+      "default": 20,
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "⭐ Colores"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Fondo del contenedor",
+      "default": "#F8F8F8"
+    },
+    {
+      "type": "color",
+      "id": "dot_color",
+      "label": "Color del Punto",
+      "default": "#E85D75"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Fondo de Tarjeta",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_text",
+      "label": "Texto del Título",
+      "default": "#282828"
+    },
+    {
+      "type": "color",
+      "id": "card_price_color",
+      "label": "Color del Precio",
+      "default": "#E85D75"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Fondo de Botón",
+      "default": "#282828"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Texto de Botón",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "⭐ Espaciados"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "⭐ Botón General Inferior"
+    },
+    {
+      "type": "text",
+      "id": "btn_global_text",
+      "label": "Texto del Botón",
+      "default": "Explorar insumos"
+    },
+    {
+      "type": "url",
+      "id": "btn_global_url",
+      "label": "Enlace del Botón (Colección/Página)"
+    },
+    {
+      "type": "color",
+      "id": "btn_global_bg",
+      "label": "Fondo del Botón",
+      "default": "#E85D75"
+    },
+    {
+      "type": "color",
+      "id": "btn_global_text_color",
+      "label": "Color del Texto",
+      "default": "#ffffff"
+    }	
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Punto de Producto",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Seleccionar Producto"
+        },
+        {
+          "type": "header",
+          "content": "📍 Posición en Escritorio"
+        },
+        {
+          "type": "range",
+          "id": "pos_x",
+          "label": "Eje X (Horizontal)",
+          "info": "0% es izquierda, 100% es derecha",
+          "default": 50,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "pos_y",
+          "label": "Eje Y (Vertical)",
+          "info": "0% es arriba, 100% es abajo",
+          "default": 50,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        },
+        {
+          "type": "header",
+          "content": "📱 Posición en Móvil"
+        },
+        {
+          "type": "range",
+          "id": "pos_x_mobile",
+          "label": "Eje X (Horizontal) - Móvil",
+          "default": 50,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "pos_y_mobile",
+          "label": "Eje Y (Vertical) - Móvil",
+          "default": 50,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner Hotspots",
+      "category": "Components FamiCodes"
+    }
+  ]
+}
+{%- endschema -%}

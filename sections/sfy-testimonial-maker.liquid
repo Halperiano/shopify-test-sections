@@ -1,0 +1,308 @@
+{{ 'sectionfy-testimonial-maker.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+
+<h2 class="sfy-testimonial-maker__title fade-in-title {{ set.title_animation }}" style="color: {{ set.title_color }}">{{ set.title }}</h2>
+
+<div class="sfy-testimonial-maker__slider-wrapper">
+	<div class="sfy-slider-button prev" aria-label="Previous">&#10094;</div>
+	<div class="sfy-testimonial-maker__slider">
+		{% assign person = 0 %}
+		{% for block in section.blocks %}
+		{% assign person = person | plus: 4 %}
+		<div 
+			class="sfy-testimonial-maker__item fade-in {{ set.animation_type }} {% if block.settings.highlighted %}highlight{% endif %}" 
+			style="{% if block.settings.highlighted %}background-color: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }};{% endif %}">
+			<div class="sfy-testimonial-maker__image">
+			<img style="filter: grayscale({{block.settings.grayscale}}%);" onerror="this.onerror=null;this.src='https://picsum.photos/seed/person{{person}}/400/300';" src="{{ block.settings.image | image_url: width: 400 }}"    alt="{{block.settings.image.alt}}">
+			</div>
+			<div class="sfy-testimonial-maker__content">
+			<p class="sfy-testimonial-maker__media" style="{% if block.settings.highlighted %}color: {{ block.settings.text_color }};{% endif %}">{{block.settings.author}}</p>
+			<p class="sfy-testimonial-maker__quote">“{{ block.settings.quote }}”</p>
+			</div>
+		</div>
+		{% endfor %}
+	</div>
+	<div class="sfy-slider-button next" aria-label="Next">&#10095;</div>
+	<div class="sfy-slider-dots"></div>
+</div>
+
+
+<script>
+(function(){
+  let section = document.querySelector("{{id}}");
+  let observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  section.querySelectorAll(".fade-in, .fade-in-title").forEach(el => observer.observe(el));
+
+  // Slider logic
+  const wrapper = section.querySelector('.sfy-testimonial-maker__slider-wrapper');
+  const slider = wrapper.querySelector('.sfy-testimonial-maker__slider');
+  const items = slider.querySelectorAll('.sfy-testimonial-maker__item');
+  const prevBtn = wrapper.querySelector('.sfy-slider-button.prev');
+  const nextBtn = wrapper.querySelector('.sfy-slider-button.next');
+  const dotsContainer = wrapper.querySelector('.sfy-slider-dots');
+
+  let currentIndex = 0;
+  let itemsPerView = window.innerWidth <= 568 ? 1 : 2;
+
+  function updateItemsPerView() {
+    itemsPerView = window.innerWidth <= 568 ? 1 : 2;
+    update();
+    updateDots();
+  }
+
+  function update() {
+    const itemWidth = items[0].offsetWidth + 16; // gap
+    slider.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+    updateDots();
+  }
+
+  function updateDots() {
+    dotsContainer.innerHTML = '';
+    const totalDots = Math.ceil(items.length / itemsPerView);
+    for(let i = 0; i < totalDots; i++) {
+      const dot = document.createElement('div');
+      if(i === Math.floor(currentIndex / itemsPerView)) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        currentIndex = i * itemsPerView;
+        update();
+      });
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  prevBtn.addEventListener('click', () => {
+    currentIndex = Math.max(currentIndex - itemsPerView, 0);
+    update();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    currentIndex = Math.min(currentIndex + itemsPerView, items.length - itemsPerView);
+    update();
+  });
+
+  window.addEventListener('resize', updateItemsPerView);
+  updateItemsPerView();
+})();
+</script>
+
+<style>
+{{id}}
+{
+    margin:{{set["margin"]}};
+    padding:{{set["padding"]}};
+	background-color: {{ set.background_color }};
+} 
+@media screen and (max-width: 768px) 
+{
+    {{id}}
+    {
+        margin:{{set["margin-mobile"]}};
+        padding:{{set["padding-mobile"]}};
+    }
+}
+</style>
+{% schema %}
+{
+	"name": "Sfy testimonial maker",
+	"class": "sfy-testimonial-maker",
+	"tag": "section",
+	"settings": [
+		{
+			"type": "text",
+			"id": "title",
+			"label": "Título principal",
+			"default": "Testimonials"
+		},
+		{
+			"type": "select",
+			"id": "animation_type",
+			"label": "Animación de entrada para bloques",
+			"default": "slide-up",
+			"options": [
+				{ "value": "slide-up", "label": "Slide Up" },
+				{ "value": "zoom-in", "label": "Zoom In" },
+				{ "value": "fade-in-left", "label": "Fade In Left" }
+			]
+		},
+		{
+			"type": "select",
+			"id": "title_animation",
+			"label": "Animación para el título",
+			"default": "slide-up",
+			"options": [
+				{ "value": "slide-up", "label": "Slide Up" },
+				{ "value": "zoom-in", "label": "Zoom In" },
+				{ "value": "fade-in-left", "label": "Fade In Left" }
+			]
+		},
+		{
+			"type": "header",
+			"content": "Style Configuration"
+		},	
+        {
+            "type": "paragraph",
+            "content": "Sectionfy allows you to customize the overall styles in each section right here"
+        },   
+		{
+			"type": "header",
+			"content": "📌Color configuration"
+		},	             
+		{
+			"type": "color",
+			"id": "title_color",
+			"label": "Color del título",
+			"default": "#fdfff5"
+		},
+		{
+			"type": "color",
+			"id": "background_color",
+			"label": "Color de fondo del section",
+			"default": "#282828"
+		},
+		{
+			"type": "header",
+			"content": "📌 Padding & Margin"
+		},	        
+        {
+            "type": "text",
+            "id": "padding",
+            "label": "Padding",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "100px 50px 100px 50px"
+        },
+        {
+            "type": "text",
+            "id": "padding-mobile",
+            "label": "Padding ( mobile )",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "50px 16px 50px 16px"
+        },        	        
+        {
+            "type": "text",
+            "id": "margin",
+            "label": "Margin",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "0 auto 0 auto"
+        },        	        
+        {
+            "type": "text",
+            "id": "margin-mobile",
+            "label": "Margin ( mobile )",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "0 auto 0 auto"
+        }		
+	],
+	"blocks": [
+		{
+			"type": "testimonial",
+			"name": "Testimonial",
+			"settings": [
+				{
+					"type": "image_picker",
+					"id": "image",
+					"label": "Imagen"
+				},
+				{
+					"type": "range",
+					"id": "grayscale",
+					"label": "Grayscale control",
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"default": 100
+				},
+				{
+					"type": "text",
+					"id": "author",
+					"label": "Author",
+					"default": "Author"
+				},				
+				{
+					"type": "text",
+					"id": "quote",
+					"label": "Texto de la cita",
+					"default": "BusyKid will help teach your child how to invest."
+				},
+				{
+					"type": "checkbox",
+					"id": "highlighted",
+					"label": "¿Resaltar este bloque?",
+					"default": false
+				},
+				{
+					"type": "color",
+					"id": "bg_color",
+					"label": "Color de fondo al resaltar",
+					"default": "#fff300"
+				},
+				{
+					"type": "color",
+					"id": "text_color",
+					"label": "Color del texto al resaltar",
+					"default": "#282828"
+				}
+			]
+		}
+	],
+	"max_blocks": 8,
+	"presets": 
+	[
+		{
+			"name": "Sfy testimonial maker",
+			"category": "Testimonials",
+			"blocks": 
+			[
+				{
+					"type": "testimonial",
+					"settings": {
+						"author":"David Miller",
+						"quote": "Professional service and a product that is worth every penny.",
+						"highlighted": false,
+						"bg_color": "#fdfff5",
+						"text_color": "#282828"
+					}
+				},
+				{
+					"type": "testimonial",
+					"settings": {
+						"author":"Emily Johnson",
+						"quote": "Excellent quality and service. I will definitely buy again.",
+						"highlighted": true,
+						"bg_color": "#fff300",
+						"text_color": "#282828"
+					}
+				},				
+				{
+					"type": "testimonial",
+					"settings": {
+						"author":"Michael Thompson",
+						"quote": "It exceeded my expectations in every way. Highly recommended.",
+						"highlighted": false,
+						"bg_color": "#fdfff5",
+						"text_color": "#282828"
+					}
+				},
+				{
+					"type": "testimonial",
+					"settings": {
+						"author":"Sarah Williams",
+						"quote": "The experience was amazing—everything arrived on time and in perfect condition.",
+						"highlighted": false,
+						"bg_color": "#fdfff5",
+						"text_color": "#282828"
+					}
+				}
+			]						
+		}
+	]
+}
+{% endschema %}

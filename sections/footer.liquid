@@ -1,0 +1,503 @@
+<style>footer{padding:0 var(--global-space) 100px var(--global-space);max-width:var(--global-max-width);width:100%;margin:0 auto;min-height:auto;position:relative;z-index:10}footer .logo-footer{width:120px;height:auto}@media screen and (max-width: 768px){footer .logo-footer{max-width:unset}}footer .description{width:100%;max-width:220px;font-size:12px;font-weight:300}@media screen and (max-width: 768px){footer .description{max-width:unset}}footer .social{display:flex;width:100%;margin:16px 0}footer .social svg{margin-right:14px;width:20px;height:20px}footer i{font-weight:300;margin-left:7px;color:#ff595a}footer .container-footer{display:flex;flex-wrap:wrap;justify-content:space-between;width:100%;max-width:1400px;margin:0 auto}@media screen and (max-width: 768px){footer .container-footer{flex-direction:column;align-items:flex-start;align-content:flex-start}}footer .background-waves{width:100%;height:100%;-o-object-fit:cover;object-fit:cover;-o-object-position:top;object-position:top;z-index:-1;position:absolute;left:0;top:-70px}footer .footer-menu li{padding-bottom:8px;font-weight:300;text-align:left}footer .footer-menu li.header{padding-bottom:20px;font-weight:800}@media screen and (max-width: 768px){footer .footer-menu li.header{padding-bottom:10px;font-weight:800;margin-bottom:10px;border-bottom:solid 1px #ccc;width:100%}}footer .copyright{width:100%;min-height:40px;display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;font-weight:300;margin-top:100px;margin-bottom:110px}footer .copyright strong{display:flex;font-size:12px}footer .copyright .links{width:auto;display:flex;flex-wrap:wrap}footer .copyright .links li{margin-left:30px;width:auto}footer .copyright .links li a{white-space:nowrap;font-weight:600}.instafeed-new-layout-container .instafeed-new-arrow{z-index:10 !important}</style>
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+<div class="container-footer">
+
+<ul class="footer-menu">
+	<li class="header">
+		<img alt="logo {{shop.name}}" width="120px" height="78px" class="logo-footer" src="{{ 'logo-utopick-lab-white.svg' |  asset_url }}">
+		<div class="description">{{ set["footer-text"] }}</div>
+	</li>
+</ul>	
+{%- for block in section.blocks -%}
+    {%- case block.type -%}
+        {%- when "copyright" -%}            
+			<ul class="social">
+				<li><a aria-label="instagram {{shop.name}}" href="{{ set['instagram'] }}" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 512.001 512.001" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path d="M373.406 0H138.594C62.172 0 0 62.172 0 138.594V373.41C0 449.828 62.172 512 138.594 512H373.41C449.828 512 512 449.828 512 373.41V138.594C512 62.172 449.828 0 373.406 0zm108.578 373.41c0 59.867-48.707 108.574-108.578 108.574H138.594c-59.871 0-108.578-48.707-108.578-108.574V138.594c0-59.871 48.707-108.578 108.578-108.578H373.41c59.867 0 108.574 48.707 108.574 108.578zm0 0" fill="#fdfff5" opacity="1" data-original="#282828" class=""></path><path d="M256 116.004c-77.195 0-139.996 62.8-139.996 139.996S178.804 395.996 256 395.996 395.996 333.196 395.996 256 333.196 116.004 256 116.004zm0 249.976c-60.64 0-109.98-49.335-109.98-109.98 0-60.64 49.34-109.98 109.98-109.98 60.645 0 109.98 49.34 109.98 109.98 0 60.645-49.335 109.98-109.98 109.98zM399.344 66.285c-22.813 0-41.367 18.559-41.367 41.367 0 22.813 18.554 41.371 41.367 41.371s41.37-18.558 41.37-41.37-18.558-41.368-41.37-41.368zm0 52.719c-6.258 0-11.352-5.094-11.352-11.352 0-6.261 5.094-11.351 11.352-11.351 6.261 0 11.355 5.09 11.355 11.351 0 6.258-5.094 11.352-11.355 11.352zm0 0" fill="#fdfff5" opacity="1" data-original="#282828" class=""></path></g></svg></a></li>
+				<li><a aria-label="facebook {{shop.name}}" href="{{ set['facebook'] }}" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 64 64" style="enable-background:new 0 0 512 512" xml:space="preserve" fill-rule="evenodd" class=""><g><path d="M41.078 61.25H46c8.417 0 15.25-6.833 15.25-15.25V18c0-8.417-6.833-15.25-15.25-15.25H18C9.583 2.75 2.75 9.583 2.75 18v28c0 8.417 6.833 15.25 15.25 15.25h14.75a1.25 1.25 0 0 0 0-2.5H18c-7.037 0-12.75-5.713-12.75-12.75V18c0-7.037 5.713-12.75 12.75-12.75h28c7.037 0 12.75 5.713 12.75 12.75v28c0 7.037-5.713 12.75-12.75 12.75h-4.922a1.25 1.25 0 0 0 0 2.5" fill="#fdfff5" opacity="1" data-original="#282828" class=""></path><path d="M39.835 26.931v4.735c0 .69.56 1.252 1.25 1.252h6.285l-.874 5.482h-5.41a1.25 1.25 0 0 0-1.251 1.25v20.36c0 .691.56 1.252 1.25 1.252s1.25-.561 1.25-1.251V40.9h5.23c.614 0 1.136-.448 1.234-1.053l1.27-7.986a1.25 1.25 0 0 0-1.235-1.445h-6.499v-3.724l-1.25 1.25.032-.056 1.194-1.255c-.063-1.28.12-2.305 1.083-2.39h6.021c.69 0 1.25-.561 1.25-1.251v-7.404a1.25 1.25 0 0 0-.972-1.218c-4.776-1.092-10.205-.748-13.805 1.329-2.626 1.514-4.346 3.903-4.383 7.28v7.439h-5.808c-.69 0-1.25.559-1.25 1.25v7.983c0 .69.56 1.25 1.25 1.25h5.808v19.11c0 .691.56 1.252 1.251 1.252.689 0 1.25-.561 1.25-1.251V39.65c0-.69-.56-1.25-1.25-1.25h-5.808v-5.482h5.808c.69 0 1.25-.561 1.25-1.252V23c.035-3.03 2.032-4.898 4.744-5.875 2.743-.99 6.195-1.102 9.414-.518v5.134h-4.809q-.038 0-.076.002c-2.295.14-3.613 2.021-3.465 5.013q.004.089.02.175" fill="#fdfff5" opacity="1" data-original="#282828" class=""></path></g></svg></a></li>
+			</ul>
+            {%- render "footer-copyright", block:block -%}
+		{%- when "menu" -%}            
+			{%- render "footer-menu", block:block -%}			
+    {%- endcase -%} 
+{%- endfor -%}
+</div>
+<style>
+{{id}}
+{
+
+    height: {{set["height-section"]}};
+	min-height: 410px;
+	background-color: {{set["background-color"]}};
+	color:{{set["color"]}};
+    
+	display:{{set["display"]}};
+    flex-wrap: {{set["flex-wrap"]}};
+    justify-content:{{set["justify-content"]}};
+    align-items:{{set["align-items"]}};
+    align-content:{{set["align-content"]}};
+
+    padding:{{set["padding-top"]}}px var(--global-space) {{set["padding-bottom"]}}px var(--global-space);
+	margin:{{set["margin-top"]}} auto {{set["margin-bottom"]}} auto;
+
+}
+@media screen and (max-width: 768px) 
+{ 
+	min-height: 550px;
+    {{id}}
+    { 
+        padding:{{set["mobile-padding-top"]}}px  var(--global-space) {{set["mobile-padding-bottom"]}}px var(--global-space);
+		margin:{{set["mobile-margin-top"]}} auto {{set["mobile-margin-bottom"]}} auto;
+    }    
+} 	
+</style>
+
+
+
+{% schema %}
+{
+	"name":"Footer",
+	"class": "footer",
+	"tag":"footer",
+	"settings":
+	[
+		{
+            "type": "text",
+            "id": "footer-text",
+            "label": "Footer text",
+            "default": "Líderes en insumos profesionales para el cuidado y diseño de uñas. Eleva tu arte con nuestros acrílicos, geles y herramientas de primera calidad. Tu salón, equipado con lo mejor."
+		},		
+		{
+			"type": "header",
+			"content": "⭐ Social configuration"
+		},   
+        {
+            "type": "url",
+            "id": "facebook",
+            "label": "Facebook"
+        },	
+        {
+            "type": "url",
+            "id": "instagram",
+            "label": "Instagram"
+        },
+        {
+            "type": "url",
+            "id": "tiktok",
+            "label": "Tiktok"
+        },					
+		{
+            "type": "text",
+            "id": "height-section",
+            "label": "Height section",
+            "default": "auto"
+        }, 		
+		{
+			"type": "color",
+			"id": "background-color",
+			"label": "Background color",
+			"default": "#282828"
+		},
+		{
+			"type": "color",
+			"id": "color",
+			"label": "Text color",
+			"default": "#fdfff5"
+		},	
+		{
+			"type": "header",
+			"content": "⭐ Display configuration"
+		},        
+		{
+			"type": "select",
+			"id": "display",
+			"label":"Display",
+			"default": "flex",
+			"options":
+			[
+				{
+					"label": "Flex",
+					"value": "flex"
+				},
+				{
+					"label": "Block",
+					"value": "block"
+				}
+			]
+		},      
+		{
+			"type": "select",
+			"id": "flex-wrap",
+			"label":"Flex wrap",
+			"default": "wrap",
+			"options":
+			[
+				{
+					"label": "Wrap",
+					"value": "wrap"
+				},
+				{
+					"label": "Nowrap",
+					"value": "nowrap"
+				}
+			]
+		},                
+		{
+			"type": "select",
+			"id": "justify-content",
+			"label":"Justify content",
+			"default": "space-between",
+			"options":
+			[
+				{
+					"label": "Center",
+					"value": "center"
+				},
+				{
+					"label": "Flex start",
+					"value": "flex-start"
+				},
+				{
+					"label": "Flex end",
+					"value": "flex-end"
+				},
+				{
+					"label": "Space around",
+					"value": "space-around"
+				},
+				{
+					"label": "Space between",
+					"value": "space-between"
+				},
+				{
+					"label": "Space evenly",
+					"value": "space-evenly"
+				},
+				{
+					"label": "Normal",
+					"value": "normal"
+				}
+			]
+		},      
+		{
+			"type": "select",
+			"id": "align-items",
+			"label":"Align items",
+			"default": "center",
+			"options":
+			[
+				{
+					"label": "Center",
+					"value": "center"
+				},
+				{
+					"label": "Flex start",
+					"value": "flex-start"
+				},
+				{
+					"label": "Flex end",
+					"value": "flex-end"
+				},
+				{
+					"label": "Space around",
+					"value": "space-around"
+				},
+				{
+					"label": "Space between",
+					"value": "space-between"
+				},
+				{
+					"label": "Stretch",
+					"value": "stretch"
+				},                        
+				{
+					"label": "Baseline",
+					"value": "baseline"
+				},                        
+				{
+					"label": "Normal",
+					"value": "normal"
+				}
+			]
+		},      
+		{
+			"type": "select",
+			"id": "align-content",
+			"label":"Align content",
+			"default": "normal",
+			"options":
+			[
+				{
+					"label": "Center",
+					"value": "center"
+				},
+				{
+					"label": "Flex start",
+					"value": "flex-start"
+				},
+				{
+					"label": "Flex end",
+					"value": "flex-end"
+				},
+				{
+					"label": "Space around",
+					"value": "space-around"
+				},
+				{
+					"label": "Space between",
+					"value": "space-between"
+				},
+				{
+					"label": "Stretch",
+					"value": "stretch"
+				},
+				{
+					"label": "Normal",
+					"value": "normal"
+				}
+			]
+		},		
+        {
+            "type": "header",
+            "content": "Padding configuration"
+        },      
+        {
+            "type": "header",
+            "content": "Top"
+        },
+        {
+            "type": "range",
+            "id": "padding-top",
+            "label": "padding top",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile-padding-top",
+            "label": "padding top (mobile)",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },    
+        {
+            "type": "header",
+            "content": "Bottom"
+        },    
+        {
+            "type": "range",
+            "id": "padding-bottom",
+            "label": "padding bottom",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile-padding-bottom",
+            "label": "padding bottom (mobile)",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },        
+        {
+            "type": "header",
+            "content": "Right"
+        },
+        {
+            "type": "range",
+            "id": "padding-right",
+            "label": "padding right",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile-padding-right",
+            "label": "padding right (mobile)",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },    
+        {
+            "type": "header",
+            "content": "Left"
+        },    
+        {
+            "type": "range",
+            "id": "padding-left",
+            "label": "padding left",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        }, 
+        {
+            "type": "range",
+            "id": "mobile-padding-left",
+            "label": "padding left (mobile)",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "header",
+            "content": "⭐ Margin configuration"
+        },                
+        {
+            "type": "text",
+            "id": "margin-top",
+            "label": "Margin top",
+            "default": "0"
+        },
+        {
+            "type": "text",
+            "id": "mobile-margin-top",
+            "label": "Margin top (mobile)",
+            "default": "0"
+        },                  
+        {
+            "type": "text",
+            "id": "margin-bottom",
+            "label": "Margin bottom",
+            "default": "0"
+        },
+        {
+            "type": "text",
+            "id": "mobile-margin-bottom",
+            "label": "Margin bottom (mobile)",
+            "default": "0"
+        },              
+        {
+            "type": "text",
+            "id": "margin-right",
+            "label": "Margin right",
+            "default": "auto"
+        },
+        {
+            "type": "text",
+            "id": "mobile-margin-right",
+            "label": "Margin right (mobile)",
+            "default": "auto"
+        },            
+        {
+            "type": "text",
+            "id": "margin-left",
+            "label": "Margin left",
+            "default": "auto"
+        },              
+        {
+            "type": "text",
+            "id": "mobile-margin-left",
+            "label": "Margin left (mobile)",
+            "default": "auto"
+        }		
+	],
+	"blocks":
+	[
+		{
+			"name":"Menu",
+			"type":"menu",
+			"settings":
+			[
+				{
+					"type": "text",
+					"id": "title",
+					"label": "Title menu",
+					"default": "Menu"
+				},					
+				{
+					"type": "link_list",
+					"id": "menu",
+					"label":"Menu",
+					"default": "main-menu"
+				},
+				{
+					"type": "color",
+					"id": "color",
+					"label": "Text color",
+					"default": "#fdfff5"
+				}									
+			]            
+		},		
+		{
+			"name":"Copyright",
+			"type":"copyright",
+			"settings":
+			[				
+				{
+					"type": "color",
+					"id": "color",
+					"label": "Text color",
+					"default": "#fdfff5"
+				},					
+				{
+					"type": "color",
+					"id": "background-color",
+					"label": "Background color",
+					"default": "#282828"
+				},
+				{
+					"type": "header",
+					"content": "⭐ Margin configuration"
+				},                
+				{
+					"type": "text",
+					"id": "margin-top",
+					"label": "Margin top",
+					"default": "0"
+				},
+				{
+					"type": "text",
+					"id": "mobile-margin-top",
+					"label": "Margin top (mobile)",
+					"default": "0"
+				},                  
+				{
+					"type": "text",
+					"id": "margin-bottom",
+					"label": "Margin bottom",
+					"default": "0"
+				},
+				{
+					"type": "text",
+					"id": "mobile-margin-bottom",
+					"label": "Margin bottom (mobile)",
+					"default": "0"
+				}									
+			]            
+		}
+	],	
+	"presets":
+	[
+		{
+			"name":"Footer",
+			"blocks":
+			[
+				{
+          			"type": "copyright",
+          			"settings": {}
+        		}			
+			]			
+		} 
+	]
+}
+{% endschema %} 

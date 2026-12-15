@@ -1,0 +1,129 @@
+{{ 'utopick-lab.css' | asset_url | stylesheet_tag }}
+
+<div class="ul-wrap">
+  <section class="ul-section ul-clients" id="clientes">
+    <div class="ul-container ul-grid-2">
+
+      <!-- Texto izquierda -->
+      <div>
+        <span class="ul-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2>{{ section.settings.title }}</h2>
+
+        {%- if section.settings.text != blank -%}
+          <div>{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="ul-clients__list">
+            {%- for block in section.blocks -%}
+              <li {{ block.shopify_attributes }}>{{ block.settings.point }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if section.settings.cta_text != blank -%}
+          <div style="margin-top: 2.5rem;">
+            <a class="ul-btn ul-btn-primary" href="https://wa.me/573245938866?text=Hola,%20quiero%20cotizar%20mi%20marca%20con%20Utopick%20Lab">
+              {{ section.settings.cta_text }}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Imagen derecha -->
+      <div>
+        {%- if section.settings.image != blank -%}
+          <img
+            class="ul-img"
+            src="{{ section.settings.image | image_url: width: 1200 }}"
+            alt="{{ section.settings.title | escape }}"
+            loading="lazy"
+            width="1200" height="900">
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'ul-img' }}
+        {%- endif -%}
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<style>
+  @media (max-width: 991px) {
+    #shopify-section-{{ section.id }},
+    #shopify-section-{{ section.id }} .ul-wrap,
+    .ul-clients {
+      background-color: #30085F !important;
+      background-image: none !important; /* Desactivar cualquier imagen de fondo en móvil */
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Utopick · Clientes",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen (derecha)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "Nuestros clientes"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Acompañamos a quienes crean tendencias"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texto introductorio",
+      "default": "<p>Trabajamos con marcas independientes, profesionales del sector, distribuidores y mayoristas de todo el país. Los acompañamos en cada paso de su proceso.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Texto del botón CTA",
+      "default": "Quiero ser cliente"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Enlace del botón CTA"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Beneficio",
+      "settings": [
+        {
+          "type": "text",
+          "id": "point",
+          "label": "Texto del beneficio",
+          "default": "Asesoría personalizada en fórmulas y envases"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Utopick · Clientes",
+      "blocks": [
+        { "type": "point", "settings": { "point": "Asesoría personalizada en fórmulas y envases" } },
+        { "type": "point", "settings": { "point": "Desarrollo de fórmulas exclusivas y registro sanitario" } },
+        { "type": "point", "settings": { "point": "Mínimos de producción adaptados a tu necesidad" } },
+        { "type": "point", "settings": { "point": "Diseño de empaque según tu imagen de marca" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

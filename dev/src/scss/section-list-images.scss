@@ -1,0 +1,114 @@
+.list-images
+{
+    padding: var(--global-space) var(--global-space);
+    max-width: var(--global-max-width);
+    width: 100%;
+    margin: 0 auto;   
+    height: auto;   
+    display: flex;
+    flex-wrap: wrap;
+    color: #3C3C3B;
+    align-content: flex-start;
+    justify-content: center;
+    .actions
+    {
+        width: 100%;
+        margin-top: 20px;
+        a
+        {
+            color: #fff;
+            background-color: #282828;
+            height: 50px;
+            width: 90%;
+            max-width: 200px;
+            font-weight: 600;
+            border-radius: 10px;                        
+        }
+    }
+    .header
+    {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        max-width: 1250px;
+        padding-bottom: var(--global-space);
+        h2
+        {
+            font-size: 30px;
+            line-height: 28px;
+            font-weight: 800; 
+            margin-bottom: 8px;   
+            @media screen and (max-width: 768px)
+            {
+                font-size: 26px;
+            }        
+        }
+        p
+        {
+            max-width: 626px;
+            font-weight: 600;
+            font-size: 16px;
+            @media screen and (max-width: 768px)
+            {
+                font-size: 14px;
+            }                  
+        }
+        h2,p
+        {
+            width: 100%;
+            text-align: center;
+        }
+    }
+    ul
+    {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        max-width: 1250px;
+        justify-content: space-around;
+        align-content: flex-start;
+        align-items: stretch;
+        li
+        {
+            width: 33.33%;
+            max-width: 370px;
+            padding: 0 20px;
+            margin-bottom: 16px;
+            h2,h3,h4,h5,h6
+            {
+                font-size: 24px;
+                line-height: 22px;
+                font-weight: 800;
+                width: 100%;
+                text-align: center;  
+                margin: 10px 0;    
+                @media screen and (max-width: 768px)
+                {
+                    font-size: 18px;
+                    line-height: 16px;                    
+                }                                          
+            }
+            p
+            {
+                width: 100%;
+                text-align: center;
+                font-size: 16px;
+                font-weight: 600;
+                @media screen and (max-width: 768px)
+                {
+                    font-size: 14px;
+                }                
+            }
+            img
+            {
+                width: 100%;
+            }
+            @media screen and (max-width: 768px)
+            {
+                width: 100%;
+            }                
+        }
+    }
+}

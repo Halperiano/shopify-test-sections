@@ -1,0 +1,322 @@
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+{%- assign bg = set.background -%}
+{%- if set["background-gradient"] != blank -%}
+  {%- assign bg = set["background-gradient"] -%}
+{%- endif -%}
+
+<style>
+  {{ id }} {
+    background: {{ bg }};
+    position: {{ set.position }};
+    width: 100%;
+    z-index: 99;
+    padding: {{ set["padding-top"] }}px {{ set["padding-right"] }}px {{ set["padding-bottom"] }}px {{ set["padding-left"] }}px;
+  }
+
+  {{ id }} .announcement-bar__container {
+    max-width: var(--global-max-width, 100%);
+    width: 100%;
+    margin: 0 auto;
+    height: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  {{ id }} .bar {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+  }
+
+  {{ id }} .fami-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: {{ set["font-size"] }}px;
+    color: {{ set.color }};
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  {{ id }} .fami-slide[href] {
+    cursor: pointer;
+  }
+
+  {{ id }} .fami-button-prev,
+  {{ id }} .fami-button-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 100%;
+    user-select: none;
+    color: {{ set["arrow-color"] }};
+    font-size: {{ set["arrow-size"] }}px;
+  }
+
+  {{ id }} .fami-button-prev { left: 5px; }
+  {{ id }} .fami-button-next { right: 5px; }
+
+  {{ id }} .fami-button-prev::after { content: '‹'; }
+  {{ id }} .fami-button-next::after { content: '›'; }
+
+  @media screen and (max-width: 768px) {
+    {{ id }} .fami-slide {
+      font-size: 11px;
+    }
+  }
+</style>
+
+<div class="announcement-bar__container">
+  <div class="bar">
+    {%- for block in section.blocks -%}
+      {%- assign link = block.settings.link -%}
+      <a class="fami-slide" {{ block.shopify_attributes }} {%- if link != blank -%}href="{{ link }}"{%- endif -%}>
+        {{- block.settings.title -}}
+      </a>
+    {%- endfor -%}
+  </div>
+
+  {%- if set.arrows and section.blocks.size > 1 -%}
+    <div class="fami-button-prev" aria-label="Previous slide"></div>
+    <div class="fami-button-next" aria-label="Next slide"></div>
+  {%- endif -%}
+</div>
+
+<script>
+sectionfy.ready(function() {
+  const section = document.querySelector("{{ id }}");
+  if (!section) return;
+
+  const bar = section.querySelector(".bar");
+  const slides = section.querySelectorAll(".fami-slide");
+  const prevBtn = section.querySelector(".fami-button-prev");
+  const nextBtn = section.querySelector(".fami-button-next");
+  
+  if (slides.length <= 1) return;
+
+  let currentIndex = 0;
+  const totalSlides = slides.length;
+  const delay = ({{ set.time | default: 3 }}) * 1000;
+  let autoplayTimer = null;
+
+  function updateSlide(index) {
+    if (index < 0) {
+      currentIndex = totalSlides - 1;
+    } else if (index >= totalSlides) {
+      currentIndex = 0;
+    } else {
+      currentIndex = index;
+    }
+    bar.style.transform = `translateX(-${currentIndex * 100}%)`;
+  }
+
+  function nextSlide() {
+    updateSlide(currentIndex + 1);
+  }
+
+  function prevSlide() {
+    updateSlide(currentIndex - 1);
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+    if (delay > 0) {
+      autoplayTimer = setInterval(nextSlide, delay);
+    }
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer) clearInterval(autoplayTimer);
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      nextSlide();
+      startAutoplay();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      prevSlide();
+      startAutoplay();
+    });
+  }
+
+  section.addEventListener("mouseenter", stopAutoplay);
+  section.addEventListener("mouseleave", startAutoplay);
+
+  startAutoplay();
+});
+</script>
+
+{%- schema -%}
+{
+  "name": "Announcement bar",
+  "class": "announcement-bar-wrapper",
+  "settings": [
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "default": "unset",
+      "options": [
+        { "label": "Fixed", "value": "fixed" },
+        { "label": "Absolute", "value": "absolute" },
+        { "label": "Normal", "value": "unset" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "⭐ Arrows configuration"
+    },
+    {
+      "type": "checkbox",
+      "id": "arrows",
+      "label": "Show arrows",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "arrow-color",
+      "label": "Arrows color",
+      "default": "#fdfff5"
+    },
+    {
+      "type": "range",
+      "id": "arrow-size",
+      "label": "Size Arrows",
+      "default": 18,
+      "min": 10,
+      "max": 50,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "⭐ Time configuration"
+    },
+    {
+      "type": "range",
+      "id": "time",
+      "label": "Seconds to move to the next slide",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "type": "header",
+      "content": "⭐ Style Configurations"
+    },
+    {
+      "type": "range",
+      "id": "font-size",
+      "label": "Font size ( message )",
+      "default": 14,
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Text color",
+      "default": "#fdfff5"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background color",
+      "default": "#282828"
+    },
+    {
+      "type": "color_background",
+      "id": "background-gradient",
+      "label": "Background color gradient"
+    },
+    {
+      "type": "range",
+      "id": "padding-top",
+      "label": "padding top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-right",
+      "label": "padding right",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-bottom",
+      "label": "padding bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-left",
+      "label": "padding left",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "id": "title",
+          "type": "textarea",
+          "label": "Text",
+          "default": "Announce something here"
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "category": "Components Home"
+    }
+  ]
+}
+{%- endschema -%}

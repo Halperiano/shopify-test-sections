@@ -1,0 +1,266 @@
+{{ 'utopick-lab.css' | asset_url | stylesheet_tag }}
+
+<div class="ul-wrap">
+  <section class="ul-section ul-process" id="proceso">
+    <div class="ul-container">
+      
+      <!-- Encabezado de la sección -->
+      <div class="ul-process__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="ul-eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        <h2>{{ section.settings.title }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="ul-process__desc">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+
+      <!-- Pasos (3 columnas) -->
+      {%- if section.blocks.size > 0 -%}
+        <div class="ul-process__grid">
+          {%- for block in section.blocks -%}
+            <div class="ul-process__step" {{ block.shopify_attributes }}>
+              
+              <div class="ul-process__icon">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 400 }}"
+                    alt="{{ block.settings.title | escape }}"
+                    loading="lazy"
+                    width="400" height="400">
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'ul-img-placeholder' }}
+                {%- endif -%}
+              </div>
+              
+              <h3>{{ block.settings.title }}</h3>
+              <div class="ul-process__text">{{ block.settings.text }}</div>
+              
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </section>
+</div>
+
+<style>
+  /* Importar fuente Poppins */
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+  .ul-process {
+    padding: 0 0 80px 0; /* Padding superior eliminado */
+    background-color: #fdfff5; /* Fondo blanco estándar */
+  }
+
+  .ul-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* --- Encabezado Centrado --- */
+  .ul-process__header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+  }
+
+  .ul-eyebrow {
+    display: block;
+    color: #8a2be2;
+    font-size: 15px; /* Aumentado 2px en escritorio (era 13px) */
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .ul-process__header h2 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: #111827;
+  }
+
+  .ul-process__desc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #4b5563;
+  }
+
+  /* --- Contenedor de Pasos (Flexbox para centrar fila inferior) --- */
+  .ul-process__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  /* --- Cada Paso (Centrado) --- */
+  .ul-process__step {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc((100% - 80px) / 3); /* 3 columnas */
+  }
+
+  .ul-process__icon {
+    width: 250px; /* Tamaño de la imagen del proceso (ajustable) */
+    height: 250px;
+    margin-bottom: 24px;
+    border-radius: 16px; /* Ajustado a 16px para igualar catálogo */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f3ff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Sombra inicial suave */
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+                box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* Efecto Hover en el contenedor del paso: escala la imagen e incrementa la sombra */
+  .ul-process__step:hover .ul-process__icon {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 32px rgba(99, 40, 160, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .ul-process__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* Zoom leve en la imagen cuando se hace hover */
+  .ul-process__step:hover .ul-process__icon img {
+    transform: scale(1.08);
+  }
+
+  .ul-img-placeholder {
+    width: 100%;
+    height: 100%;
+    fill: #ccc;
+    background: #f3f4f6;
+  }
+
+  .ul-process__step h3 {
+    font-size: 24px;
+    font-weight:900;
+    color: #111827;
+    margin-bottom: 16px;
+  }
+
+  .ul-process__text {
+    font-size: 15px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+
+  /* Responsivo */
+  @media (max-width: 991px) {
+    .ul-process__grid {
+      gap: 30px;
+    }
+    .ul-process__step {
+      width: calc((100% - 30px) / 2); /* 2 columnas en tablet */
+    }
+  }
+
+  @media (max-width: 767px) {
+    .ul-process,
+    #shopify-section-{{ section.id }} {
+      padding-top: 30px !important;
+      padding-bottom: 20px !important; /* Reducido de 80px a 20px en móvil */
+      margin-top: 0 !important;
+    }
+    .ul-process__header {
+      margin-bottom: 15px !important; /* Reducido de 60px a 15px para acercar la etiqueta a la imagen */
+    }
+    .ul-process__header h2 {
+      font-size: 32px;
+    }
+    .ul-process__step {
+      width: 100%; /* 1 columna en móvil */
+    }
+    .ul-process__icon {
+      width: 100%;
+      height: 300px;
+    }
+    .ul-eyebrow {
+      display: inline-block !important;
+      background-color: #7835BB !important;
+      color: #fdfff5 !important;
+      border-radius: 10px !important;
+      padding: 6px 16px !important;
+      margin-bottom: 10px !important; /* Reducido para acortar distancia a la imagen */
+      font-size: 13px !important; /* Mantener tamaño original en móvil */
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Utopick · Proceso",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta superior",
+      "default": "Nuestro proceso"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Tu marca de cosméticos, paso a paso"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Descripción"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Paso",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen o Ícono"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título del paso",
+          "default": "Paso del proceso"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Descripción",
+          "default": "<p>Agrega una descripción para este paso.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Utopick · Proceso",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Paso 1: Ideación" } },
+        { "type": "step", "settings": { "title": "Paso 2: Formulación" } },
+        { "type": "step", "settings": { "title": "Paso 3: Producción" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

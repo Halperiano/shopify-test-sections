@@ -1,0 +1,116 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "home": "Home"
+      }
+    },
+    "sfy_alternating_image_text_g8ygtm": {
+      "type": "sfy-alternating-image-text",
+      "blocks": {
+        "image_text_Xq7AD7": {
+          "type": "image_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/DSC5002_2.jpg",
+            "text": "",
+            "text-align": "center",
+            "text-align-mobile": "center",
+            "layout": "image_left"
+          }
+        },
+        "image_text_cEFxkT": {
+          "type": "image_text",
+          "settings": {
+            "text": "<p>Lorem ipsum dolor sit amet consectetur adipiscing elit habitant, gravida arcu tortor aenean consequat mauris ante elementum est, massa facilisi morbi euismod erat ultricies fusce. Malesuada placerat arcu phasellus aptent ante litora nascetur rutrum netus cubilia lobortis, consequat proin tempor class turpis venenatis maecenas ridiculus hac. Porttitor duis mauris habitant augue vivamus phasellus suscipit, vestibulum maecenas scelerisque magna justo penatibus himenaeos dignissim, morbi dapibus sollicitudin tellus torquent nisi.<\/p>",
+            "text-align": "center",
+            "text-align-mobile": "center",
+            "layout": "image_left"
+          }
+        },
+        "image_text_4Q7rBb": {
+          "type": "image_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/mesmerizing-vibrant-nebula-with-celestial-planets-cosmic-elements_994764-154605.avif",
+            "text": "<p>Lorem ipsum dolor sit amet consectetur adipiscing elit habitant, gravida arcu tortor aenean consequat mauris ante elementum est, massa facilisi morbi euismod erat ultricies fusce. Malesuada placerat arcu phasellus aptent ante litora nascetur rutrum netus cubilia lobortis, consequat proin tempor class turpis venenatis maecenas ridiculus hac. Porttitor duis mauris habitant augue vivamus phasellus suscipit, vestibulum maecenas scelerisque magna justo penatibus himenaeos dignissim, morbi dapibus sollicitudin tellus torquent nisi.<\/p>",
+            "text-align": "left",
+            "text-align-mobile": "center",
+            "layout": "image_right"
+          }
+        },
+        "image_text_Mb8B4N": {
+          "type": "image_text",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/LostinSpaceWallpaperMural_99128546_Galaxy_Kids_Astral_Blue_pattern.jpg",
+            "text": "<p>Lorem ipsum dolor sit amet consectetur adipiscing elit habitant, gravida arcu tortor aenean consequat mauris ante elementum est, massa facilisi morbi euismod erat ultricies fusce. Malesuada placerat arcu phasellus aptent ante litora nascetur rutrum netus cubilia lobortis, consequat proin tempor class turpis venenatis maecenas ridiculus hac. Porttitor duis mauris habitant augue vivamus phasellus suscipit, vestibulum maecenas scelerisque magna justo penatibus himenaeos dignissim, morbi dapibus sollicitudin tellus torquent nisi.<\/p>",
+            "text-align": "center",
+            "text-align-mobile": "center",
+            "layout": "image_left"
+          }
+        }
+      },
+      "block_order": [
+        "image_text_Xq7AD7",
+        "image_text_cEFxkT",
+        "image_text_4Q7rBb",
+        "image_text_Mb8B4N"
+      ],
+      "name": "Alternating image-text",
+      "settings": {
+        "image-border-radius": 24,
+        "max-width": 1600,
+        "max-width-unit": "px",
+        "padding_unit_desktop": "px",
+        "padding_top": 50,
+        "padding_top_auto": false,
+        "padding_right": 0,
+        "padding_right_auto": false,
+        "padding_bottom": 100,
+        "padding_bottom_auto": false,
+        "padding_left": 0,
+        "padding_left_auto": false,
+        "padding_unit_mobile": "px",
+        "padding_top_mobile": 50,
+        "padding_top_mobile_auto": false,
+        "padding_right_mobile": 0,
+        "padding_right_mobile_auto": false,
+        "padding_bottom_mobile": 100,
+        "padding_bottom_mobile_auto": false,
+        "padding_left_mobile": 0,
+        "padding_left_mobile_auto": false,
+        "margin_unit_desktop": "px",
+        "margin_top": 0,
+        "margin_top_auto": false,
+        "margin_right": 0,
+        "margin_right_auto": false,
+        "margin_bottom": 0,
+        "margin_bottom_auto": false,
+        "margin_left": 0,
+        "margin_left_auto": false,
+        "margin_unit_mobile": "px",
+        "margin_top_mobile": 0,
+        "margin_top_mobile_auto": false,
+        "margin_right_mobile": 0,
+        "margin_right_mobile_auto": false,
+        "margin_bottom_mobile": 0,
+        "margin_bottom_mobile_auto": false,
+        "margin_left_mobile": 0,
+        "margin_left_mobile_auto": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sfy_alternating_image_text_g8ygtm"
+  ]
+}

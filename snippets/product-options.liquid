@@ -1,0 +1,99 @@
+{%- if product.variants.size > 1 -%}
+<div class="options-container">  
+{% for option in product.options_with_values %}
+    <div class="product-options">
+        {% assign position = "option"  |  append: option.position %}
+        <div class="option-name">{{ option.name }}</div>
+        <div data-name="{{option.name | downcase}}">            
+            {%- for value in option.values -%}
+                {%- assign selected = "" -%}
+                {%- if current[position] == value -%}{%- assign selected = "selected" -%}{%- endif -%}
+                <div {{selected}} data-option="{{value | handleize }}" data-value="{{value}}">
+                    <span>{{ value }}</span>
+                </div>
+            {%- endfor -%}
+        </div>    
+    </div>                                           
+{% endfor %}
+</div>  
+<script>    
+let AppOptions={
+    section:null,
+    product:null,
+    change()
+    {           
+        this.product=AppProduct.product;    
+        let variant,option,selected;     
+        let total=this.product.options.length;  
+        let select=0;          
+        for(let i in this.product.variants)
+        {
+            variant=this.product.variants[i];
+            select=0;
+            for(let op in variant.options)
+            {
+                if(typeof this.section.querySelectorAll(".product-options [data-name]")[op] == "undefined"){ continue; }
+                option=this.section.querySelectorAll(".product-options [data-name]")[op];
+                if(typeof option.querySelector("[data-option][selected]") == "undefined"){ continue; }                                      
+                selected=option.querySelector("[data-option][selected]");
+                if(variant.options[op] == selected.dataset.value )
+                {
+                    select+=1;
+                }
+            }
+            if(select == total)
+            {                
+                this.section.querySelector(`[name="id"]`).value=variant.id;   
+                AppProduct.changePrice(variant.price, variant.compare_at_price ? variant.compare_at_price : false);
+                let card=this.section.querySelector("[action-card]");    
+                
+
+                if(card)
+                {
+                    let btn=card.querySelector("[action-btn]");
+                    let group=card.querySelector(".subscribe .group.opened");
+                    if(btn)
+                    {
+                        btn.setAttribute("action-id",variant.id);
+                    }
+                    if(group)
+                    {
+                        let checkbox=group.querySelector("[checkbox]");
+                        let select=group.querySelector(".option select");
+
+                        if(checkbox.checked){ AppSubscribe.getPlan(group,card,select,checkbox) }                        
+                    }
+                }
+                
+                
+            }
+        }
+        AppProduct.getImages(AppProduct.getVariant());         
+    },    
+    install()
+    {
+        this.section=document.querySelector("{{id}}");
+        this.section.querySelectorAll(".product-options [data-name]").forEach(function(name)
+        {
+            name.querySelectorAll("[data-option]").forEach(function(option)
+            {
+                option.addEventListener("click",function()
+                {
+                    name.querySelectorAll("[data-option]").forEach(function(option2)
+                    {
+                        option2.removeAttribute("selected");
+                        option.setAttribute("selected",true) 
+                    })  
+                    AppOptions.change();              
+                })
+            })
+        });
+        AppOptions.change();     
+    }
+}
+sectionfy.ready(function()
+{
+    AppOptions.install();
+})
+</script>
+{%- endif -%}

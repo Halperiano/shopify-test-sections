@@ -1,0 +1,43 @@
+{%- if section.settings.pdf_url != blank -%}
+    <iframe src="{{ section.settings.pdf_url }}" width="100%" height="100%" style="border: none;">
+        Tu navegador no soporta PDFs. Puedes descargarlo aquí: <a href="{{ section.settings.pdf_url }}">Descargar PDF</a>
+    </iframe>
+{%- endif -%}
+
+<style>
+.utopick-pdf-wrapper
+{
+    width: 100%;
+    padding: 0; 
+    margin: 0 auto;   
+    min-height: 100vh;    
+}    
+.utopick-pdf-wrapper iframe
+{
+    border: none;
+    width: 100%;
+    height: 100vh;    
+}
+</style>
+
+{% schema %}
+{
+    "name": "Visor de PDF Utopick",
+    "class": "utopick-pdf-wrapper",
+    "settings": 
+    [
+        {
+            "type": "text",
+            "id": "pdf_url",
+            "label": "URL del PDF (CDN de Shopify)",
+            "info": "Sube tu PDF a Contenido > Archivos en Shopify, copia el enlace y pégalo aquí."
+        }
+    ],
+    "presets": 
+    [
+        {
+            "name": "Visor de PDF Utopick"
+        }
+    ]
+}
+{% endschema %}

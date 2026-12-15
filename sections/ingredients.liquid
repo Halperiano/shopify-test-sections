@@ -1,0 +1,298 @@
+{{  'section-ingredients.min.css' | asset_url | stylesheet_tag  }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+<div class="header">
+    {%- if set["title"] != blank -%} <h2>{{set["title"]}}</h2> {%- endif -%}
+    {%- if set["description"] != blank -%} <div class="description">{{set["description"]}}</div> {%- endif -%}
+</div>
+<div class="content">
+    <div class="blocks" >
+        {% for block in section.blocks %}
+            {%- if block.type == "ingredient" -%}
+                {%- assign setblock = block.settings -%}
+                <div class="ingredients-card">
+                    {%- if setblock.url != blank -%}<a href="{{setblock.url}}">{%- endif -%}
+                        <picture><img title="{{setblock["title"] }}" src="{{ setblock["image"] | image_url: width: 400 }}" alt="MDN" /></picture>                       
+                    {%- if setblock.url != blank -%}</a>{%- endif -%}
+                </div>
+            {%- endif -%}
+        {% endfor %}
+    </div>
+    <div class="footer">  
+        {% assign icons = "" %} 
+        <ul class="icons">
+        {%- for profit in sectionfy.metaobjects.profits.values -%}  
+            <li><div class="sub-title">{{profit.title}}</div></li>
+            {%- assign icon = profit.icon | image_url: width: 100 -%}
+            {%- assign icons = icons |  append: '"' |  append: icon |  append: '",'  -%} 
+        {%- endfor -%}
+        </ul>
+    </div>
+</div>
+<script>
+sectionfy.ready(function()
+{
+    let icons=[{{icons}}];
+    let section = document.querySelector("{{id}}");
+    icons.forEach(function(url,index)
+    {
+        fetch(url).then(function (response) 
+        {
+            return response.text();
+        }).then(function(svg) 
+        {
+            let li=section.querySelectorAll(".footer li")[index];
+            let html=li.innerHTML;
+            li.innerHTML=svg+html;
+
+        }).catch(function (err) 
+        {
+            console.warn('Something went wrong.', err);
+        });
+    })  
+    
+    let container=section.querySelector(".blocks");
+    let positions=
+    [
+        {l:"0%",t:"0%",r:16},
+        {l:"11%",t:"30%",r:8},
+        {l:"60%",t:"40%",r:8},
+        {l:"100%",t:"50%",r:8},
+        {l:"0%",t:"60%",r:16},
+        {l:"30%",t:"20%",r:8},
+        {l:"60%",t:"-4%",r:-22},
+        {l:"80%",t:"19%",r:8},
+        {l:"77%",t:"58%",r:8},
+        {l:"35%",t:"61%",r:25}             
+        
+    ]
+    section.querySelectorAll(".ingredients-card img").forEach(function(img,index)
+    {
+        let position=positions[0];
+        if(typeof positions[index] != "undefined"){ position=positions[index] }
+        img.style.left = `${position.l}`;
+        img.style.top = `${position.t}`;
+        img.style.transform = `rotate(${position.r}deg)`;
+    })    
+    
+});    
+</script>
+<style> 
+{{id}}
+{
+    width: {{set["width-section"]}};
+    height: {{set["height-section"]}};
+    padding:{{set["padding-top"]}}px {{set["padding-right"]}}px {{set["padding-bottom"]}}px {{set["padding-left"]}}px;
+    margin:{{set["margin-top"]}}px {{set["margin-right"]}}px {{set["margin-bottom"]}}px {{set["margin-left"]}}px;
+
+} 
+@media screen and (max-width: 768px) 
+{ 
+    {{id}}
+    { 
+        padding:{{set["mobile-padding-top"]}}px {{set["mobile-padding-right"]}}px {{set["mobile-padding-bottom"]}}px {{set["mobile-padding-left"]}}px;
+        margin:{{set["mobile-margin-top"]}}px {{set["mobile-margin-right"]}}px {{set["mobile-margin-bottom"]}}px {{set["mobile-margin-left"]}}px
+    }    
+} 
+</style>
+{% schema %}
+{
+    "name":"Ingredients",
+    "class": "ingredients",
+    "tag":"section",
+    "settings":
+    [
+        {
+            "type": "text",
+            "id": "title",
+            "label":"Title",
+            "default":"Title"
+        },   
+        {
+            "type": "textarea",
+            "id": "description",
+            "label":"Description"
+        },                 
+        {
+            "type": "header",
+            "content": "⭐ Section configuration"
+        },          
+        {
+            "type": "text",
+            "id": "width-section",
+            "label": "Width section",
+            "default": "100%"
+        },  
+        {
+            "type": "text",
+            "id": "height-section",
+            "label": "Height section",
+            "default": "auto"
+        },    
+        {
+            "type": "header",
+            "content": "padding.configuration"
+        },      
+        {
+            "type": "header",
+            "content": "Basic top"
+        },
+        {
+            "type": "range",
+            "id": "padding-top",
+            "label": "padding top",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile-padding-top",
+            "label": "padding top (mobile)",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },    
+        {
+            "type": "header",
+            "content": "basic.bottom"
+        },    
+        {
+            "type": "range",
+            "id": "padding-bottom",
+            "label": "padding bottom",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile-padding-bottom",
+            "label": "padding bottom (mobile)",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },        
+        {
+            "type": "header",
+            "content": "basic.right"
+        },
+        {
+            "type": "range",
+            "id": "padding-right",
+            "label": "padding right",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },                   
+        {
+            "type": "range",
+            "id": "padding-left",
+            "label": "padding left",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        }, 
+        {
+            "type": "range",
+            "id": "mobile-padding-left",
+            "label": "padding left (mobile)",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },               
+        {
+            "type": "header",
+            "content": "⭐ Margin configuration"
+        },                
+        {
+            "type": "text",
+            "id": "margin-top",
+            "label": "Margin top",
+            "default": "0"
+        },
+        {
+            "type": "text",
+            "id": "mobile-margin-top",
+            "label": "Margin top (mobile)",
+            "default": "0"
+        },                  
+        {
+            "type": "text",
+            "id": "margin-bottom",
+            "label": "Margin bottom",
+            "default": "0"
+        },
+        {
+            "type": "text",
+            "id": "mobile-margin-bottom",
+            "label": "Margin bottom (mobile)",
+            "default": "0"
+        },              
+        {
+            "type": "text",
+            "id": "margin-right",
+            "label": "Margin right",
+            "default": "auto"
+        },
+        {
+            "type": "text",
+            "id": "mobile-margin-right",
+            "label": "Margin right (mobile)",
+            "default": "auto"
+        },            
+        {
+            "type": "text",
+            "id": "margin-left",
+            "label": "Margin left",
+            "default": "auto"
+        },              
+        {
+            "type": "text",
+            "id": "mobile-margin-left",
+            "label": "Margin left (mobile)",
+            "default": "auto"
+        }                   
+    ],
+    "blocks":
+    [
+
+        {
+
+            "name":"Ingredient",
+            "type":"ingredient",
+            "settings":
+            [                                           
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image" 
+                }                             
+            ]
+        }
+
+    ],
+
+    "presets":
+    [
+        {
+             "name":"Ingredients"
+        }
+    ]
+}
+{% endschema %}

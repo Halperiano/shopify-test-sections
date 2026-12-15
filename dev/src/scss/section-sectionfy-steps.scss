@@ -1,0 +1,84 @@
+@use 'vars' as *;
+.sectionfy-steps
+{
+    max-width: var(--global-max-width);   
+    position: relative;
+    &::after
+    {
+        position: absolute;
+        left: 0;
+        top: 0;
+        content: " ";       
+        width: 100%;
+        height: 100%;
+        z-index: 1;        
+    }
+    .sfy-steps
+    {
+        position: relative;
+        width: 100%;
+        display: flex;
+        flex-wrap:wrap;
+        justify-content: space-evenly;
+        @media screen and (max-width: 768px)
+        {
+            justify-content: flex-start;
+        }
+    }
+    .sfy-text
+    {
+        position: relative;
+        z-index: 2;
+        @media screen and (max-width: 768px)
+        {
+            h1
+            {
+                font-size: 32px;
+                line-height: 34px;
+                margin-bottom: 10px;
+            }
+            p
+            {
+                font-size: 14px !important;
+            }
+        }
+    }
+    .sfy-step
+    {
+        width: 300px; 
+        position: relative;   
+        z-index: 2;       
+        strong
+        {
+            font-size: 30px;
+        }     
+        @media screen and (max-width: 768px)
+        {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 16px;            
+            strong
+            {
+                margin-left: 16px;
+            }
+        }              
+    }    
+    .sfy-circle
+    {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 100%;
+        position: absolute;
+        left: -50px;
+        top: 0;
+        font-size: 22px;
+        @media screen and (max-width: 768px)
+        {
+            position: unset;
+        }           
+    }
+}

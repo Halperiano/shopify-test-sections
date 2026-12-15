@@ -1,0 +1,71 @@
+<style>.main-list-collections{max-width:var(--global-max-width);padding:40px var(--global-space) 60px var(--global-space);margin:0 auto}.main-list-collections .section-title{font-size:clamp(18px,4vw,28px);font-weight:700;text-transform:uppercase;margin:0 0 10px 0;line-height:1.1}.main-list-collections .section-description{font-size:14px;line-height:1.5;color:#555;max-width:800px}.main-list-collections .collections-grid{padding:20px 0;display:grid;gap:30px;grid-template-columns:repeat(auto-fill, minmax(250px, 1fr))}.main-list-collections .collection-card{background:#fdfff5;border-radius:12px;overflow:hidden;text-decoration:none;transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 2px 4px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.12);display:flex;flex-direction:column}.main-list-collections .collection-card:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,.1),0 6px 6px rgba(0,0,0,.1)}.main-list-collections .collection-card:hover .card-button{background-color:#ffbdc0;color:#282828}.main-list-collections .collection-card .card-image-wrapper{aspect-ratio:4/3;overflow:hidden;background-color:#f0f0f0}.main-list-collections .collection-card .card-image-wrapper img,.main-list-collections .collection-card .card-image-wrapper .placeholder-svg{width:100%;height:100%;-o-object-fit:cover;object-fit:cover;transition:transform .5s ease}.main-list-collections .collection-card .card-content{padding:24px;display:flex;flex-direction:column;flex-grow:1}.main-list-collections .collection-card .card-title{margin-bottom:12px;font-size:16px;color:#282828;font-weight:500}.main-list-collections .collection-card .card-description{font-size:12px;color:#282828;line-height:1.5;margin-bottom:20px;flex-grow:1}.main-list-collections .collection-card .card-button{align-self:flex-start;padding:8px 16px;background-color:#ff595a;color:#fff;border-radius:8px;font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;transition:background .2s}</style>
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+
+<div class="container">
+  <div class="section-header">
+    <h1 class="section-title">
+      {%- if set.custom_title != blank -%}
+        {{ set.custom_title }}
+      {%- else -%}
+        {{ page_title }}
+      {%- endif -%}
+    </h1>
+
+    {%- if set.custom_description != blank -%}
+      <p class="section-description">{{ set.custom_description }}</p>
+    {%- elsif page_description != blank -%}
+      <p class="section-description">{{ page_description }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="collections-grid">
+    {% for collection in collections %}
+      <a href="{{ collection.url }}" class="collection-card">
+        <div class="card-image-wrapper">
+          {% if collection.featured_image %}
+            {{ collection.featured_image | image_url: width: 600, height: 600, crop: 'center' | image_tag: alt: collection.title, loading: 'lazy' }}
+          {% else %}
+            {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {% endif %}
+        </div>
+
+        <div class="card-content">
+          <h2 class="card-title">{{ collection.title }}</h2>
+          {% if collection.description != blank %}
+            <p class="card-description">{{ collection.description | strip_html }}</p>
+          {% endif %}
+          <span class="card-button">Explorar</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+	"name": "Main list collections",
+	"class": "main-list-collections",
+	"tag": "section",
+	"settings": [
+		{
+		"type": "text",
+		"id": "custom_title",
+		"label": "Título H1 personalizado",
+		"info": "Si se deja en blanco, se usará el título predeterminado de la página."
+		},
+		{
+		"type": "textarea",
+		"id": "custom_description",
+		"label": "Descripción personalizada",
+		"info": "Si se deja en blanco, se usaría la descripción de la página si existe."
+		}
+	],
+	"presets": [
+		{
+		"name": "Main list collections",
+		"category": "Sectionfy"
+		}
+	]
+}
+{% endschema %}

@@ -1,0 +1,34 @@
+<button>soy un botón</button>
+
+{% schema %}
+{
+    "name": "Button",
+    "tag": null,
+    "settings": 
+    [
+
+        {
+            "type": "checkbox",
+            "id": "si",
+            "label": "Mostrar más opciones" 
+        },
+		{
+			"type": "header",
+			"content": "Style Configuration",
+            "visible_if": "{{ block.settings.si == true }}"
+		},	
+        {
+            "type": "paragraph",
+            "content": "Sectionfy allows you to customize the overall styles in each section right here",
+            "visible_if": "{{ block.settings.si == true }}"
+        }             
+        
+    ],
+    "presets": [
+        {
+            "name": "Button",
+            "category": "Diseño"
+        }
+    ]
+}
+{% endschema %}

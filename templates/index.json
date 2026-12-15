@@ -1,0 +1,421 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "sfy_banner_slider_gK76q4": {
+      "type": "sfy-banner-slider",
+      "blocks": {
+        "banner_Y6yXLB": {
+          "type": "banner",
+          "settings": {
+            "slide_link": "shopify://products/kit-navideno",
+            "image_desktop": "shopify://shop_images/BANNER_COMPLETO_H.jpg",
+            "image_mobile": "shopify://shop_images/BANNER_COMPLETO_MOBILE.jpg"
+          }
+        },
+        "banner_RKe6EA": {
+          "type": "banner",
+          "settings": {
+            "slide_link": "shopify://collections/kits",
+            "image_desktop": "shopify://shop_images/kit_productos_manicure_y_pedicure2.jpg",
+            "image_mobile": "shopify://shop_images/kit_productos_manicure_y_pedicure.jpg"
+          }
+        },
+        "banner_wcqXWn": {
+          "type": "banner",
+          "settings": {
+            "slide_link": "https://utopick.co/products/estropajo-para-pies?variant=67578336116916",
+            "image_desktop": "shopify://shop_images/ESTROPAJO_FRUTOSROJOS.jpg",
+            "image_mobile": "shopify://shop_images/MOBILE_ESTROPAJO_FRUTOSROJOS.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "banner_Y6yXLB",
+        "banner_RKe6EA",
+        "banner_wcqXWn"
+      ],
+      "name": "Banners Responsivos",
+      "settings": {
+        "autoplay": true,
+        "interval": 5,
+        "show_arrows": true,
+        "show_dots": true
+      }
+    },
+    "trending_slider_77wUXj": {
+      "type": "trending-slider",
+      "blocks": {
+        "color_picker_tzwacY": {
+          "type": "color_picker",
+          "settings": {
+            "heading": "Salmón",
+            "color": "#ff595a"
+          }
+        }
+      },
+      "block_order": [
+        "color_picker_tzwacY"
+      ],
+      "name": "Trending Slider AJAX",
+      "settings": {
+        "collection": "bestsellers",
+        "title": "Productos en Tendencia",
+        "description": "Descubre lo que está arrasando esta temporada.",
+        "max_cards": 8,
+        "animation_style": "halo",
+        "speed": "0.2",
+        "frequency": "3",
+        "brightness": "1.2",
+        "grain_amount": "0.2",
+        "grain_size": "20"
+      }
+    },
+    "sfy_parallax_ingredients_zB3Lkf": {
+      "type": "sfy-parallax-ingredients",
+      "blocks": {
+        "floating_item_6cCFnK": {
+          "type": "floating_item",
+          "settings": {
+            "image": "shopify://shop_images/durazno-utopick.webp",
+            "pos_x": 10,
+            "pos_y": 0,
+            "scale": 2.2,
+            "pos_x_mobile": 100,
+            "pos_y_mobile": 10,
+            "scale_mobile": 0.7,
+            "z_index": 4,
+            "scroll_speed": 1.5,
+            "mouse_speed": 1.2,
+            "hide_on_mobile": false
+          }
+        },
+        "floating_item_azhF8g": {
+          "type": "floating_item",
+          "settings": {
+            "image": "shopify://shop_images/Sliced-Pear-PNG-Image-Background.png",
+            "pos_x": 85,
+            "pos_y": 30,
+            "scale": 1.9,
+            "pos_x_mobile": 15,
+            "pos_y_mobile": 20,
+            "scale_mobile": 0.7,
+            "z_index": 4,
+            "scroll_speed": -1,
+            "mouse_speed": 0.8,
+            "hide_on_mobile": false
+          }
+        },
+        "floating_item_xKdaiQ": {
+          "type": "floating_item",
+          "settings": {
+            "image": "shopify://shop_images/watermelon-utopick.webp",
+            "pos_x": 27,
+            "pos_y": 44,
+            "scale": 2.1,
+            "pos_x_mobile": 10,
+            "pos_y_mobile": 35,
+            "scale_mobile": 0.7,
+            "z_index": 4,
+            "scroll_speed": 2,
+            "mouse_speed": 1.5,
+            "hide_on_mobile": false
+          }
+        },
+        "floating_item_YAUDME": {
+          "type": "floating_item",
+          "settings": {
+            "image": "shopify://shop_images/Sliced-Pear-PNG-Image-Background.png",
+            "pos_x": 75,
+            "pos_y": 100,
+            "scale": 2,
+            "pos_x_mobile": 80,
+            "pos_y_mobile": 70,
+            "scale_mobile": 0.7,
+            "z_index": 4,
+            "scroll_speed": -1.5,
+            "mouse_speed": 1.8,
+            "hide_on_mobile": false
+          }
+        }
+      },
+      "block_order": [
+        "floating_item_6cCFnK",
+        "floating_item_azhF8g",
+        "floating_item_xKdaiQ",
+        "floating_item_YAUDME"
+      ],
+      "name": "Parallax Fruits",
+      "settings": {
+        "bg_color_center": "#fed5db",
+        "bg_color_edge": "#fa8c99",
+        "left_title": "REMOVEDOR <br><span class=\"highlight-box\">PROFESIONAL</span>\n<span class=\"min\">Ingredientes amigables <br> Aromas frutales</span>",
+        "left_text": "",
+        "left_btn_label": "Consíguelos aquí",
+        "left_btn_url": "shopify://collections/categoria-removedores",
+        "center_image": "shopify://shop_images/removedor-profesional-utopick.png",
+        "right_title": "<b>100%</b> libre de <br> acetona y metanol",
+        "right_text": "",
+        "right_btn_label": "",
+        "right_btn_url": "",
+        "marquee_text": "REMUEVE TODO TIPO DE SISTEMAS • DELICIOSOS AROMAS • FORMULACIÓN PROFESIONAL",
+        "marquee_speed": 60
+      }
+    },
+    "sfy_bento_grid_GWn9hp": {
+      "type": "sfy-bento-grid",
+      "blocks": {
+        "card_XxWVtA": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/HERRAMIENTAS.jpg",
+            "overlay_opacity": 50,
+            "eyebrow": "01 / HERRAMIENTAS",
+            "title": "Sanitizantes & Limpiadores",
+            "description": "Mantén tus herramientas, pinceles y espacio de trabajo impecables con nuestros cleansers, sanitizantes y limpiadores de alta eficacia.",
+            "btn_label": "Explorar",
+            "btn_link": "shopify://collections/categoria-limpieza-y-tratamiento",
+            "btn_style": "pill"
+          }
+        },
+        "card_HximNp": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/CORPORAL_Y_TRATAMIENTO.jpg",
+            "overlay_opacity": 50,
+            "eyebrow": "02 / CORPORAL Y TRATAMIENTO",
+            "title": "Exfoliación e Hidratación",
+            "description": "Exfoliantes, aceites de cutícula y mantequillas nutritivas para restaurar la suavidad y salud de las manos.",
+            "btn_label": "Explorar",
+            "btn_link": "shopify://collections/categoria-exfoliacion-e-hidratacion",
+            "btn_style": "pill"
+          }
+        },
+        "card_MCWePJ": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/ACRILICO.jpg",
+            "overlay_opacity": 50,
+            "eyebrow": "03 / ESCULPIDO PROFESIONAL",
+            "title": "Acrílicos & polygel",
+            "description": "Polvos acrílicos y líquidos de secado óptimo para una construcción resistente, uniforme y de alta precisión.",
+            "btn_label": "Explorar",
+            "btn_link": "shopify://collections/polvo-acrilico",
+            "btn_style": "pill"
+          }
+        },
+        "card_NXaKX3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/REMOVEDORES_5749d571-4d1e-411d-8afe-201f7fd5c571.jpg",
+            "overlay_opacity": 50,
+            "eyebrow": "04 / RETIRO SEGURO",
+            "title": "Removedores Profesionales",
+            "description": "Fórmulas de alto rendimiento que remueven geles y acrílicos rápidamente protegiendo la uña natural.",
+            "btn_label": "Explorar",
+            "btn_link": "shopify://collections/categoria-removedores",
+            "btn_style": "pill"
+          }
+        }
+      },
+      "block_order": [
+        "card_XxWVtA",
+        "card_HximNp",
+        "card_MCWePJ",
+        "card_NXaKX3"
+      ],
+      "name": "Category Grid",
+      "settings": {
+        "bg_color": "#fdfff5",
+        "eyebrow": "Para el salón. Para tu rutina. Para ti.",
+        "title": "Todo lo que tú <span style=\"color: #ff595a;\">necesitas.</span>",
+        "description": "<p>Productos para profesionales de manicura y pedicura, y cuidado corporal en casa</p>",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "sfy_benefits_xMVKw8": {
+      "type": "sfy-benefits",
+      "blocks": {
+        "benefit_LPNCwY": {
+          "type": "benefit",
+          "settings": {
+            "custom_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\" width=\"512\" height=\"512\" x=\"0\" y=\"0\" viewbox=\"0 0 512 512\" style=\"enable-background:new 0 0 512 512\" class=\"\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"preserve\"><g><path d=\"M336.302 389.38a6.01 6.01 0 0 0 6.009-6.009V246.164c0-26.574-12.832-50.124-32.573-65.001v-3.112c0-35.906-29.214-65.12-65.12-65.12s-65.12 29.214-65.12 65.12v3.101c-19.727 14.89-32.563 38.436-32.563 65.011V466.54c0 16.063 13.068 29.134 29.131 29.134H313.13c16.089 0 29.181-13.07 29.181-29.134v-29.373a6.009 6.009 0 1 0-12.018 0v29.373c0 9.437-7.7 17.115-17.162 17.115H176.067c-9.437 0-17.113-7.678-17.113-17.115V246.164c0-19.193 7.919-36.467 20.545-49.038v71.169c0 35.906 29.214 65.12 65.12 65.12s65.12-29.214 65.12-65.12v-71.291c12.661 12.582 20.554 29.936 20.554 49.16v137.207a6.007 6.007 0 0 0 6.009 6.009m-38.583-121.084c0 29.279-23.822 53.101-53.101 53.101s-53.101-23.822-53.101-53.101v-90.244c0-29.279 23.822-53.101 53.101-53.101s53.101 23.822 53.101 53.101zM490.48 292.415c-30.467 0-55.254-24.786-55.254-55.254 0-3.319-2.761-6.009-6.08-6.009s-6.009 2.69-6.009 6.009c0 30.467-24.786 55.254-55.254 55.254-3.319 0-6.009 2.761-6.009 6.08s2.69 6.009 6.009 6.009c30.467 0 55.254 24.786 55.254 55.254 0 3.319 2.761 6.009 6.08 6.009s6.009-2.69 6.009-6.009c0-30.467 24.786-55.254 55.254-55.254a6.01 6.01 0 0 0 6.009-6.009v-.07a6.01 6.01 0 0 0-6.009-6.01m-61.298 39.634a67.68 67.68 0 0 0-33.589-33.589 67.68 67.68 0 0 0 33.589-33.589 67.68 67.68 0 0 0 33.589 33.589 67.68 67.68 0 0 0-33.589 33.589M372.043 16.326a6.01 6.01 0 0 0-6.009 6.009c0 30.467-24.786 55.256-55.254 55.256-3.319 0-6.009 2.758-6.009 6.077s2.69 6.009 6.009 6.009c30.467 0 55.254 24.786 55.254 55.254 0 3.319 2.758 6.009 6.077 6.009s6.009-2.69 6.009-6.009c0-30.467 24.786-55.254 55.254-55.254a6.01 6.01 0 0 0 6.009-6.009V83.6a6.01 6.01 0 0 0-6.009-6.009c-30.467 0-55.254-24.789-55.254-55.256.001-3.319-2.757-6.009-6.077-6.009m33.62 67.308a67.72 67.72 0 0 0-33.587 33.587 67.7 67.7 0 0 0-33.585-33.587 67.7 67.7 0 0 0 33.585-33.587 67.7 67.7 0 0 0 33.587 33.587M21.52 143.822c30.467 0 55.256 24.786 55.256 55.254 0 3.319 2.758 6.009 6.077 6.009s6.009-2.69 6.009-6.009c0-30.467 24.786-55.254 55.254-55.254a6.01 6.01 0 0 0 6.009-6.009v-.068a6.01 6.01 0 0 0-6.009-6.009c-30.467 0-55.254-24.786-55.254-55.254 0-3.319-2.758-6.009-6.077-6.009s-6.009 2.69-6.009 6.009c0 30.467-24.789 55.254-55.256 55.254-3.319 0-6.009 2.758-6.009 6.077a6.01 6.01 0 0 0 6.009 6.009m61.298-39.63a67.72 67.72 0 0 0 33.587 33.587 67.7 67.7 0 0 0-33.587 33.585 67.7 67.7 0 0 0-33.587-33.585 67.7 67.7 0 0 0 33.587-33.587\" fill=\"#fdfff5\" opacity=\"1\" class=\"\"></path></g></svg>",
+            "label": "Fórmulas seguras"
+          }
+        },
+        "benefit_ffNdNg": {
+          "type": "benefit",
+          "settings": {
+            "custom_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\" width=\"512\" height=\"512\" x=\"0\" y=\"0\" viewbox=\"0 0 356 356\" style=\"enable-background:new 0 0 512 512\" fill-rule=\"evenodd\" class=\"\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"preserve\"><g><path d=\"M140.043 69.556c13.133 5.374 25.143 13.872 34.441 25.868a4.166 4.166 0 0 0 6.587 0c32.07-41.379 96.207-41.411 128.277-14.619 32.285 26.97 31.381 80.908-.904 134.849l-.062.108c-22.873 40.947-81.327 81.743-130.602 109.406-49.279-27.662-107.734-68.459-130.607-109.406l-.063-.108c-32.283-53.941-33.187-107.878-.904-134.849 7.609-6.357 17.046-11.175 27.423-14.296a4.17 4.17 0 0 0 2.79-5.19 4.17 4.17 0 0 0-5.191-2.79c-11.497 3.458-21.933 8.837-30.364 15.881-34.829 29.096-35.743 87.278-.935 145.472 23.819 42.582 84.85 85.313 135.821 113.701a4.17 4.17 0 0 0 4.055 0c50.971-28.388 112.002-71.119 135.821-113.701 34.809-58.193 33.895-116.375-.935-145.472-33.985-28.392-100.923-29.286-136.913 11.907-9.7-11.109-21.637-19.178-34.579-24.474a4.17 4.17 0 0 0-5.435 2.278 4.17 4.17 0 0 0 2.279 5.435\" fill=\"#fdfff5\" opacity=\"1\" class=\"\"></path><path d=\"M197.155 323.706a4.17 4.17 0 0 0 1.886-1.83c9.252-17.797 16.349-39.822 10.977-69.331 10.973 1.264 24.147 1.444 34.719-1.569 9.392-2.677 16.775-7.856 19.82-16.333 2.157-6.006.872-17.162-4.255-29.814-10.997-27.138-38.97-61.666-79.26-64.729C163.77 75.602 124.769 35.726 97.369 21.201c-7.636-4.048-14.466-6.166-19.812-6.49-4.375-.265-7.918.654-10.473 2.437-1.709 1.192-3.161 3.273-3.956 6.348-1.242 4.801-.976 12.786 1.055 22.767 6.103 29.996 27.803 79.281 63.884 111.566-4.061 3.357-7.549 8.299-10.302 13.58-2.784 5.34-4.865 10.952-6.225 15.126-8.488-6.281-23.352-13.218-39.055-18.295-20.006-6.467-41.274-9.85-52.045-6.199a4.17 4.17 0 0 0-2.744 4.783c7.907 38.589 31.345 70.915 58.154 96.659 39.604 38.032 86.473 61.627 99.703 69.983a4.17 4.17 0 0 0 4.473-.015c9.334-5.979 17.129-9.745 17.129-9.745m-4.889-6.874c-2.4 1.216-7.959 4.128-14.522 8.206-15.503-9.269-59.06-31.975-96.122-67.565-24.712-23.731-46.576-53.22-54.89-88.367 3.137-.445 6.888-.41 11.027-.049 9.574.837 21.07 3.526 32.163 7.113 18.074 5.843 35.185 13.894 40.511 20.505a4.168 4.168 0 0 0 7.294-1.632s2.512-10.354 7.427-19.782c2.941-5.641 6.626-11.105 11.456-13.007a4.167 4.167 0 0 0 1.134-7.084C100.65 124.392 78.432 74.497 72.349 44.601c-1.481-7.275-2.015-13.294-1.454-17.438.118-.869.282-1.634.515-2.283.136-.381.203-.731.442-.898 1.257-.876 3.049-1.083 5.2-.953 4.442.27 10.069 2.171 16.414 5.535 26.553 14.075 64.184 53.324 80.274 116.555a4.17 4.17 0 0 0 3.893 3.137c32.83 1.144 56.814 25.514 69.516 48.397 5.067 9.127 8.342 18.036 9.595 25.196.724 4.136.825 7.596-.03 9.977-2.145 5.972-7.644 9.25-14.261 11.136-11.449 3.263-26.25 2.269-37.048.538a4.165 4.165 0 0 0-4.719 5.051c6.773 29.335.373 50.961-8.42 68.277z\" fill=\"#fdfff5\" opacity=\"1\" data-original=\"#282828\" class=\"\"></path><circle cx=\"204.881\" cy=\"191.034\" r=\"8.463\" fill=\"#fdfff5\" opacity=\"1\" data-original=\"#282828\" class=\"\"></circle></g></svg>",
+            "label": "Cruelty free"
+          }
+        },
+        "benefit_DbrHeJ": {
+          "type": "benefit",
+          "settings": {
+            "custom_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\" width=\"512\" height=\"512\" x=\"0\" y=\"0\" viewbox=\"0 0 512.007 512.007\" style=\"enable-background:new 0 0 512 512\" class=\"\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"preserve\"><g><path d=\"m510.025 139.609-85.333-102.4a8.55 8.55 0 0 0-6.554-3.063H93.871a8.52 8.52 0 0 0-6.554 3.063l-85.333 102.4a8.51 8.51 0 0 0-1.178 9.079 8.55 8.55 0 0 0 7.731 4.915H503.47a8.55 8.55 0 0 0 7.731-4.915 8.53 8.53 0 0 0-1.176-9.079m-483.268-3.072 71.108-85.333h316.271l71.108 85.333z\" fill=\"#fdfff5\" opacity=\"1\" data-original=\"#282828\" class=\"\"></path><path d=\"M263.898 39.402a8.535 8.535 0 0 0-7.885-5.265H93.88c-3.055 0-5.871 1.63-7.398 4.284s-1.519 5.905.026 8.55l59.733 102.4a8.54 8.54 0 0 0 6.272 4.164c.367.043.734.068 1.092.068a8.54 8.54 0 0 0 6.042-2.5l102.4-102.4a8.53 8.53 0 0 0 1.851-9.301m-108.501 91.81-46.669-80.008h126.677z\" fill=\"#fdfff5\" opacity=\"1\" data-original=\"#282828\" class=\"\"></path><path d=\"M511.109 141.281a8.53 8.53 0 0 0-7.646-4.753H8.53a8.54 8.54 0 0 0-7.646 4.753 8.54 8.54 0 0 0 .87 8.96l247.467 324.267c1.613 2.116 4.122 3.362 6.784 3.362s5.171-1.246 6.767-3.362l247.467-324.267a8.54 8.54 0 0 0 .87-8.96M256.005 455.274 25.784 153.604h460.442z\" fill=\"#fdfff5\" opacity=\"1\" data-original=\"#282828\" class=\"\"></path><path d=\"m264.146 466.76-102.4-324.267a8.54 8.54 0 0 0-8.141-5.965H8.538a8.54 8.54 0 0 0-7.646 4.753 8.54 8.54 0 0 0 .87 8.96l247.467 324.267a8.52 8.52 0 0 0 6.784 3.362 8.3 8.3 0 0 0 3.925-.973 8.53 8.53 0 0 0 4.208-10.137M25.784 153.604H147.35l85.811 271.736zM425.537 38.421a8.52 8.52 0 0 0-7.398-4.284H256.005a8.53 8.53 0 0 0-6.033 14.566l102.4 102.4a8.5 8.5 0 0 0 6.033 2.5c.367 0 .734-.026 1.101-.068a8.53 8.53 0 0 0 6.272-4.164l59.733-102.4a8.55 8.55 0 0 0 .026-8.55m-68.924 92.791-80.009-80.008h126.677z\" fill=\"#fdfff5\" opacity=\"1\" data-original=\"#282828\" class=\"\"></path><path d=\"M511.126 141.299a8.53 8.53 0 0 0-7.646-4.753H358.413a8.53 8.53 0 0 0-8.141 5.965l-102.4 324.267a8.54 8.54 0 0 0 4.207 10.138 8.5 8.5 0 0 0 3.925.956 8.57 8.57 0 0 0 6.784-3.345L510.255 150.26a8.54 8.54 0 0 0 .871-8.961m-232.277 284.04 85.811-271.736h121.566z\" fill=\"#fdfff5\" opacity=\"1\" data-original=\"#282828\" class=\"\"></path></g></svg>",
+            "label": "Adherencia premium"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_LPNCwY",
+        "benefit_ffNdNg",
+        "benefit_DbrHeJ"
+      ],
+      "name": "Sfy Benefits",
+      "settings": {
+        "product_image": "shopify://shop_images/DSC02246.png",
+        "bg_left": "#ffbdc0",
+        "text_left_color": "#ff595a",
+        "bg_right": "#ff595a",
+        "text_right_color": "#fdfff5",
+        "vertical_title": "COMPROMISO",
+        "title": "Fórmulas que protegen tus uñas",
+        "subtitle": "<p>Sistemas acrílicos y geles desarrollados para una máxima adherencia sin ingredientes agresivos. Logra un esculpido duradero y de calidad de salón, respetando la salud de tus manos.</p>",
+        "cta_text": "Ver productos",
+        "cta_link": "shopify://collections/all",
+        "btn_bg": "#fdfff5",
+        "btn_color": "#ff595a"
+      }
+    },
+    "banner_hotspots_rqRAAw": {
+      "type": "banner-hotspots",
+      "blocks": {
+        "hotspot_zMWwh3": {
+          "type": "hotspot",
+          "settings": {
+            "product": "limpiador-de-pincel",
+            "pos_x": 67,
+            "pos_y": 50,
+            "pos_x_mobile": 25,
+            "pos_y_mobile": 59
+          }
+        },
+        "hotspot_HXLUQy": {
+          "type": "hotspot",
+          "settings": {
+            "product": "aceite-para-cuticula",
+            "pos_x": 55,
+            "pos_y": 74,
+            "pos_x_mobile": 50,
+            "pos_y_mobile": 65
+          }
+        },
+        "hotspot_9bHGeW": {
+          "type": "hotspot",
+          "settings": {
+            "product": "sanitizer",
+            "pos_x": 34,
+            "pos_y": 32,
+            "pos_x_mobile": 52,
+            "pos_y_mobile": 27
+          }
+        },
+        "hotspot_Jz8kpW": {
+          "type": "hotspot",
+          "settings": {
+            "product": "cleanser",
+            "pos_x": 23,
+            "pos_y": 21,
+            "pos_x_mobile": 30,
+            "pos_y_mobile": 23
+          }
+        },
+        "hotspot_wpVKbA": {
+          "type": "hotspot",
+          "settings": {
+            "product": "limpiador-press-on",
+            "pos_x": 47,
+            "pos_y": 41,
+            "pos_x_mobile": 76,
+            "pos_y_mobile": 28
+          }
+        },
+        "hotspot_hdfUC6": {
+          "type": "hotspot",
+          "settings": {
+            "product": "moldeador-de-polygel",
+            "pos_x": 77,
+            "pos_y": 59,
+            "pos_x_mobile": 76,
+            "pos_y_mobile": 50
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_zMWwh3",
+        "hotspot_HXLUQy",
+        "hotspot_9bHGeW",
+        "hotspot_Jz8kpW",
+        "hotspot_wpVKbA",
+        "hotspot_hdfUC6"
+      ],
+      "disabled": true,
+      "name": "Banner Hotspots",
+      "settings": {
+        "image_desktop": "shopify://shop_images/Gemini_Generated_Image_7w3ozt7w3ozt7w3o.jpg",
+        "image_mobile": "shopify://shop_images/Gemini_Generated_Image_savmynsavmynsavm.jpg",
+        "border_radius": 20,
+        "bg_color": "#f8f8f8",
+        "dot_color": "#e85d75",
+        "card_bg": "#ffffff",
+        "card_text": "#282828",
+        "card_price_color": "#e85d75",
+        "btn_bg": "#282828",
+        "btn_text": "#ffffff",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "btn_global_text": "Explorar insumos",
+        "btn_global_url": "shopify://collections/categoria-limpieza-y-tratamiento",
+        "btn_global_bg": "#e85d75",
+        "btn_global_text_color": "#ffffff"
+      }
+    },
+    "newsletter_aCUMLR": {
+      "type": "newsletter",
+      "blocks": {
+        "title_DBJxtm": {
+          "type": "title",
+          "settings": {
+            "title": "<h2>Únete y descubre lo nuevo antes que nadie</h2>"
+          }
+        },
+        "form_gCDyVt": {
+          "type": "form",
+          "settings": {
+            "placeholder": "Ingresa tu correo electrónico",
+            "button_text": "Suscribirme"
+          }
+        }
+      },
+      "block_order": [
+        "title_DBJxtm",
+        "form_gCDyVt"
+      ],
+      "name": "Newsletter",
+      "settings": {
+        "bg_color": "#ffffff",
+        "text_color": "#ff595a",
+        "success_message": "<p>¡Gracias por unirte a nuestra comunidad!</p>"
+      }
+    }
+  },
+  "order": [
+    "sfy_banner_slider_gK76q4",
+    "trending_slider_77wUXj",
+    "sfy_parallax_ingredients_zB3Lkf",
+    "sfy_bento_grid_GWn9hp",
+    "sfy_benefits_xMVKw8",
+    "banner_hotspots_rqRAAw",
+    "newsletter_aCUMLR"
+  ]
+}

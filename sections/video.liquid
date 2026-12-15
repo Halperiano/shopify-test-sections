@@ -1,0 +1,75 @@
+{%- assign set = section.settings -%}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+
+{%- if set.video_url != blank -%}
+    <video class="fami-video-element" src="{{ set.video_url }}" controls playsinline></video>
+{%- endif -%}
+
+
+<style>
+{{ id }} 
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;    
+}
+{{ id }} video
+{    
+	width: 100%;    
+    height: auto;
+}
+@media screen and (min-width: 750px) 
+{
+    {{ id }} video
+    {    
+        width: auto;
+        max-height: 100vh;
+        margin: 0 auto;  
+    }  
+}
+</style>
+
+<script>
+(function() 
+{
+	let section = document.querySelector("{{ id }}");
+	if(section)
+	{
+		let video = section.querySelector('.fami-video-element');
+		if(video)
+		{
+			// El evento 'click' también captura el 'touch' en pantallas táctiles móviles
+			video.addEventListener('click', function(e) {
+				if (video.paused) {
+					video.play();
+				} else {
+					video.pause();
+				}
+			});
+		}
+	}
+})();    
+</script>
+
+{%- schema -%}
+{
+"name": "Famicodes - Video",
+"class": "famicodes-video-section",
+"settings": [
+
+	{
+		"type": "text",
+		"id": "video_url",
+		"label": "Video URL (CDN Shopify)",
+		"info": "Pega aquí el enlace directo del video cargado en los archivos de Shopify."
+	}
+],
+"presets":
+[
+	{
+		"name":"Famicodes - Video",
+		"category": "Components Home"
+	}    
+]
+}
+{%- endschema -%}

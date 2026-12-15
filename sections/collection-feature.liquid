@@ -1,0 +1,342 @@
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+
+{%- for block in section.blocks -%}
+    {%- case block.type -%}
+        {%- when "title" -%}
+            <h2>{{set["title"]}}</h2>
+            <style>
+                {{id}} h2 { margin-bottom:{{block.settings["margin-bottom"]}}px }
+                @media screen and (max-width: 768px) { {{id}} h2 { margin-bottom:{{block.settings["mobile-margin-bottom"]}}px } }
+            </style>
+        {%- when "collection" -%}
+            <div class="content-cards">
+                {%- for product in collections[block.settings.collection].products   -%}
+                    {%- render 'card-product', product:product,set:set -%}
+                {%- endfor -%} 
+            </div>            
+    {%- endcase -%}     
+{%- endfor -%}
+<style>
+{%- if set["background-color-apply"] -%} {{id}}
+{ 
+    background-color:{{set["background-color"]}} 
+}
+{%- endif -%}
+{{id}}
+{
+
+    padding:{{set["padding-top"]}}px {{set["padding-right"]}}px {{set["padding-bottom"]}}px {{set["padding-left"]}}px;
+    margin:{{set["margin-top"]}}px {{set["margin-right"]}}px {{set["margin-bottom"]}}px {{set["margin-left"]}}px;
+
+} 
+@media screen and (max-width: 768px) 
+{ 
+    {{id}}
+    { 
+        padding:{{set["mobile-padding-top"]}}px {{set["mobile-padding-right"]}}px {{set["mobile-padding-bottom"]}}px {{set["mobile-padding-left"]}}px;
+        margin:{{set["mobile-margin-top"]}}px {{set["mobile-margin-right"]}}px {{set["mobile-margin-bottom"]}}px {{set["mobile-margin-left"]}}px
+    }    
+} 
+.collection-feature .content-cards
+{
+    max-width: var(--global-max-width);
+    margin: 0 auto;
+}
+</style>
+{%- schema -%}
+{
+    "name":"Featured Collection",
+    "class": "collection-feature",
+    "tag":"section",
+    "settings":
+    [
+        {
+            "type": "textarea",
+            "id": "title",
+            "label":"Title"
+        },
+        {
+            "type": "text",
+            "id": "text-button",
+            "label":"Text button",
+            "default":"Añadir al Carrito"
+        },          
+        {
+            "type": "header",
+            "content": "⭐ Background configuration"
+        },	
+        {
+            "type": "checkbox",
+            "id": "background-color-apply",
+            "label": "Apply background color",
+            "default": false
+        }, 
+        {
+            "type": "color",
+            "id": "background-color",
+            "label": "Background color",
+            "default": "transparent" 
+        },  
+        {
+            "type": "header",
+            "content": "padding.configuration"
+        },      
+        {
+            "type": "header",
+            "content": "Basic top"
+        },
+        {
+            "type": "range",
+            "id": "padding-top",
+            "label": "padding top",
+            "default": 80,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile-padding-top",
+            "label": "padding top (mobile)",
+            "default": 50,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },    
+        {
+            "type": "header",
+            "content": "basic.bottom"
+        },    
+        {
+            "type": "range",
+            "id": "padding-bottom",
+            "label": "padding bottom",
+            "default": 80,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile-padding-bottom",
+            "label": "padding bottom (mobile)",
+            "default": 50,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },        
+        {
+            "type": "header",
+            "content": "basic.right"
+        },
+        {
+            "type": "range",
+            "id": "padding-right",
+            "label": "padding right",
+            "default": 50,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile-padding-right",
+            "label": "padding right (mobile)",
+            "default": 16,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },    
+        {
+            "type": "header",
+            "content": "basic.left"
+        },    
+        {
+            "type": "range",
+            "id": "padding-left",
+            "label": "padding left",
+            "default": 50,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        }, 
+        {
+            "type": "range",
+            "id": "mobile-padding-left",
+            "label": "padding left (mobile)",
+            "default": 16,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },               
+        {
+            "type": "header",
+            "content": "Margin configuration"
+        },      
+        {
+            "type": "header",
+            "content": "Basic top"
+        },            
+        {
+            "type": "range",
+            "id": "margin-top",
+            "label": "Margin top",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile-margin-top",
+            "label": "Margin top (mobile)",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },      
+        {
+            "type": "header",
+            "content": "basic.bottom"
+        },            
+        {
+            "type": "range",
+            "id": "margin-bottom",
+            "label": "Margin bottom",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile-margin-bottom",
+            "label": "Margin bottom (mobile)",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },  
+        {
+            "type": "header",
+            "content": "basic.right"
+        },                
+        {
+            "type": "range",
+            "id": "margin-right",
+            "label": "Margin right",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile-margin-right",
+            "label": "Margin right (mobile)",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },       
+        {
+            "type": "header",
+            "content": "basic.left"
+        },     
+        {
+            "type": "range",
+            "id": "margin-left",
+            "label": "Margin left",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        },              
+        {
+            "type": "range",
+            "id": "mobile-margin-left",
+            "label": "Margin left (mobile)",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px"
+        }                        
+    ],
+    "blocks":
+    [
+        {
+            "name":"Title",
+            "type":"title",
+            "settings":
+            [
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Title section",
+                    "default": "Title section"
+                },
+                {
+                    "type": "header",
+                    "content": "basic.bottom"
+                },            
+                {
+                    "type": "range",
+                    "id": "margin-bottom",
+                    "label": "Margin bottom",
+                    "default": 30,
+                    "min": 0,
+                    "max": 100,
+                    "step": 1,
+                    "unit": "px"
+                },
+                {
+                    "type": "range",
+                    "id": "mobile-margin-bottom",
+                    "label": "Margin bottom (mobile)",
+                    "default": 20,
+                    "min": 0,
+                    "max": 100,
+                    "step": 1,
+                    "unit": "px"
+                }                           
+            ]            
+        },
+        {
+            "name":"Collection cards",
+            "type":"collection",
+            "settings":
+            [
+                {
+                    "type": "collection",
+                    "id": "collection",
+                    "label": "Chose Collection"
+                }                 
+            ]            
+        }        
+    ],    
+    "presets":
+    [
+        {
+            "name":"Featured Collection"
+        }    
+    ]
+}
+{%- endschema -%}

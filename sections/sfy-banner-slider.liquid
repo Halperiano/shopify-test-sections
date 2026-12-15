@@ -1,0 +1,483 @@
+{%- liquid
+  assign section_id = 'utopick-banner-' | append: section.id
+  assign settings = section.settings
+  assign total_slides = section.blocks.size
+-%}
+<style> #{{ section_id }} { --utopick-banner-ar-desktop: 16 / 9; --utopick-banner-ar-tablet: 1 / 1; --utopick-banner-ar-mobile: 4 / 5; width: 100%; position: relative; display: block; overflow: hidden; } #{{ section_id }} .utopick-slider { position: relative; width: 100%; overflow: hidden; } #{{ section_id }} .utopick-slider__track-container { width: 100%; overflow: hidden; } #{{ section_id }} .utopick-slider__track { display: flex; width: 100%; transition: transform 500ms cubic-bezier(.25, 1, .5, 1); will-change: transform; touch-action: pan-y; } #{{ section_id }} .utopick-slider__slide { flex: 0 0 100%; min-width: 100%; width: 100%; -webkit-user-select: none; user-select: none; } #{{ section_id }} .utopick-slider__arrow { position: absolute; top: 50%; z-index: 3; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .72); transform: translateY(-50%); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .2s ease, transform .2s ease; } #{{ section_id }} .utopick-slider__arrow svg { width: 20px; height: 20px; stroke: #000; } #{{ section_id }} .utopick-slider__arrow:hover { background: rgba(255, 255, 255, .96); transform: translateY(-50%) scale(1.05); } #{{ section_id }} .utopick-slider__arrow:focus-visible, #{{ section_id }} .utopick-slider__dot:focus-visible { outline: 2px solid #ff595a; outline-offset: 3px; } #{{ section_id }} .utopick-slider__arrow--prev { left: 15px; } #{{ section_id }} .utopick-slider__arrow--next { right: 15px; } #{{ section_id }} .utopick-slider__dots { position: absolute; bottom: 15px; left: 50%; z-index: 3; display: flex; gap: 8px; transform: translateX(-50%); } #{{ section_id }} .utopick-slider__dot { width: 10px; height: 10px; padding: 0; border: 1px solid rgba(0, 0, 0, .1); border-radius: 50%; background: rgba(255, 255, 255, .65); cursor: pointer; transition: transform .2s ease, background-color .2s ease; -webkit-tap-highlight-color: transparent; } #{{ section_id }} .utopick-slider__dot.is-active { border-color: #ff595a; background: #ff595a; transform: scale(1.25); } #{{ section_id }} .utopick-banner-slide, #{{ section_id }} .utopick-banner-slide__link { display: block; width: 100%; } #{{ section_id }} .utopick-banner-slide__link { height: 100%; cursor: pointer; } #{{ section_id }} .utopick-banner-slide__picture { position: relative; display: block; width: 100%; overflow: hidden; aspect-ratio: var(--ar-desktop, var(--utopick-banner-ar-desktop)); background-color: #f4f4f4; background-image: linear-gradient( 90deg, #f4f4f4 0%, rgba(255, 89, 90, .12) 50%, #f4f4f4 100% ); background-size: 200% 100%; } #{{ section_id }} .utopick-banner-slide__picture.is-loading { animation: utopick-banner-shimmer 1.5s linear infinite; } #{{ section_id }} .utopick-banner-slide__img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center; opacity: 1; transition: opacity .25s ease; } #{{ section_id }} .utopick-banner-slide__picture.is-loaded { background-image: none; animation: none; } #{{ section_id }} .utopick-banner-slide__picture .placeholder-svg { width: 100%; height: 100%; max-height: none; } @keyframes utopick-banner-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } } @media (max-width: 1024px) { #{{ section_id }} .utopick-banner-slide__picture { aspect-ratio: var(--ar-tablet, var(--utopick-banner-ar-tablet)); } } @media (max-width: 767px) { #{{ section_id }} .utopick-banner-slide__picture { aspect-ratio: var(--ar-mobile, var(--utopick-banner-ar-mobile)); } #{{ section_id }} .utopick-slider__arrow { width: 34px; height: 34px; } #{{ section_id }} .utopick-slider__arrow--prev { left: 8px; } #{{ section_id }} .utopick-slider__arrow--next { right: 8px; } #{{ section_id }} .utopick-slider__dots { bottom: 10px; gap: 7px; } } @media (prefers-reduced-motion: reduce) { #{{ section_id }} .utopick-slider__track, #{{ section_id }} .utopick-slider__arrow, #{{ section_id }} .utopick-slider__dot, #{{ section_id }} .utopick-banner-slide__img { transition: none !important; } #{{ section_id }} .utopick-banner-slide__picture.is-loading { animation: none; } } </style>
+<div class="utopick-banner-section" id="{{ section_id }}">
+  <div
+    class="utopick-slider"
+    data-autoplay="{{ settings.autoplay }}"
+    data-interval="{{ settings.interval | times: 1000 }}"
+    data-total="{{ total_slides }}"
+    data-section-id="{{ section.id }}"
+    {% if total_slides > 1 %}aria-roledescription="carousel"{% endif %}
+  >
+    <div class="utopick-slider__track-container">
+      <div class="utopick-slider__track">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign block_settings = block.settings
+            assign desktop_image = block_settings.image_desktop
+            assign tablet_image = block_settings.image_tablet
+            assign mobile_image = block_settings.image_mobile
+            assign fallback_image = desktop_image | default: tablet_image | default: mobile_image
+          -%}
+
+          <div
+            class="utopick-slider__slide utopick-banner-slide"
+            {{ block.shopify_attributes }}
+            role="group"
+            aria-roledescription="slide"
+            aria-label="{{ forloop.index }} de {{ total_slides }}"
+          >
+            {%- if block_settings.slide_link != blank -%}
+              <a
+                href="{{ block_settings.slide_link }}"
+                class="utopick-banner-slide__link"
+                aria-label="Ver detalles de {{ fallback_image.alt | default: 'promoción' | escape }}"
+              >
+            {%- endif -%}
+
+            {%- capture aspect_ratios -%}
+              {%- if desktop_image != blank -%}
+                --ar-desktop: {{ desktop_image.width }} / {{ desktop_image.height }};
+              {%- elsif fallback_image != blank -%}
+                --ar-desktop: {{ fallback_image.width }} / {{ fallback_image.height }};
+              {%- endif -%}
+              {%- if tablet_image != blank -%}
+                --ar-tablet: {{ tablet_image.width }} / {{ tablet_image.height }};
+              {%- elsif desktop_image != blank -%}
+                --ar-tablet: {{ desktop_image.width }} / {{ desktop_image.height }};
+              {%- endif -%}
+              {%- if mobile_image != blank -%}
+                --ar-mobile: {{ mobile_image.width }} / {{ mobile_image.height }};
+              {%- elsif tablet_image != blank -%}
+                --ar-mobile: {{ tablet_image.width }} / {{ tablet_image.height }};
+              {%- elsif fallback_image != blank -%}
+                --ar-mobile: {{ fallback_image.width }} / {{ fallback_image.height }};
+              {%- endif -%}
+            {%- endcapture -%}
+
+            <picture
+              class="utopick-banner-slide__picture{% if forloop.first %} is-loading{% endif %}"
+              style="{{ aspect_ratios | strip | escape }}"
+            >
+              {%- if mobile_image != blank -%}
+                <source
+                  media="(max-width: 767px)"
+                  srcset="
+                    {{ mobile_image | image_url: width: 360 }} 360w,
+                    {{ mobile_image | image_url: width: 480 }} 480w,
+                    {{ mobile_image | image_url: width: 600 }} 600w,
+                    {{ mobile_image | image_url: width: 750 }} 750w,
+                    {{ mobile_image | image_url: width: 900 }} 900w
+                  "
+                  sizes="100vw"
+                >
+              {%- endif -%}
+
+              {%- if tablet_image != blank -%}
+                <source
+                  media="(max-width: 1024px)"
+                  srcset="
+                    {{ tablet_image | image_url: width: 600 }} 600w,
+                    {{ tablet_image | image_url: width: 768 }} 768w,
+                    {{ tablet_image | image_url: width: 1024 }} 1024w
+                  "
+                  sizes="100vw"
+                >
+              {%- endif -%}
+
+              {%- if fallback_image != blank -%}
+                <img
+                  class="utopick-banner-slide__img"
+                  src="{{ fallback_image | image_url: width: 1200 }}"
+                  srcset="
+                    {{ fallback_image | image_url: width: 768 }} 768w,
+                    {{ fallback_image | image_url: width: 1024 }} 1024w,
+                    {{ fallback_image | image_url: width: 1440 }} 1440w,
+                    {{ fallback_image | image_url: width: 1920 }} 1920w
+                  "
+                  sizes="100vw"
+                  alt="{{ fallback_image.alt | default: 'Banner promocional Utopick' | escape }}"
+                  width="{{ fallback_image.width }}"
+                  height="{{ fallback_image.height }}"
+                  loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                  fetchpriority="{% if forloop.first %}high{% else %}auto{% endif %}"
+                  decoding="async"
+                  draggable="false"
+                  data-fallback-src="{{ fallback_image | image_url: width: 1600 }}"
+                >
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg utopick-banner-slide__img' }}
+              {%- endif -%}
+            </picture>
+
+            {%- if block_settings.slide_link != blank -%}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if total_slides > 1 -%}
+      {%- if settings.show_arrows -%}
+        <button
+          type="button"
+          class="utopick-slider__arrow utopick-slider__arrow--prev"
+          aria-label="Banner anterior"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="utopick-slider__arrow utopick-slider__arrow--next"
+          aria-label="Siguiente banner"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      {%- endif -%}
+
+      {%- if settings.show_dots -%}
+        <div class="utopick-slider__dots" aria-label="Navegación de banners">
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="utopick-slider__dot{% if forloop.first %} is-active{% endif %}"
+              data-index="{{ forloop.index0 }}"
+              aria-label="Ir al banner {{ forloop.index }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  (() => {
+    const sectionId = {{ section_id | json }};
+
+    function initUtopickBanner(sectionRoot) {
+      if (!sectionRoot || sectionRoot.dataset.utopickInitialized === 'true') return;
+
+      const slider = sectionRoot.querySelector('.utopick-slider');
+      const track = sectionRoot.querySelector('.utopick-slider__track');
+      if (!slider || !track) return;
+
+      const slides = Array.from(track.querySelectorAll('.utopick-slider__slide'));
+      const total = slides.length;
+      if (!total) return;
+
+      sectionRoot.dataset.utopickInitialized = 'true';
+
+      // La imagen nunca se oculta: el shimmer es únicamente decorativo.
+      sectionRoot.querySelectorAll('.utopick-banner-slide__picture').forEach((picture) => {
+        const img = picture.querySelector('img');
+
+        if (!img) {
+          picture.classList.remove('is-loading');
+          picture.classList.add('is-loaded');
+          return;
+        }
+
+        const markLoaded = () => {
+          picture.classList.remove('is-loading');
+          picture.classList.add('is-loaded');
+        };
+
+        if (img.complete && img.naturalWidth > 0) {
+          markLoaded();
+        } else {
+          img.addEventListener('load', markLoaded, { once: true });
+          img.addEventListener('error', () => {
+            // Si falla una fuente responsive, se intenta una URL de respaldo.
+            const fallback = img.dataset.fallbackSrc;
+            if (fallback && img.src !== fallback) {
+              const sources = picture.querySelectorAll('source');
+              sources.forEach((source) => source.remove());
+              img.removeAttribute('srcset');
+              img.src = fallback;
+            } else {
+              markLoaded();
+            }
+          }, { once: true });
+        }
+      });
+
+      if (total <= 1) return;
+
+      let currentIndex = 0;
+      let autoplayTimer = null;
+      let isPointerDown = false;
+      let startX = 0;
+      let endX = 0;
+      let isInViewport = true;
+
+      const autoplayEnabled = slider.dataset.autoplay === 'true';
+      const interval = Math.max(2000, parseInt(slider.dataset.interval, 10) || 5000);
+      const reducedMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const prevButton = sectionRoot.querySelector('.utopick-slider__arrow--prev');
+      const nextButton = sectionRoot.querySelector('.utopick-slider__arrow--next');
+      const dots = Array.from(sectionRoot.querySelectorAll('.utopick-slider__dot'));
+
+      function updateSlider() {
+        track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
+
+        dots.forEach((dot, index) => {
+          const active = index === currentIndex;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function goToSlide(index) {
+        currentIndex = (index + total) % total;
+        updateSlider();
+      }
+
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+
+      function previousSlide() {
+        goToSlide(currentIndex - 1);
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          window.clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+
+        if (
+          !autoplayEnabled ||
+          reducedMotion ||
+          document.hidden ||
+          !isInViewport
+        ) return;
+
+        autoplayTimer = window.setInterval(nextSlide, interval);
+      }
+
+      function resetAutoplay() {
+        stopAutoplay();
+        startAutoplay();
+      }
+
+      if (prevButton) {
+        prevButton.addEventListener('click', () => {
+          previousSlide();
+          resetAutoplay();
+        });
+      }
+
+      if (nextButton) {
+        nextButton.addEventListener('click', () => {
+          nextSlide();
+          resetAutoplay();
+        });
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const index = parseInt(dot.dataset.index, 10);
+          if (!Number.isNaN(index)) goToSlide(index);
+          resetAutoplay();
+        });
+      });
+
+      // Touch nativo: permite el scroll vertical normal de Safari.
+      track.addEventListener('touchstart', (event) => {
+        if (!event.changedTouches || !event.changedTouches.length) return;
+        startX = event.changedTouches[0].clientX;
+        endX = startX;
+        stopAutoplay();
+      }, { passive: true });
+
+      track.addEventListener('touchmove', (event) => {
+        if (!event.changedTouches || !event.changedTouches.length) return;
+        endX = event.changedTouches[0].clientX;
+      }, { passive: true });
+
+      track.addEventListener('touchend', (event) => {
+        if (event.changedTouches && event.changedTouches.length) {
+          endX = event.changedTouches[0].clientX;
+        }
+
+        const distance = endX - startX;
+        if (Math.abs(distance) > 45) {
+          distance < 0 ? nextSlide() : previousSlide();
+        }
+
+        startAutoplay();
+      }, { passive: true });
+
+      track.addEventListener('touchcancel', startAutoplay, { passive: true });
+
+      // Soporte de arrastre con ratón, sin interferir con enlaces en pantallas táctiles.
+      track.addEventListener('mousedown', (event) => {
+        if (event.button !== 0 || event.target.closest('button')) return;
+        isPointerDown = true;
+        startX = event.clientX;
+        stopAutoplay();
+      });
+
+      window.addEventListener('mouseup', (event) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+
+        const distance = event.clientX - startX;
+        if (Math.abs(distance) > 50) {
+          distance < 0 ? nextSlide() : previousSlide();
+        }
+
+        startAutoplay();
+      });
+
+      sectionRoot.addEventListener('mouseenter', stopAutoplay);
+      sectionRoot.addEventListener('mouseleave', startAutoplay);
+      sectionRoot.addEventListener('focusin', stopAutoplay);
+      sectionRoot.addEventListener('focusout', startAutoplay);
+
+      document.addEventListener('visibilitychange', () => {
+        document.hidden ? stopAutoplay() : startAutoplay();
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            isInViewport = entry.isIntersecting;
+            isInViewport ? startAutoplay() : stopAutoplay();
+          });
+        }, { threshold: 0.1 });
+
+        observer.observe(sectionRoot);
+      }
+
+      startAutoplay();
+    }
+
+    function boot() {
+      const root = document.getElementById(sectionId);
+      if (root) initUtopickBanner(root);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot, { once: true });
+    } else {
+      boot();
+    }
+
+    // Shopify Theme Editor: inicializar cuando la sección se carga dinámicamente.
+    document.addEventListener('shopify:section:load', (event) => {
+      const loadedSection = event.target;
+      if (loadedSection && (loadedSection.id === 'shopify-section-' + {{ section.id | json }} || loadedSection.querySelector(`#${sectionId}`))) {
+        const root = loadedSection.id === sectionId
+          ? loadedSection
+          : loadedSection.querySelector(`#${sectionId}`);
+        initUtopickBanner(root);
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Banners Responsivos",
+  "tag": "section",
+  "class": "section-utopick-banners",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Configuración del Carrusel"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-reproducir",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Tiempo entre slides",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Mostrar Flechas",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Mostrar Puntos de Navegación",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Slide de Imagen",
+      "settings": [
+        {
+          "type": "url",
+          "id": "slide_link",
+          "label": "Enlace del Banner (Opcional)",
+          "info": "Si se añade, toda la imagen será cliqueable."
+        },
+        {
+          "type": "header",
+          "content": "Imágenes"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Imagen Desktop (PC)",
+          "info": "Recomendado: 1920x800px"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_tablet",
+          "label": "Imagen Tablet (Opcional)",
+          "info": "Recomendado: 1024x1024px. Si se deja en blanco, usará la imagen de escritorio."
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Imagen Móvil",
+          "info": "Recomendado: 800x1000px. Si se deja en blanco, usará la imagen de tablet o escritorio."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banners Responsivos",
+      "blocks": [
+        { "type": "banner" },
+        { "type": "banner" }
+      ]
+    }
+  ]
+}
+{% endschema %}

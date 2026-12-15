@@ -1,0 +1,595 @@
+
+  <!---https://codepen.io/filipz/pen/gbONezG--->
+  <style>
+    
+    @import url("https://fonts.googleapis.com/css2?family=Boldonse&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@100..900&display=swap");
+
+    :root {
+      --color-primary: #0a0a0a;
+      --color-secondary: #161616;
+      --color-accent: #ff2c2c;
+      --color-text: #f5f5f5;
+      --color-text-muted: rgba(245, 245, 245, 0.7);
+      --color-border: rgba(255, 255, 255, 0.05);
+      --color-overlay: rgba(0, 0, 0, 0.5);
+      --font-primary: "Inter", sans-serif;
+      --font-display: "Boldonse", serif;
+      --font-serif: "EB Garamond", serif;
+      --text-xs: 0.7rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.2rem;
+      --text-xl: 1.5rem;
+      --text-2xl: 2rem;
+      --text-3xl: 3rem;
+      --text-mega: clamp(7rem, 15vw, 12rem);
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+      --space-8: 3rem;
+      --space-10: 4rem;
+      --space-12: 6rem;
+      --panel-padding: 5%;
+      --transition-fast: 0.2s ease;
+      --transition-medium: 0.3s ease;
+      --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--color-primary);
+      color: var(--color-text);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .section {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .section-inner {
+      width: 100%;
+      padding: 0 var(--panel-padding);
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .title {
+      font-size: var(--text-mega);
+      line-height: 1.2;
+      margin-bottom: var(--space-6);
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(50px);
+      text-transform: uppercase;
+      color: var(--color-text);
+      letter-spacing: -0.02em;
+      transition: all 0.6s ease-out;
+    }
+
+    .description {
+      font-size: var(--text-xl);
+      max-width: 600px;
+      margin-bottom: var(--space-8);
+      opacity: 0;
+      transform: translateY(30px);
+      color: var(--color-text-muted);
+      font-weight: 300;
+      transition: all 0.6s ease-out 0.2s;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: var(--space-4);
+      left: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      z-index: 3;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      .title {
+        font-size: clamp(4rem, 12vw, 8rem);
+      }
+
+      .description {
+        font-size: var(--text-lg);
+      }
+
+      .footer {
+        width: 100%;
+        text-align: center;
+        left: 0;
+      }
+    }
+  </style>
+
+  <div class="content">
+    <section class="section">
+      <div class="section-inner">
+        <h1 class="title">Beyond<br />Time</h1>
+        <p class="description">The universe breathes in patterns we barely comprehend, revealing itself through silence and the spaces between moments.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-inner">
+        <h1 class="title">Cosmic<br />Awareness</h1>
+        <p class="description">When we surrender to the vastness, we find that consciousness itself might be the vehicle that transcends dimensional boundaries.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-inner">
+        <h1 class="title">Infinite<br />Perspectives</h1>
+        <p class="description">What appears as chaos from one vantage point reveals itself as perfect order when viewed from the higher dimensions of existence.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-inner">
+        <h1 class="title">Eternal<br />Now</h1>
+        <p class="description">The fourth dimension isn't just about time—it's about the simultaneous existence of all possibilities, waiting for our awareness to illuminate them.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <p>Dimensional Explorations - A Journey Beyond Space</p>
+  </footer>
+
+  <script type="module">
+// main.js
+import * as THREE from "https://cdn.skypack.dev/three@0.136.0";
+
+// Scene setup
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 5);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// Shader material
+const uniforms = {
+  iTime: { value: 0 },
+  iResolution: { value: new THREE.Vector2(512, 512) },
+  scrollProgress: { value: 0.0 } // Track scroll progress
+};
+
+const vertexShader = `
+  varying vec2 vUv;
+  varying vec3 vPosition;
+  varying vec3 vNormal;
+  
+  void main() {
+    vUv = uv;
+    vPosition = position;
+    vNormal = normalize(normalMatrix * normal);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const fragmentShader = `
+  uniform float iTime;
+  uniform vec2 iResolution;
+  uniform float scrollProgress;
+  varying vec2 vUv;
+  varying vec3 vPosition;
+  varying vec3 vNormal;
+  
+  void mainImage(out vec4 O, vec2 I) {
+      vec2 r = iResolution.xy;
+      vec2 z;
+      vec2 i;
+      vec2 f = I*(z+=4.-4.*abs(.7-dot(I=(I+I-r)/r.y, I)));
+      
+      // Add subtle movement to pattern
+      float timeOffset = sin(iTime * 0.2) * 0.1;
+      f.x += timeOffset;
+      f.y -= timeOffset;
+      
+      // More iterations based on scroll progress for increasing detail
+      float iterations = mix(8.0, 12.0, scrollProgress);
+      
+      for(O *= 0.; i.y++<iterations;
+          O += (sin(f += cos(f.yx*i.y+i+iTime)/i.y+.7)+1.).xyyx
+          * abs(f.x-f.y));
+      
+      O = tanh(7.*exp(z.x-4.-I.y*vec4(-1,1,2,0))/O);
+      
+      // Add pulsing effect
+      float pulse = 1.0 + 0.2 * sin(iTime * 0.5);
+      O.rgb *= pulse;
+      
+      // Add color shifting nebula effect
+      float nebula = sin(I.x * 0.01 + iTime * 0.3) * sin(I.y * 0.01 - iTime * 0.2);
+      nebula = abs(nebula) * 0.5;
+      
+      // Create shifting color palette that changes with scroll
+      vec3 color1 = mix(vec3(0.1, 0.2, 0.8), vec3(0.8, 0.1, 0.5), scrollProgress); // Blue to purple
+      vec3 color2 = mix(vec3(0.8, 0.2, 0.7), vec3(0.2, 0.8, 0.7), scrollProgress); // Purple to teal
+      vec3 colorMix = mix(color1, color2, sin(iTime * 0.2) * 0.5 + 0.5);
+      
+      // Apply nebula color to darker areas
+      O.rgb = mix(O.rgb, colorMix, nebula * (1.0 - length(O.rgb)));
+  }
+  
+  void main() {
+      // Map the position on the cube face to shader coordinates
+      vec2 cubeUV = vUv * iResolution;
+      
+      vec4 fragColor;
+      mainImage(fragColor, cubeUV);
+      
+      // Add depth effect based on normals and position
+      float depthFactor = abs(dot(vNormal, vec3(0.0, 0.0, 1.0)));
+      fragColor.rgb *= 0.7 + 0.3 * depthFactor;
+      
+      // Add edge glow - intensity increases with scroll
+      float edge = 1.0 - max(abs(vUv.x - 0.5), abs(vUv.y - 0.5)) * 2.0;
+      edge = pow(edge, 4.0);
+      fragColor.rgb += edge * vec3(0.1, 0.2, 0.8) * (0.6 + scrollProgress * 0.4);
+      
+      // Boost brightness
+      fragColor.rgb *= 2.0;
+      
+      gl_FragColor = fragColor;
+  }
+`;
+
+
+// Create a group to hold the cube and its wireframe
+const cubeGroup = new THREE.Group();
+scene.add(cubeGroup);
+
+const geometry = new THREE.BoxGeometry();
+const material = new THREE.ShaderMaterial({
+  vertexShader: vertexShader,
+  fragmentShader: fragmentShader,
+  uniforms: uniforms,
+  transparent: true,
+  opacity: 1.0,
+  side: THREE.DoubleSide
+});
+
+
+
+const cube = new THREE.Mesh(geometry, material);
+cube.castShadow = true;
+cube.receiveShadow = true;
+cubeGroup.add(cube);
+
+// Create wireframe for edges
+const wireframe = new THREE.LineSegments(
+  new THREE.EdgesGeometry(geometry, 10), // Lower threshold for more visible edges
+  new THREE.LineBasicMaterial({
+    color: 0x4488ff,
+    linewidth: 1.5,
+    transparent: true,
+    opacity: 0.1
+  })
+);
+wireframe.scale.setScalar(1.001); // Slightly larger to prevent z-fighting
+cubeGroup.add(wireframe);
+
+// Star field
+const starsGeometry = new THREE.BufferGeometry();
+const starCount = 1000;
+const starVertices = new Float32Array(starCount * 3);
+const starBasePositions = new Float32Array(starCount * 3);
+const starColors = new Float32Array(starCount * 3);
+
+for (let i = 0; i < starCount; i++) {
+  const x = (Math.random() - 0.5) * 100;
+  const y = (Math.random() - 0.5) * 100;
+  const z = (Math.random() - 0.5) * 100;
+  starVertices[i * 3] = x;
+  starVertices[i * 3 + 1] = y;
+  starVertices[i * 3 + 2] = z;
+  starBasePositions[i * 3] = x;
+  starBasePositions[i * 3 + 1] = y;
+  starBasePositions[i * 3 + 2] = z;
+
+  // Initialize white color
+  starColors[i * 3] = 1.0;
+  starColors[i * 3 + 1] = 1.0;
+  starColors[i * 3 + 2] = 1.0;
+}
+
+starsGeometry.setAttribute('position', new THREE.BufferAttribute(starVertices, 3));
+starsGeometry.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+
+const starsMaterial = new THREE.PointsMaterial({ vertexColors: true, size: 0.5 });
+const stars = new THREE.Points(starsGeometry, starsMaterial);
+scene.add(stars);
+
+// Lighting
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(5, 10, 7);
+scene.add(light);
+
+// Utility functions
+function lerp(a, b, t) {
+  return a * (1 - t) + b * t;
+}
+
+function easeInOut(t) {
+  return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+}
+// Enhanced particle system with zoom effect
+function createEnhancedParticles() {
+  const particleSettings = {
+    PARTICLE_COUNT: 2000, // More individual particles instead of connections
+    PARTICLE_MOUSE_INFLUENCE: 0.0001, // Subtle mouse effect
+    PARTICLE_REPULSION_RADIUS: 0.8,
+    PARTICLE_REPULSION_STRENGTH: 0.00008,
+    PARTICLE_CONNECTION_DISTANCE: 0.5, // Much smaller connection distance
+    PARTICLE_DEPTH_RANGE: 12 // How far particles extend in Z-direction
+  };
+
+  const particles = new THREE.BufferGeometry();
+  const particleCount = particleSettings.PARTICLE_COUNT;
+  const positions = new Float32Array(particleCount * 3);
+  const originalPositions = new Float32Array(particleCount * 3); // Store original positions
+  const velocities = new Float32Array(particleCount * 3);
+  const sizes = new Float32Array(particleCount);
+  const colors = new Float32Array(particleCount * 3);
+  const depths = new Float32Array(particleCount); // Store depth for zoom effect
+
+  // Distribute particles in 3D volume with more depth variation
+  for (let i = 0; i < particleCount; i++) {
+    // Use spherical distribution for wider spread
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+
+    // Create deeper z-range for zoom effect
+    const radius = 3 + Math.random() * 3; // Base radius 3-6
+    const depthExtension =
+      Math.random() * particleSettings.PARTICLE_DEPTH_RANGE -
+      particleSettings.PARTICLE_DEPTH_RANGE / 2;
+
+    positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+    positions[i * 3 + 2] = radius * Math.cos(phi) + depthExtension;
+
+    // Store original positions for resetting
+    originalPositions[i * 3] = positions[i * 3];
+    originalPositions[i * 3 + 1] = positions[i * 3 + 1];
+    originalPositions[i * 3 + 2] = positions[i * 3 + 2];
+
+    // Store original depth for zoom calculation
+    depths[i] = positions[i * 3 + 2];
+
+    // Gentler velocities
+    velocities[i * 3] = (Math.random() - 0.5) * 0.0004;
+    velocities[i * 3 + 1] = (Math.random() - 0.5) * 0.0004;
+    velocities[i * 3 + 2] = (Math.random() - 0.5) * 0.0002; // Less z movement
+
+    // Size based on depth - farther particles are smaller
+    const z = positions[i * 3 + 2];
+    const normalizedDepth =
+      (z + particleSettings.PARTICLE_DEPTH_RANGE / 2) /
+      particleSettings.PARTICLE_DEPTH_RANGE;
+    sizes[i] = 0.008 + 0.03 * (1 - normalizedDepth); // Closer particles are larger
+
+    // Color based on depth - create depth perception
+    const brightness = 0.5 + 0.5 * (1 - normalizedDepth); // Brighter in front
+    colors[i * 3] = 0.4 + 0.3 * brightness; // R
+    colors[i * 3 + 1] = 0.4 + 0.3 * brightness; // G
+    colors[i * 3 + 2] = 0.7 + 0.3 * brightness; // B - bluer in front
+  }
+
+  particles.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  particles.setAttribute(
+    "originalPosition",
+    new THREE.BufferAttribute(originalPositions, 3)
+  );
+  particles.setAttribute("velocity", new THREE.BufferAttribute(velocities, 3));
+  particles.setAttribute("size", new THREE.BufferAttribute(sizes, 1));
+  particles.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  particles.setAttribute("depth", new THREE.BufferAttribute(depths, 1));
+
+  const particleTexture = createStarTexture();
+
+  const particleMaterial = new THREE.PointsMaterial({
+    size: 0.03, // Slightly larger individual particles
+    map: particleTexture,
+    transparent: true,
+    vertexColors: true,
+    opacity: 0.9, // More visible individual particles
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    sizeAttenuation: true // Important for size to change with distance
+  });
+
+  const particleSystem = new THREE.Points(particles, particleMaterial);
+  scene.add(particleSystem);
+
+  // Create very subtle constellation lines
+  const constellationMaterial = new THREE.LineBasicMaterial({
+    color: 0x3366ff,
+    transparent: true,
+    opacity: 0.08, // Lower opacity for subtler effect
+    blending: THREE.AdditiveBlending
+  });
+
+  const constellationGeometry = new THREE.BufferGeometry();
+  const constellationSystem = new THREE.LineSegments(
+    constellationGeometry,
+    constellationMaterial
+  );
+  scene.add(constellationSystem);
+
+  return {
+    particleSystem,
+    constellationSystem,
+    settings: particleSettings
+  };
+}
+// Scroll interaction
+function setupScrollAnimation() {
+  function onScroll() {
+    const scrollTop = window.scrollY;
+    const scrollHeight = document.body.scrollHeight - window.innerHeight;
+    const progress = scrollTop / scrollHeight;
+    uniforms.scrollProgress.value = progress;
+
+    let zoomCurve = progress < 0.5 ? progress * 2 : 2 - progress * 2;
+    zoomCurve = easeInOut(zoomCurve);
+
+    camera.fov = 60 - 40 * zoomCurve;
+    camera.updateProjectionMatrix();
+
+    cube.scale.setScalar(1 + 0.2 * zoomCurve);
+    camera.position.z = progress < 0.5 ? lerp(5, 0.8, zoomCurve) : lerp(0.8, 4, zoomCurve);
+    camera.position.y = progress < 0.5 ? lerp(0, 0.2, zoomCurve) : lerp(0.2, 0, zoomCurve);
+    camera.lookAt(cube.position);
+  }
+
+  window.addEventListener("scroll", onScroll);
+  onScroll();
+}
+
+// Text animation
+function animateTextElementsVanilla() {
+  const sections = document.querySelectorAll(".section");
+  const titles = document.querySelectorAll(".title");
+  const descriptions = document.querySelectorAll(".description");
+
+  function updateTextAnimations() {
+    const viewportHeight = window.innerHeight;
+
+    sections.forEach((section, index) => {
+      const rect = section.getBoundingClientRect();
+      const visible = rect.top < viewportHeight * 0.8 && rect.bottom > viewportHeight * 0.2;
+
+      if (visible) {
+        titles[index].style.opacity = "1";
+        titles[index].style.transform = "translateY(0)";
+        descriptions[index].style.opacity = "1";
+        descriptions[index].style.transform = "translateY(0)";
+      } else {
+        titles[index].style.opacity = "0";
+        titles[index].style.transform = "translateY(50px)";
+        descriptions[index].style.opacity = "0";
+        descriptions[index].style.transform = "translateY(30px)";
+      }
+    });
+  }
+
+  window.addEventListener("scroll", updateTextAnimations);
+  updateTextAnimations();
+}
+
+// Cube rotation click
+let rotationTarget = { x: 0, y: 0, z: 0 };
+let rotationStart = { x: 0, y: 0, z: 0 };
+let rotationStartTime = 0;
+let isRotating = false;
+
+document.addEventListener("click", () => {
+  const randX = cube.rotation.x + Math.PI * 0.25 * (Math.random() - 0.5);
+  const randY = cube.rotation.y + Math.PI * 0.25 * (Math.random() - 0.5);
+  const randZ = cube.rotation.z + Math.PI * 0.25 * (Math.random() - 0.5);
+
+  rotationStart = { x: cube.rotation.x, y: cube.rotation.y, z: cube.rotation.z };
+  rotationTarget = { x: randX, y: randY, z: randZ };
+  rotationStartTime = performance.now();
+  isRotating = true;
+});
+
+// Scroll activity check
+let isUserScrolling = false;
+let scrollTimeout;
+
+window.addEventListener("scroll", () => {
+  isUserScrolling = true;
+  clearTimeout(scrollTimeout);
+  scrollTimeout = setTimeout(() => (isUserScrolling = false), 150);
+});
+
+// Animate loop
+function animate(timestamp) {
+  requestAnimationFrame(animate);
+  const t = timestamp * 0.001;
+  uniforms.iTime.value = t;
+
+  if (!isUserScrolling && !isRotating) {
+    cube.rotation.x += 0.0005;
+    cube.rotation.y += 0.0008;
+  }
+
+  if (isRotating) {
+    const progress = Math.min((performance.now() - rotationStartTime) / 1000, 1);
+    const eased = easeInOut(progress);
+
+    cube.rotation.x = lerp(rotationStart.x, rotationTarget.x, eased);
+    cube.rotation.y = lerp(rotationStart.y, rotationTarget.y, eased);
+    cube.rotation.z = lerp(rotationStart.z, rotationTarget.z, eased);
+
+    if (progress >= 1) isRotating = false;
+  }
+
+  // Star twinkling and scroll influence + color pulse
+  const starPositions = starsGeometry.attributes.position.array;
+  const starColorsArray = starsGeometry.attributes.color.array;
+  for (let i = 0; i < starCount; i++) {
+    const i3 = i * 3;
+    const baseX = starBasePositions[i3];
+    const baseY = starBasePositions[i3 + 1];
+    const baseZ = starBasePositions[i3 + 2];
+
+    const pulse = Math.sin(t * 2 + i) * 0.5 + 0.5;
+    starPositions[i3] = baseX + Math.sin(t * 0.5 + i) * 0.1 * uniforms.scrollProgress.value;
+    starPositions[i3 + 1] = baseY + Math.cos(t * 0.5 + i) * 0.1 * uniforms.scrollProgress.value;
+    starPositions[i3 + 2] = baseZ + Math.sin(t * 0.3 + i) * 0.2 * uniforms.scrollProgress.value;
+
+    starColorsArray[i3] = 0.5 + 0.5 * pulse;
+    starColorsArray[i3 + 1] = 0.5 * (1.0 - pulse) + 0.2 * uniforms.scrollProgress.value;
+    starColorsArray[i3 + 2] = 1.0 * pulse;
+  }
+  starsGeometry.attributes.position.needsUpdate = true;
+  starsGeometry.attributes.color.needsUpdate = true;
+
+  renderer.render(scene, camera);
+}
+
+// Init
+window.addEventListener("DOMContentLoaded", () => {
+  animateTextElementsVanilla();
+  setupScrollAnimation();
+  animate(0);
+});
+    
+  </script>
+

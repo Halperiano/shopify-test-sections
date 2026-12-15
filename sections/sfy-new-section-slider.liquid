@@ -1,0 +1,137 @@
+<!-----https://codepen.io/TurkAysenur/pen/gORaboY ----->
+{{ 'section-slider.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+<div class="slider">
+	<div class="slider-wrapper">
+		{% for block in section.blocks %}
+			<div class="slide{% if forloop.first %} active{% endif %}" style="background-color: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }}">
+				<div class="slide-inner">
+					<div class="slide-text">
+						<h3 class="slide-label">{{ block.settings.title }}</h3>
+						<h1 class="slide-headline">{{ block.settings.headline }}</h1>
+						<h2 class="slide-price">{{ block.settings.price }}</h2>
+						<p class="slide-lead">{{ block.settings.lead }}</p>
+						<p class="slide-description">{{ block.settings.description }}</p>
+						<a href="{{ block.settings.link }}" class="slide-link">
+							{{ block.settings.button_text }}
+						</a>
+					</div>
+					<div class="slide-image">
+						<img src="{{ block.settings.image | image_url }}" alt="" />
+					</div>
+				</div>
+			</div>
+		{% endfor %}
+	</div>
+	<div class="slider-pagination">1 / {{ section.blocks.size }}</div>
+	<div class="button-wrapper">
+		<div class="slider-button prev">←</div>
+		<div class="slider-button next">→</div>
+	</div>
+</div>
+
+
+
+<script>
+(function() 
+{
+	let section = document.querySelector("{{id}}"),
+		slides = section.querySelectorAll(".slide"),
+		current = 0,
+		total = slides.length,
+		pagination = section.querySelector(".slider-pagination");
+
+	function updateSlider(newIndex, direction = 'left') {
+		if (newIndex === current) return;
+		slides[current].classList.remove("active");
+		slides[current].classList.add(direction === 'left' ? "exit-left" : "exit-right");
+		slides[newIndex].classList.remove("exit-left", "exit-right");
+		slides[newIndex].classList.add("active");
+		setTimeout(() => {
+			slides[current].classList.remove("exit-left", "exit-right");
+			current = newIndex;
+			document.body.setAttribute("data-sld", current);
+			pagination.textContent = `${current + 1} / ${total}`;
+		}, 500);
+	}
+
+	function goNext() {
+		let newIndex = (current + 1) % total;
+		updateSlider(newIndex, 'left');
+	}
+
+	function goPrev() {
+		let newIndex = (current - 1 + total) % total;
+		updateSlider(newIndex, 'right');
+	}
+
+	section.querySelector(".slider-button.next").addEventListener("click", goNext);
+	section.querySelector(".slider-button.prev").addEventListener("click", goPrev);
+	document.addEventListener("keydown", function(e) {
+		if (e.key === "ArrowRight") goNext();
+		if (e.key === "ArrowLeft") goPrev();
+	});
+
+	section.addEventListener("touchstart", handleTouchStart, false);
+	section.addEventListener("touchmove", handleTouchMove, false);
+	let xDown = null, yDown = null;
+	function handleTouchStart(evt) {
+		xDown = evt.touches[0].clientX;
+		yDown = evt.touches[0].clientY;
+	}
+	function handleTouchMove(evt) {
+		if (!xDown || !yDown) return;
+		let xUp = evt.touches[0].clientX;
+		let yUp = evt.touches[0].clientY;
+		let xDiff = xDown - xUp;
+		let yDiff = yDown - yUp;
+		if (Math.abs(xDiff) > Math.abs(yDiff)) {
+			if (xDiff > 0) goNext(); else goPrev();
+		}
+		xDown = null;
+		yDown = null;
+	}
+
+	updateSlider(current);
+})();
+</script>
+
+{% schema %}
+{
+	"name": "slider",
+	"class": "slider",
+	"tag": "section",
+	"settings": [],
+	"blocks": [
+		{
+			"type": "slide",
+			"name": "Slide",
+			"settings": [
+				{ "type": "text", "id": "title", "label": "Title", "default": "CLOSCA BOTTLE" },
+				{ "type": "text", "id": "headline", "label": "Headline", "default": "Glacier" },
+				{ "type": "text", "id": "price", "label": "Price", "default": "€ 39.90" },
+				{ "type": "text", "id": "lead", "label": "Lead", "default": "Glaciers contain 75% of the World’s freshwater." },
+				{ "type": "textarea", "id": "description", "label": "Description", "default": "The effects of melting ice glaciers are biodiversity loss, the rising of the sea level and the deficiency of freshwater, among others." },
+				{ "type": "text", "id": "button_text", "label": "Button text", "default": "Shop Now →" },
+				{ "type": "url", "id": "link", "label": "Button link" },
+				{ "type": "image_picker", "id": "image", "label": "Image" },
+				{ "type": "color", "id": "bg_color", "label": "Background color", "default": "#b6d6c8" },
+				{ "type": "color", "id": "text_color", "label": "Text color", "default": "#2c2d2a" }
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "slider",
+			"blocks": [
+				{ "type": "slide" },
+				{ "type": "slide" },
+				{ "type": "slide" },
+				{ "type": "slide" }
+			]
+		}
+	]
+}
+{% endschema %}

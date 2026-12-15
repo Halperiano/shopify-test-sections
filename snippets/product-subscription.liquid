@@ -1,0 +1,135 @@
+<div>
+    {%- for product_option in product_.options_with_values -%}
+        {%- case product_option.name -%}
+            {%- when 'Colorxxx' -%} 
+            {%- else -%}
+                <div class="select-global" data-select>    
+                    <label>{{ option.name }}</label>
+                    <div data-name="{{option.name | downcase}}">
+                        {%- for value in option.values -%}
+                            <div data-option="{{value | handleize }}" data-value="{{value}}"><span>{{ value }}</span></div>
+                        {%- endfor -%}
+                    </div>
+                </div>
+        {%- endcase -%}  
+    {%- endfor -%}                
+</div>
+{% if product.selling_plan_groups.size > 0 %}
+    <div class="subscribe">
+        {% assign groupID = 0 %}
+        {% for group in product.selling_plan_groups %}
+            <div class="group" data-group="{{groupID}}">
+                <div class="group-head">
+                    <div class="checkbox-apple">
+                        <input checkbox class="yep" id="check-{{groupID}}" type="checkbox">
+                        <label for="check-{{groupID}}"></label>
+                    </div>
+                    <h2>{{group.name}}</h2>
+                </div>
+                
+                {% for option in group.options %}
+                    <div class="option">      
+                        <select>
+                            {%- for value  in option.values -%}                                
+                                {%- if value == "Deliver every month" -%}
+                                    <option value="{{forloop.index0}}">Continuous Shopify support every month</option>
+                                {%- else -%}
+                                    <option value="{{forloop.index0}}">{{value}}</option>
+                                {%- endif -%}                            
+                                
+                            {%- endfor -%}
+                        </select>
+                    </div>                                                        
+                {% endfor %}                                              
+            </div>
+        {% assign groupID = groupID |  plus: 1 %}
+        {% endfor %}                
+    </div>
+<script>
+    let AppSubscribe=
+    {
+        selling:{{ product.selling_plan_groups | json}},                    
+        error(el)
+        {
+            console.log(el);
+            alert("select a Delivery frequency");
+        },
+        getPlan(group,card,select,checkbox)
+        {
+
+            if(select.value==""){ return  false; }
+            let btn=card.querySelector("[action-btn]");
+            let groupId=group.dataset.group;                            
+            btn.dataset.plan=AppSubscribe.selling[groupId].selling_plans[select.value].id;                            
+            let planSelected=AppSubscribe.selling[groupId].selling_plans[select.value];
+            
+            let adjustment,variant,total,rest;
+            variant=AppProduct.getVariant();
+            for(let p in planSelected.price_adjustments)
+            {
+                adjustment=planSelected.price_adjustments[p];                                    
+                switch(adjustment.value_type)
+                {
+                    case "percentage":                 
+                        rest=(variant.price * adjustment.value) / 100;
+                        total=variant.price - rest;                                            
+                        AppProduct.changePrice(total,variant.price);
+                    break;
+                    case "fixed_amount":                 
+                                                                
+                        total=variant.price - adjustment.value;                                            
+                        AppProduct.changePrice(total,variant.price);
+                    break;      
+                    case "price":                                                                                                
+                        total=variant.price - adjustment.value;                                            
+                        AppProduct.changePrice(total,variant.price);
+                    break;                                                                   
+                    default:
+                        console.log(adjustment.value_type);
+                    break;
+                }
+            } 
+        },
+        install()
+        {
+            document.querySelectorAll("[action-card]").forEach(function(card)
+            {
+                card.querySelectorAll(".subscribe .group").forEach(function(group)
+                {
+                    let checkbox=group.querySelector("[checkbox]");
+                    let select=group.querySelector(".option select");
+                    
+                    select.addEventListener("change",function()
+                    {
+                        AppSubscribe.getPlan(group,card,select,checkbox);
+                    })
+                    checkbox.addEventListener("change",function()
+                    {
+                        card.querySelectorAll(".subscribe .group").forEach(function(groupEvn)
+                        {
+                            if(groupEvn == group){ return false; }
+                            let checkboxEvn=groupEvn.querySelector("[checkbox]"); 
+                            checkboxEvn.checked=false;
+                        });
+                        if(checkbox.checked)
+                        { 
+                            group.classList.add("opened");
+                            AppSubscribe.getPlan(group,card,select,checkbox);
+                        }
+                        else
+                        {
+                            group.classList.remove("opened");
+                            AppProduct.changePrice(AppProduct.product.price);
+                        }
+                    })
+                    group.classList.add("installed");
+                })                    
+            });
+        }
+    };
+    sectionfy.ready(function()
+    {
+        AppSubscribe.install();
+    });
+</script>    
+{% endif %}

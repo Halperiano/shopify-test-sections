@@ -1,0 +1,69 @@
+<article class="skims-card">
+<div class="skims-card__media">
+    <!-- Cambio aplicado aquí con el filtro within -->
+    <a href="{{ product.url | within: collection }}" class="skims-card__link" aria-label="{{ product.title }}">
+    {%- if product.featured_media != blank -%}
+        {{ product.featured_media | image_url: width: 800 | image_tag: class: 'skims-card__img skims-card__img--primary', loading: 'lazy' }}
+        
+        {%- if product.media[1] != blank -%}
+        {{ product.media[1] | image_url: width: 800 | image_tag: class: 'skims-card__img skims-card__img--secondary', loading: 'lazy' }}
+        {%- endif -%}
+    {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'skims-card__img' }}
+    {%- endif -%}  
+    </a>
+
+    {% comment %} Verificar si el campo personalizado 'custom.label' tiene contenido {% endcomment %}
+    {% if product.metafields.custom.label != blank %}
+        <span class="product-card__badge-custom">{{ product.metafields.custom.label }}</span>
+    {%- elsif product.compare_at_price > product.price -%}
+        <span class="product-card__badge-custom">Últimas unidades</span>
+    {%- endif -%}
+
+
+
+    {%- if set["enable_quick_add"] -%}
+    <form method="post" action="{{ routes.cart_add_url }}" class="skims-card__quick-add">
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" class="skims-card__btn" {% unless product.available %}disabled{% endunless %}>
+        {%- if product.available -%}
+            + Agregar Rápido
+        {%- else -%}
+            Agotado
+        {%- endif -%}
+        </button>
+    </form>
+    {%- endif -%}
+</div>
+<div class="skims-card__info">
+    <h3 class="skims-card__title">
+    <!-- Cambio aplicado aquí con el filtro within -->
+    <a href="{{ product.url | within: collection }}">{{ product.title }}</a> 
+    </h3>
+    {%- unless product.has_only_default_variant -%}
+    <div class="skims-card__options-summary">
+        {%- for option in product.options_with_values -%}
+        {%- assign count = option.values.size -%}
+        {%- if count > 1 -%}
+            {%- assign option_name = option.name | downcase -%}
+            <span class="skims-card__option-tag">
+            {{ count }} 
+            {%- if option_name == 'color' -%}
+                colores
+            {%- else -%}
+                {{ option_name }}{% if count > 1 %}s{% endif %}
+            {%- endif -%}
+            </span>
+        {%- endif -%}
+        {%- endfor -%}
+    </div>
+    {%- endunless -%}    
+    <div class="skims-card__price">
+    {%- if product.compare_at_price > product.price and product.price_varies == false -%}
+        <s class="skims-card__price-compare">{{ product.compare_at_price | money }}</s>
+    {%- endif -%}
+        <span class="skims-card__price-current">{% if product.price_varies %}{{ product.price_min | money }} - {{ product.price_max | money }}{% else %}{{ product.price | money }}{% endif %}</span>
+    </div>
+</div>
+<div class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">{{ product.metafields.judgeme.badge }}</div>
+</article>

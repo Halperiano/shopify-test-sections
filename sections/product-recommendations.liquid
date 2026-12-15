@@ -1,0 +1,121 @@
+<style>.product-recommendations{max-width:var(--global-max-width);padding:50px var(--global-space) 50px var(--global-space);margin:0 auto;min-height:540px}</style>
+<style>.skims-coll__grid{display:grid;grid-template-columns:repeat(4, 1fr);gap:20px;margin-top:40px}@media(max-width: 1024px){.skims-coll__grid{grid-template-columns:repeat(3, 1fr)}}@media(max-width: 768px){.skims-coll__grid{grid-template-columns:repeat(2, 1fr)}}.skims-coll__grid .skims-card__quick-add{position:absolute;bottom:0;left:0;width:100%;padding:10px;transform:translateY(100%);transition:transform .3s ease}</style>
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+<product-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ set.products_limit }}&intent={{ set.intent }}" {{ block.shopify_attributes }}>
+{% if recommendations.performed and recommendations.products_count > 0 %}
+	<div class="ai-product-recommendations__inner">
+		{%-  if set.heading != blank -%}<h2 class="ai-product-recommendations__heading">{{ set.heading }}</h2>{%- endif -%}
+		<div class="skims-coll__grid">{%- for product in recommendations.products -%}{%- render 'card-product', product:product,set:set -%}{%- endfor -%}</div>
+	</div>
+{% endif %}
+</product-recommendations>
+
+<script>
+(function() {
+	class ProductRecommendations extends HTMLElement {
+	constructor() {
+		super();
+	}
+
+	connectedCallback() {
+		const handleIntersection = (entries, observer) => {
+		if (!entries[0].isIntersecting) return;
+		observer.unobserve(this);
+
+		fetch(this.dataset.url)
+			.then(response => response.text())
+			.then(text => {
+			const html = document.createElement('div');
+			html.innerHTML = text;
+			const recommendations = html.querySelector('product-recommendations');
+
+			if (recommendations && recommendations.innerHTML.trim().length) {
+				this.innerHTML = recommendations.innerHTML;
+			}
+			})
+			.catch(e => {
+			console.error(e);
+			});
+		};
+
+		new IntersectionObserver(handleIntersection.bind(this), {rootMargin: '0px 0px 200px 0px'}).observe(this);
+	}
+	}
+
+	customElements.define('product-recommendations', ProductRecommendations);
+})();
+</script>
+
+{% schema %}
+{
+"name": "Product recommendations",
+"class": "product-recommendations",
+"tag": "section",
+"settings": [
+	{
+	"type": "header",
+	"content": "Content"
+	},
+	{
+	"type": "inline_richtext",
+	"id": "heading",
+	"label": "Heading",
+	"default": "También te puede gustar"
+	},
+	{
+	"type": "range",
+	"id": "products_limit",
+	"min": 2,
+	"max": 10,
+	"step": 1,
+	"label": "Maximum products to show",
+	"default": 4
+	},
+	{
+	"type": "select",
+	"id": "intent",
+	"label": "Recommendation type",
+	"options": [
+		{
+		"value": "related",
+		"label": "Related products"
+		},
+		{
+		"value": "complementary",
+		"label": "Complementary products"
+		}
+	],
+	"default": "related"
+	},
+	{
+	"type": "header",
+	"content": "Product card"
+	},
+	{
+	"type": "checkbox",
+	"id": "show_vendor",
+	"label": "Show vendor",
+	"default": false
+	},
+	{
+	"type": "checkbox",
+	"id": "show_price",
+	"label": "Show price",
+	"default": true
+	},
+	{
+	"type": "checkbox",
+	"id": "show_rating",
+	"label": "Show product rating",
+	"default": false
+	}
+],
+"presets": [
+	{
+	"name": "Product recommendations"
+	}
+]
+}
+{% endschema %}

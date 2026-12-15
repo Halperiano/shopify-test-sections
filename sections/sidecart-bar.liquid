@@ -1,0 +1,117 @@
+<script>
+let custom_goals=[];
+// Configuration: Only show the highest tier's gift, not cumulative gifts
+let single_gift_mode = true; 
+</script>
+<div class="custom-message"></div> 
+<script>
+// Define available icons for cart progress tiers
+custom_bar_icons = {
+	"icon-free-shipping": `<svg width="34" height="27" viewBox="0 0 34 27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.3448 20.8182C12.3448 23.1277 10.4922 25 8.2069 25C5.92158 25 4.06897 23.1277 4.06897 20.8182M12.3448 20.8182C12.3448 18.5086 10.4922 16.6364 8.2069 16.6364C5.92158 16.6364 4.06897 18.5086 4.06897 20.8182M12.3448 20.8182H21.6552M4.06897 20.8182H2V3C2 2.44772 2.44772 2 3 2H21.6552V20.8182M30.9655 20.8182C30.9655 23.1277 29.1129 25 26.8276 25C24.5423 25 22.6897 23.1277 22.6897 20.8182M30.9655 20.8182C30.9655 18.5086 29.1129 16.6364 26.8276 16.6364C24.5423 16.6364 22.6897 18.5086 22.6897 20.8182M30.9655 20.8182H32V12.4545L26.8276 7.22727H21.6552V20.8182M22.6897 20.8182H21.6552" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+	"icon-surprise-gift": `<svg xmlns="http://www.w3.org/2000/svg" width="33" height="33" viewBox="0 0 33 33" fill="none"><path d="M16.7636 31V10.0263M14.3092 8.7681C14.5703 8.82637 14.8455 8.75495 15.0335 8.56801C15.2214 8.38107 15.2931 8.10736 15.2347 7.8478C15.0003 6.89585 14.1371 3.7082 13.2506 2.82671C12.1463 1.72849 10.3489 1.72392 9.25 2.81671C8.15118 3.90941 8.15563 5.69682 9.26006 6.79511C10.161 7.69102 13.352 8.53508 14.3092 8.7681ZM16.9896 7.84773C16.931 8.10739 17.0028 8.381 17.1908 8.56794C17.3788 8.75488 17.654 8.82619 17.915 8.76803C18.8723 8.53498 22.0778 7.67653 22.9642 6.79504C24.0685 5.69682 24.0731 3.90942 22.9742 2.81663C21.8754 1.72392 20.078 1.72834 18.9736 2.82664C18.0727 3.72255 17.2239 6.8958 16.9896 7.84773ZM3.05455 17.3671H29.9455C30.5279 17.3671 31 16.8976 31 16.3184V11.075C31 10.4958 30.5279 10.0263 29.9455 10.0263H3.05455C2.47214 10.0263 2 10.4958 2 11.075V16.3184C2 16.8976 2.47214 17.3671 3.05455 17.3671ZM28.3636 17.3671V29.9513C28.3636 30.5305 27.8915 31 27.3091 31H5.69091C5.1085 31 4.63636 30.5305 4.63636 29.9513V17.3671H28.3636Z" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+	"icon-free-shapewear": `<svg xmlns="http://www.w3.org/2000/svg" width="33" height="31" viewBox="0 0 33 31" fill="none"><path d="M28.9653 3.78051L22.45 2C22.45 3.29375 21.8232 4.53451 20.7073 5.44934C19.5915 6.36416 18.078 6.8781 16.5 6.8781C14.922 6.8781 13.4085 6.36416 12.2927 5.44934C11.1768 4.53451 10.55 3.29375 10.55 2L4.03468 3.78051C3.36141 3.9644 2.79049 4.33955 2.42498 4.83825C2.05946 5.33695 1.92342 5.92634 2.04142 6.50004L2.90417 10.7318C2.96081 11.0183 3.14021 11.2788 3.41013 11.4666C3.68006 11.6543 4.02281 11.757 4.37681 11.7562H7.57495V23.9514C7.57495 25.2929 11.8637 29 13.5 29H16.5H19.5C20.289 29 23.9958 26.1335 24.5537 25.6761C25.1116 25.2187 25.4251 24.5983 25.4251 23.9514V11.7562H28.6232C28.9772 11.757 29.3199 11.6543 29.5899 11.4666C29.8598 11.2788 30.0392 11.0183 30.0958 10.7318L30.9586 6.50004C31.0766 5.92634 30.9405 5.33695 30.575 4.83825C30.2095 4.33955 29.6386 3.9644 28.9653 3.78051Z" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+}
+
+// Initialize variables for custom cart bar
+// Note: Only the highest achieved tier's gift should be active, not cumulative
+let custom_bar_index = 0;
+let goal_price = null;
+</script>
+{%- for block in section.blocks -%}
+	<script>
+	goal_price={{block.settings.goal}};
+	// Use schema goal value directly, ignore globalGoalPrices override
+	custom_goals.push({icon:'{{block.settings.icon}}',goal:goal_price,title:{{block.settings.title | json }}});</script>
+	{%- if block.settings.feature_product != blank -%}
+		{%- assign product = all_products[block.settings.feature_product] -%}
+		{%- if product -%}
+			<script>custom_goals[{{forloop.index0}}].product={{product | json }};</script>		
+				{%- if block.settings.replace_product != blank -%}
+					{%- assign product_replace = all_products[block.settings.replace_product] -%}
+					{%- if product_replace -%}
+						<script>custom_goals[{{forloop.index0}}].replace_product={{product_replace | json }};</script>
+				{%- endif -%}
+			{%- endif -%}	
+		{%- endif -%}	
+	{%- endif -%}	
+{%- endfor -%}
+
+{% schema %}
+{
+	"name":"side cart bar",
+	"class": "sidecart-bar",
+	"tag":"section",
+	"settings":
+	[ 
+		
+	],
+	"blocks":
+	[
+		{
+			"name":"Tier",
+			"type":"tier",
+			"settings":
+			[    
+				{
+					"type": "text",
+					"id": "title",
+					"label": "Text label",
+					"default": "TEXT"
+				},
+				{
+					"type": "range",
+					"id": "goal",
+					"label": "Goal",
+					"default": 60,
+					"min": 0,
+					"max": 500,
+					"step": 5,
+					"unit": "$"
+				},
+				{
+					"type": "select",
+					"id": "icon",
+					"label":"Select icon",
+					"default": "icon-free-shipping",
+					"options":
+					[
+						{
+							"label": "free shipping",
+							"value": "icon-free-shipping"
+						},
+						{
+							"label": "surprise gift",
+							"value": "icon-surprise-gift"
+						},
+						{
+							"label": "free shapewear",
+							"value": "icon-free-shapewear" 
+						}												
+					]
+				},
+				{
+					"type": "header",
+					"content": "Gift Configuration"
+				},				
+				{
+					"type": "product",
+					"id": "feature_product",
+					"label": "Feature product (optional)",
+					"info": "The replacement product should be the same product from the previous tier for the replacement to work properly."
+				},
+				{
+					"type": "product",
+					"id": "replace_product",
+					"label": "Replace product (optional)"
+				}
+			]            
+		}
+	],	
+	"presets":
+	[
+		{
+			"name":"Side Cart Bar"
+		}
+	]
+}
+{% endschema %}

@@ -1,0 +1,127 @@
+{{ 'sectionfy-collection-products.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+<div class="content">
+    {%- if template contains 'collection' -%}
+        <h1>{{collection.title}}</h1>
+        {{collection.description}}            
+    {%- else -%} 
+        <h2>{{set["title"]}}</h2>
+        {{set["description"]}}            
+    {%- endif -%}    
+
+</div>
+{%- if collection == nil -%}    
+    {%- if set["feature-collection"] != blank -%}
+       {%- assign collection = collections[set["feature-collection"]] -%} 
+    {%- else -%}
+        {%- for data in collections -%}{%- assign collection = collections[data.handle] -%}{%- break -%}{%- endfor -%}        
+    {%- endif -%}    
+{%- endif -%} 
+{%- if collection -%}
+    {%- for product in collection.products   -%} 
+            {% assign dataset  = "" %}
+            {%- assign media = product.featured_media -%}             
+            {%- if product.images.size >= 2 -%}
+                {%- assign urlImage = product.images[1] | image_url: width: 1 -%}
+                {%- assign dataset = ' data-src2="' | append: urlImage | append: '"' -%}
+            {%- endif -%}
+        <a class="sfy-card card-transparent" href="{{product.url}}">                    
+            <div class="sfy-header">                                                            
+                <picture> 
+                    <img  data-calculate="60" {{ dataset }} data-src="{{ media | image_url: width: 1 }}" alt="{{ media.alt | escape }}" class="lazy-load sfy-card-img">                      
+                </picture> 
+            </div>
+            <div class="sfy-info">
+                        
+                {%- if template contains 'collection' -%}
+                    <h2 class="h3">{{product.title}}</h2>
+                {%- else -%} 
+                    <h3>{{product.title}}</h3>
+                {%- endif -%}            
+                {%- if product.price == 0 -%}
+                    <var>🔥FREE</var>
+                {%- else -%}
+                    <var>{%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%} {{product.price | money_without_trailing_zeros }} <img alt="arrow up" src="{{ 'arrow-checkup.svg' | asset_url }}"></var>        
+                {%- endif -%}  
+                <button type="button" alt="Añadir al Carrito">COMPRAR AQUÍ</button>              
+            </div>
+        </a> 
+    {%- endfor -%}  
+{%- endif -%} 
+
+
+{%- schema -%}
+{
+	"name":"⭐Sfy Collection products",
+	"class": "sectionfy-collection-products",
+    "tag":"section",
+	"settings":
+	[
+        {
+            "type": "text",
+            "id": "title",
+            "label":"Title",
+            "default":"Title"            
+        },        
+        {
+            "type": "richtext",
+            "id": "description",
+            "label":"Description"           
+        },           
+        {
+            "type": "collection",
+            "id": "feature-collection",
+            "label": "Chose Collection (optional)"
+        },         
+		{
+			"type": "header",
+			"content": "Style Configuration"
+		},	
+        {
+            "type": "paragraph",
+            "content": "Sectionfy allows you to customize the overall styles in each section right here"
+        },   
+		{
+			"type": "header",
+			"content": "📌Color configuration"
+		},	             
+        {
+            "type": "color",
+            "id": "color",
+            "label": "Text color",
+            "default": "#282828"
+        },      
+        {
+            "type": "color_background",
+            "id": "background",
+            "label": "Background color"
+        },
+		{
+			"type": "header",
+			"content": "📌 Padding & Margin"
+		},	        
+        {
+            "type": "text",
+            "id": "padding",
+            "label": "Padding",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "100px 50px 100px 50px"
+        },	        
+        {
+            "type": "text",
+            "id": "margin",
+            "label": "Margin",
+            "info":"Sintaxis : Top Right Bottom Left",
+            "default": "0 auto 0 auto"
+        }
+	],
+    "presets":
+    [
+        {
+            "name":"⭐Sfy Collection products"
+        }    
+    ]
+}
+{%- endschema -%}

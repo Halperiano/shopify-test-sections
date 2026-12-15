@@ -1,0 +1,180 @@
+$font-body: 'Poppins', sans-serif;
+
+$color-bg-card: #FDFFF5;
+$color-dark: #282828;
+$color-border: #EAEAEA;
+$color-text-muted: #666;
+$color-text-body: #444;
+$color-text-light: #888;
+$color-accent-pink: #ED9FEA;
+$color-accent-coral: #FF595A;
+$color-white: #FFFFFF;
+$color-placeholder-bg: #F4F4F4;
+$color-placeholder-svg: #CCC;
+
+// Header principal
+.utopick-blog-header {
+  text-align: center;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  font-family: $font-body;
+  color: $color-dark;
+  text-transform: uppercase;
+  font-size: 3rem;
+}
+
+// Grilla de artículos
+.utopick-articles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1200px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Tarjeta Louge
+.louge-card {
+  background-color: $color-bg-card;
+  padding: 15px;
+  border: 1px solid $color-border;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  &__image-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin-bottom: 15px;
+    display: block;
+    background-color: $color-placeholder-bg;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      fill: $color-placeholder-svg;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: $font-body;
+    font-size: 0.75rem;
+    color: $color-text-muted;
+    border-bottom: 1px solid $color-border;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__title {
+    font-family: $font-body;
+    font-size: 1.4rem;
+    color: $color-dark;
+    line-height: 1.2;
+    margin: 0 0 10px 0;
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+  }
+
+  &__excerpt {
+    font-family: $font-body;
+    font-size: 0.85rem;
+    color: $color-text-body;
+    line-height: 1.5;
+    flex-grow: 1;
+    margin-bottom: 20px;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &-info {
+      span {
+        display: block;
+        font-family: $font-body;
+      }
+    }
+
+    &-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: $color-dark;
+    }
+
+    &-role {
+      font-size: 0.7rem;
+      color: $color-text-light;
+    }
+  }
+
+  &__avatar {
+    width: 32px;
+    height: 32px;
+    background-color: $color-accent-pink;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-white;
+    font-weight:900;
+    font-size: 0.8rem;
+  }
+
+  &__btn {
+    background-color: $color-dark;
+    color: $color-white;
+    font-family: $font-body;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    text-decoration: none;
+    transition: background 0.3s;
+
+    &:hover {
+      background-color: $color-accent-coral;
+    }
+  }
+}

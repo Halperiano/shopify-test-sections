@@ -1,0 +1,21 @@
+{%- assign id = "copyright" | append: block.id -%}{%- assign set = block.settings -%}
+<style>
+#{{id}}
+{
+	color:{{set["color"]}};
+	background-color:{{set["background-color"]}};
+	margin-top:{{set["margin-top"]}};
+	margin-bottom: {{set["margin-bottom"]}};
+} 
+#{{id}} .links a{ color:{{set["color"]}}; }
+@media screen and (max-width: 768px) 
+{ 
+    #{{id}}
+    { 
+        margin-top:{{set["mobile-margin-top"]}};
+		margin-bottom: {{set["mobile-margin-bottom"]}};
+    }    
+} 
+</style>
+
+<div id="{{id}}" class="copyright"> © <strong>{{ "now" | date: "%Y" }}, {{shop.name}}</strong></div>

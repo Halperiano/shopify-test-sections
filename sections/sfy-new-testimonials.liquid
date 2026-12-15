@@ -1,0 +1,203 @@
+{{ 'section-reviews-slider.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" | append: section.id -%}
+{%- assign set = section.settings -%}
+
+<div class="reviews-slider">
+	<div class="reviews-slider__heading">
+		<small>TESTIMONIALS</small>
+		<h2>Don't take our word for it!<br>Hear it from our partners.</h2>
+	</div>
+
+	<div class="reviews-slider__wrapper">
+		<button class="arrow arrow--left" aria-label="Scroll left"><span>&larr;</span></button>
+
+		<div class="reviews-slider__scroll">
+			<div class="reviews-slider__track">
+				{% for block in section.blocks %}
+				<div class="review-card">
+					<p class="review-card__text">"{{ block.settings.review }}"</p>
+					<div class="review-card__footer">
+						<img src="{{ block.settings.avatar | img_url: '100x100' }}" alt="{{ block.settings.name }}" class="review-card__avatar">
+						<div>
+							<p class="review-card__name">{{ block.settings.name }}</p>
+							<p class="review-card__role">{{ block.settings.role }}</p>
+						</div>
+					</div>
+				</div>
+				{% endfor %}
+			</div>
+		</div>
+
+		<button class="arrow arrow--right" aria-label="Scroll right"><span>&rarr;</span></button>
+	</div>
+
+	<div class="reviews-slider__bullets">
+		{% for block in section.blocks %}
+			<button class="bullet{% if forloop.first %} active{% endif %}" aria-label="Slide {{ forloop.index }}"></button>
+		{% endfor %}
+	</div>
+</div>
+
+<script>
+(function() {
+	let section = document.querySelector("{{id}}");
+	let scroll = section.querySelector(".reviews-slider__scroll");
+	let track = section.querySelector(".reviews-slider__track");
+	let left = section.querySelector(".arrow--left");
+	let right = section.querySelector(".arrow--right");
+	let bullets = section.querySelectorAll(".bullet");
+	let card = section.querySelector(".review-card");
+	let cardWidth = card ? card.offsetWidth + 24 : 300;
+
+	let autoplayInterval;
+	let index = 0;
+	let total = bullets.length;
+	let autoplayPaused = false;
+	let userInteracted = false;
+	let resumeTimeout;
+
+	function updateBullets() {
+		bullets.forEach(b => b.classList.remove("active"));
+		bullets[index].classList.add("active");
+	}
+
+	function goToSlide(i, triggeredByUser = false) {
+		index = i;
+		scroll.scrollTo({ left: i * cardWidth, behavior: "smooth" });
+		updateBullets();
+
+		if (triggeredByUser) {
+			stopAutoplay();
+			userInteracted = true;
+			resetAutoplayResumeTimer();
+		}
+	}
+
+	function autoplay() {
+		autoplayInterval = setInterval(() => {
+			if (!autoplayPaused && !userInteracted) {
+				index = (index + 1) % total;
+				goToSlide(index);
+			}
+		}, 5000);
+	}
+
+	function stopAutoplay() {
+		clearInterval(autoplayInterval);
+	}
+
+	function resumeAutoplay() {
+		userInteracted = false;
+		autoplay();
+	}
+
+	function resetAutoplayResumeTimer() {
+		clearTimeout(resumeTimeout);
+		resumeTimeout = setTimeout(() => {
+			resumeAutoplay();
+		}, 15000); // 15 segundos de inactividad
+	}
+
+	// Flechas
+	left.addEventListener("click", () => {
+		index = Math.max(index - 1, 0);
+		goToSlide(index, true);
+	});
+
+	right.addEventListener("click", () => {
+		index = Math.min(index + 1, total - 1);
+		goToSlide(index, true);
+	});
+
+	// Bullets
+	bullets.forEach((bullet, i) => {
+		bullet.addEventListener("click", () => goToSlide(i, true));
+	});
+
+	// Drag scroll
+	let isDown = false, startX, scrollLeftVal;
+	track.addEventListener("mousedown", (e) => {
+		isDown = true;
+		startX = e.pageX - track.offsetLeft;
+		scrollLeftVal = scroll.scrollLeft;
+		stopAutoplay();
+		userInteracted = true;
+		resetAutoplayResumeTimer();
+	});
+	track.addEventListener("mouseleave", () => isDown = false);
+	track.addEventListener("mouseup", () => isDown = false);
+	track.addEventListener("mousemove", (e) => {
+		if (!isDown) return;
+		e.preventDefault();
+		let x = e.pageX - track.offsetLeft;
+		let walk = (x - startX) * 1.5;
+		scroll.scrollLeft = scrollLeftVal - walk;
+	});
+
+	// Hover pausa/reanuda
+	section.addEventListener("mouseenter", () => autoplayPaused = true);
+	section.addEventListener("mouseleave", () => autoplayPaused = false);
+
+	// Start autoplay
+	autoplay();
+})();
+</script>
+
+
+{% schema %}
+{
+	"name": "Reviews Slider",
+	"class": "reviews-slider",
+	"tag": "section",
+	"settings": [],
+	"blocks": [
+		{
+			"type": "review",
+			"name": "Review",
+			"limit": 8,
+			"settings": [
+				{
+					"type": "text",
+					"id": "review",
+					"label": "Review Text",
+					"default": "The team at DesignMe was professional and fast."
+				},
+				{
+					"type": "text",
+					"id": "name",
+					"label": "Author Name",
+					"default": "Jane Doe"
+				},
+				{
+					"type": "text",
+					"id": "role",
+					"label": "Role",
+					"default": "CEO at Startup"
+				},
+				{
+					"type": "image_picker",
+					"id": "avatar",
+					"label": "Author Avatar"
+				}
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "Reviews Slider",
+			"category": "Testimonials",
+			"blocks": [
+				{ "type": "review" },
+				{ "type": "review" },
+				{ "type": "review" },
+				{ "type": "review" },
+				{ "type": "review" },
+				{ "type": "review" },
+				{ "type": "review" },
+				{ "type": "review" }
+			]
+		}
+	]
+}
+{% endschema %}
+[#newsection]

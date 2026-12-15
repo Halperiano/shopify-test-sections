@@ -1,0 +1,233 @@
+<style>.sfy-zoom-modal{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,.98);z-index:99999;display:none;justify-content:center;align-items:center;opacity:0;transition:opacity .3s ease}.sfy-zoom-modal.opened{display:flex;opacity:1}.sfy-zoom-modal .modal-content img{max-width:95vw;max-height:95vh;-o-object-fit:contain;object-fit:contain}.sfy-zoom-modal .close{position:absolute;top:25px;right:30px;cursor:pointer;background:rgba(0,0,0,0);border:none;padding:10px;display:flex;align-items:center;justify-content:center}.sfy-zoom-modal .close svg{width:24px;height:24px;stroke:#000;stroke-width:2}.video-controls{position:absolute;bottom:15px;left:15px;display:flex;gap:8px;z-index:10}.video-controls button{background:rgba(0,0,0,.7);color:#fff;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:11px;text-transform:uppercase;letter-spacing:.5px}.mobile-product-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:5%;padding-bottom:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.mobile-product-gallery::-webkit-scrollbar{display:none}.mobile-product-gallery .mobile-gallery-item{flex:0 0 90%;scroll-snap-align:start;position:relative;border-radius:4px;overflow:hidden;background-color:#f9f9f9}.mobile-product-gallery .gallery-media{width:100%;height:100%;min-height:400px;max-height:400px;-o-object-fit:cover;object-fit:cover;display:block}.mobile-product-gallery .video-container{position:relative;width:100%;height:100%}.mobile-product-gallery .video-container video{width:100%;height:100%;-o-object-fit:cover;object-fit:cover}.mobile-product-gallery .video-container .video-controls{opacity:1}.desktop-gallery-wrapper{display:none}@media(min-width: 768px){.mobile-product-gallery{display:none !important}.desktop-gallery-wrapper{display:flex !important;flex-direction:row-reverse;justify-content:flex-start;align-items:flex-start;gap:20px;width:100%}.portada-product{display:flex;width:100%;position:sticky;top:120px}.portada-product img,.portada-product video,.portada-product .video-container{width:100%;max-width:420px;height:420px;-o-object-fit:cover;object-fit:cover}.portada-product .video-container{position:relative}.portada-product .video-container:hover .video-controls{opacity:1}.portada-product .video-controls{opacity:0;transition:opacity .3s ease}.custom-product-gallery.desktop-thumbnails{display:flex;flex-direction:column;gap:8px;width:100px;position:sticky;top:120px;max-height:420px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#ff595a #f1f1f1}.custom-product-gallery.desktop-thumbnails::-webkit-scrollbar{width:4px}.custom-product-gallery.desktop-thumbnails::-webkit-scrollbar-track{background:#f1f1f1;border-radius:4px}.custom-product-gallery.desktop-thumbnails::-webkit-scrollbar-thumb{background:#ff595a;border-radius:4px}.custom-product-gallery.desktop-thumbnails::-webkit-scrollbar-thumb:hover{background:#e04a4b}.custom-product-gallery.desktop-thumbnails .gallery-item{flex:0 0 65px;width:65px;height:65px;position:relative;border-radius:4px;overflow:hidden;background-color:#f9f9f9;border:2px solid rgba(0,0,0,0);cursor:pointer;transition:border-color .2s ease}.custom-product-gallery.desktop-thumbnails .gallery-item.is-active{border-color:#ff595a}.custom-product-gallery.desktop-thumbnails .gallery-media{width:100%;height:100%;-o-object-fit:cover;object-fit:cover;display:block}.custom-product-gallery.desktop-thumbnails .video-thumbnail-wrapper{position:relative;width:100%;height:100%}.custom-product-gallery.desktop-thumbnails .video-thumbnail-wrapper .video-badge-icon{position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);background:rgba(0,0,0,.6);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;padding-left:2px}}</style>
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+
+<!-- ========================================== -->
+<!-- 1. VISTA ESCRITORIO: Portada + Miniaturas  -->
+<!-- ========================================== -->
+<div class="desktop-gallery-wrapper">
+
+
+<!-- Portada Principal (Desktop) -->
+<div class="portada-product" id="PortadaContainer-{{ section.id }}">
+  {%- assign featured = product.featured_media | default: product.media.first -%}
+  {%- if featured -%}
+    {%- if featured.media_type == 'image' -%}
+      {{ featured.preview_image | image_url: width: 1200 | image_tag: 
+        loading: 'eager', 
+        class: 'gallery-media-portada', 
+        sizes: '(min-width: 768px) 600px, 100vw', 
+        widths: '600, 800, 1000, 1200, 1500',
+        alt: featured.alt | escape
+      }}
+    {%- elsif featured.media_type == 'video' -%}
+      <div class="video-container main-video-container">
+        {{ featured | video_tag: image_size: '1200x', loop: true, controls: false, autoplay: true, muted: true, class: 'gallery-media-portada' }}
+        <div class="video-controls">
+          <button type="button" class="btn-play-pause">Play</button>
+          <button type="button" class="btn-sound">🔊 Sonido</button>
+          <button type="button" class="btn-fullscreen">Full Screen</button>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+  <!-- Contenedor de Miniaturas (Desktop) -->
+  <div class="custom-product-gallery desktop-thumbnails" id="Gallery-{{ section.id }}">
+    {%- for media in product.media -%}
+      <div class="gallery-item {% if forloop.first %}is-active{% endif %}" 
+           data-media-type="{{ media.media_type }}"
+           {%- if media.media_type == 'image' -%}
+             data-image-src="{{ media.preview_image | image_url: width: 1500 }}"
+             data-image-alt="{{ media.alt | escape }}"
+           {%- elsif media.media_type == 'video' -%}
+             data-video-html='{{ media | video_tag: image_size: "1200x", loop: true, controls: false, autoplay: true, muted: true, class: "gallery-media-portada" | json }}'
+           {%- endif -%}
+      >
+        {%- case media.media_type -%}
+          {%- when 'image' -%}
+            {{ media.preview_image | image_url: width: 195 | image_tag: loading: 'lazy', class: 'gallery-media', alt: media.alt | escape }}
+          {%- when 'video' -%}
+            <div class="video-thumbnail-wrapper">
+              {{ media.preview_image | image_url: width: 195 | image_tag: loading: 'lazy', class: 'gallery-media' }}
+              <span class="video-badge-icon">▶</span>
+            </div>
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 2. VISTA MOBILE: Slider Original Intacto   -->
+<!-- ========================================== -->
+<div class="mobile-product-gallery" id="MobileGallery-{{ section.id }}">
+  {%- for media in product.media -%}
+    <div class="mobile-gallery-item" data-media-type="{{ media.media_type }}">
+      {%- case media.media_type -%}
+        {%- when 'image' -%}
+          {{ media.preview_image | image_url: width: 1500 | image_tag: 
+            loading: 'lazy', 
+            class: 'gallery-media mobile-zoom-trigger', 
+            alt: media.alt | escape 
+          }}
+        {%- when 'video' -%}
+          <div class="video-container mobile-video-container">
+            {{ media | video_tag: image_size: '800x', loop: true, controls: false, autoplay: true, muted: true, class: 'gallery-media' }}
+            <div class="video-controls">
+              <button type="button" class="btn-play-pause">Play</button>
+              <button type="button" class="btn-sound">🔊 Sonido</button>
+              <button type="button" class="btn-fullscreen">Full Screen</button>
+            </div>
+          </div>
+      {%- endcase -%}
+    </div>
+  {%- endfor -%}
+</div>
+
+<!-- Modal de Zoom para Mobile -->
+<div class="sfy-zoom-modal" id="ZoomModal-{{ section.id }}">
+  <button class="close" aria-label="Cerrar">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 6L6 18M6 6L18 18" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <div class="modal-content"></div>
+</div>
+
+<!-- Scripts Vanilla Unificados -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const section = document.querySelector("{{id}}"); 
+  if (!section) return;
+
+  // Función lógica para los controles de video (Play/Pause, Sonido y Fullscreen)
+  function initVideoControls(container) {
+    const video = container.querySelector('video');
+    const playPauseBtn = container.querySelector('.btn-play-pause');
+    const soundBtn = container.querySelector('.btn-sound');
+    const fullscreenBtn = container.querySelector('.btn-fullscreen');
+
+    if (!video) return;
+
+    if (playPauseBtn) {
+      playPauseBtn.textContent = video.paused ? 'Play' : 'Pause';
+      playPauseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (video.paused) {
+          video.muted = false; // Activa sonido al dar play
+          video.play();
+          playPauseBtn.textContent = 'Pause';
+          if (soundBtn) soundBtn.textContent = '🔇 Silenciar';
+        } else {
+          video.pause();
+          playPauseBtn.textContent = 'Play';
+        }
+      });
+    }
+
+    if (soundBtn) {
+      soundBtn.textContent = video.muted ? '🔊 Sonido' : '🔇 Silenciar';
+      soundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        video.muted = !video.muted;
+        if (video.muted) {
+          soundBtn.textContent = '🔊 Sonido';
+        } else {
+          soundBtn.textContent = '🔇 Silenciar';
+          if (video.paused) {
+            video.play();
+            if (playPauseBtn) playPauseBtn.textContent = 'Pause';
+          }
+        }
+      });
+    }
+
+    if (fullscreenBtn) {
+      fullscreenBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (video.requestFullscreen) {
+          video.requestFullscreen();
+        } else if (video.webkitRequestFullscreen) {
+          video.webkitRequestFullscreen();
+        } else if (video.msRequestFullscreen) {
+          video.msRequestFullscreen();
+        }
+      });
+    }
+  }
+
+  // --- ESCRITORIO ---
+  const gallery = document.getElementById('Gallery-{{ section.id }}');
+  const portadaContainer = document.getElementById('PortadaContainer-{{ section.id }}');
+
+  const initialVideoContainer = portadaContainer ? portadaContainer.querySelector('.main-video-container') : null;
+  if (initialVideoContainer) {
+    initVideoControls(initialVideoContainer);
+  }
+
+  if (gallery && portadaContainer) {
+    const galleryItems = gallery.querySelectorAll('.gallery-item');
+    galleryItems.forEach(item => {
+      item.addEventListener('click', function() {
+        const mediaType = this.getAttribute('data-media-type');
+        galleryItems.forEach(i => i.classList.remove('is-active'));
+        this.classList.add('is-active');
+
+        if (mediaType === 'image') {
+          const imgSrc = this.getAttribute('data-image-src');
+          const imgAlt = this.getAttribute('data-image-alt');
+          portadaContainer.innerHTML = `<img src="${imgSrc}" alt="${imgAlt}" class="gallery-media-portada">`;
+        } else if (mediaType === 'video') {
+          const videoHtmlRaw = JSON.parse(this.getAttribute('data-video-html'));
+          portadaContainer.innerHTML = `
+            <div class="video-container main-video-container">
+              ${videoHtmlRaw}
+              <div class="video-controls">
+                <button type="button" class="btn-play-pause">Play</button>
+                <button type="button" class="btn-sound">🔊 Sonido</button>
+                <button type="button" class="btn-fullscreen">Full Screen</button>
+              </div>
+            </div>
+          `;
+          const newContainer = portadaContainer.querySelector('.main-video-container');
+          initVideoControls(newContainer);
+        }
+      });
+    });
+  }
+
+  // --- MOBILE ---
+  const mobileGallery = document.getElementById('MobileGallery-{{ section.id }}');
+  const modal = document.getElementById('ZoomModal-{{ section.id }}');
+  const modalContent = modal ? modal.querySelector('.modal-content') : null;
+
+  if (mobileGallery) {
+    const mobileVideoContainers = mobileGallery.querySelectorAll('.mobile-video-container');
+    mobileVideoContainers.forEach(container => {
+      initVideoControls(container);
+    });
+
+    const mobileImages = mobileGallery.querySelectorAll('.mobile-zoom-trigger');
+    mobileImages.forEach(img => {
+      img.addEventListener('click', function() {
+        if (modal && modalContent) {
+          const highResSrc = this.currentSrc || this.src;
+          modalContent.innerHTML = `<img src="${highResSrc}" alt="${this.alt || 'Producto'}">`;
+          modal.style.display = 'flex';
+          setTimeout(() => modal.classList.add('opened'), 10);
+        }
+      });
+    });
+  }
+
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target.closest('.close')) {
+        modal.classList.remove('opened');
+        setTimeout(() => modal.style.display = 'none', 330);
+      }
+    });
+  }
+});
+</script>

@@ -1,0 +1,16 @@
+{%- capture children -%}{%- content_for 'blocks' -%}{%- endcapture -%}{{- children -}}
+{% schema %}
+{
+	"name": "Sfy Custom Section", 
+	"class": "section-wrapper",
+	"blocks": [{"type": "@theme"},{"type": "@app"},{"type": "_divider"}],
+	"settings": [],
+	"presets": 
+	[
+		{
+			"name": "Sfy Custom Section",
+			"category": "Layout"
+		}
+	]
+}
+{% endschema %}      

@@ -1,0 +1,209 @@
+.sfy-testimonial-maker 
+{
+	max-width: var(--global-max-width);
+
+	&__title {
+		text-align: center;
+		font-size: 2.5rem;
+		font-weight:900;
+		margin-bottom: 2rem;
+		text-transform: uppercase;
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: 1.5rem;
+	}
+
+	&__item {
+		background: #111;
+		border-radius: 10px;
+		overflow: hidden;
+		color: white;
+		transition: all 0.5s ease;
+		transform: rotate(0deg) scale(1);
+		box-shadow: none;
+
+		&.highlight {
+			transform: rotate(-2deg) scale(1.03);
+			box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+			&:hover {
+				transform: rotate(-2deg) scale(1.06);
+				box-shadow: 0 16px 28px rgba(0, 0, 0, 0.25);
+			}
+		}
+	}
+
+	&__image img 
+	{
+		width: 100%;
+		height: auto;
+		display: block;
+		object-fit: cover;
+		min-height: 300px;
+		max-height: 300px;
+	}
+
+	&__content {
+		padding: 1rem;
+	}
+
+	&__media {
+		font-weight:900;
+		color: #ff0;
+		font-size: 1rem;
+	}
+
+	.highlight .sfy-testimonial-maker__media {
+		color: inherit;
+	}
+
+	&__quote {
+		margin-top: 0.5rem;
+		font-size: 1rem;
+		line-height: 1.4;
+	}
+}
+
+/* Fade y Slide para bloques y título */
+
+.fade-in,
+.fade-in-title {
+	opacity: 0;
+	transition: all 0.6s ease-out;
+}
+
+.fade-in.is-visible,
+.fade-in-title.is-visible {
+	opacity: 1;
+}
+
+.slide-up {
+	transform: translateY(40px);
+}
+
+.slide-up.is-visible {
+	transform: translateY(0);
+}
+
+.zoom-in {
+	transform: scale(0.8);
+}
+
+.zoom-in.is-visible {
+	transform: scale(1);
+}
+
+.fade-in-left {
+	transform: translateX(-40px);
+}
+
+.fade-in-left.is-visible {
+	transform: translateX(0);
+}
+/* Slider styles for screens <=1100px */
+@media screen and (max-width: 1100px) {
+  .sfy-testimonial-maker__grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1rem;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+  }
+
+  .sfy-testimonial-maker__item {
+    flex: 0 0 calc(50% - 0.5rem);
+    scroll-snap-align: start;
+  }
+}
+
+/* For screens <=568px: show 1 per view */
+@media screen and (max-width: 568px) {
+  .sfy-testimonial-maker__item {
+    flex: 0 0 100%;
+  }
+}
+
+/*----------------------*/
+.sfy-testimonial-maker__slider-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sfy-testimonial-maker__slider {
+  display: flex;
+  transition: transform 0.3s ease;
+  gap: 1rem;
+}
+
+/* Ocultar flechas y dots en desktop */
+@media screen and (min-width: 1100px) {
+  .sfy-slider-button,
+  .sfy-slider-dots {
+    display: none;	
+  }
+}
+
+/* Botones */
+.sfy-slider-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  font-size: 2rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.sfy-slider-button.prev {
+  left: 0;
+}
+
+.sfy-slider-button.next {
+  right: 0;
+}
+
+/* Dots */
+.sfy-slider-dots 
+{
+	background: transparent;
+	align-content: center;
+	justify-content: center;  
+	display: flex;
+	margin-top: 1rem;  	
+	div 
+	{
+		background: #ccc;
+		border: none;
+		border-radius: 100%;
+		width: 10px;
+		height: 10px;
+		margin: 0 5px;
+		cursor: pointer;
+	}	
+}
+ 
+
+.sfy-slider-dots div.active {
+  background: #000;
+}
+
+/* Items responsive */
+@media screen and (max-width: 1100px) {
+  .sfy-testimonial-maker__item {
+    flex: 0 0 calc(50% - 0.5rem);
+  }
+}
+
+@media screen and (max-width: 568px) {
+  .sfy-testimonial-maker__item {
+    flex: 0 0 100%;
+  }
+}

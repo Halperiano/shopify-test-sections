@@ -1,0 +1,34 @@
+{{ 'section-header-image.min.css' | asset_url | stylesheet_tag }}
+{%- assign id = "#shopify-section-" |  append: section.id -%}
+{%- assign set = section.settings -%}
+
+
+
+<picture>
+  <source media="(max-width: 799px)" srcset="{{ set['background'] | image_url: width: 480 }}" />
+  <source media="(min-width: 800px)" srcset="{{ set['background'] | image_url: width: 1200 }}" />
+  <img src="{{ set['background'] | image_url: width: 1900 }}" />
+</picture>
+
+
+{% schema %}
+{
+	"name": "Header image",
+	"class": "header-image",
+    "tag":"section",	
+	"settings": 
+	[ 
+        {
+            "type": "image_picker",
+            "id": "background",
+            "label": "Background image"
+        }		
+	],
+    "presets": 
+	[
+      	{
+        	"name": "Header image"
+      	}
+    ]	
+}
+{% endschema %}
