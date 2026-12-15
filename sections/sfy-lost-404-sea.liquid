@@ -235,7 +235,21 @@
 
 <script>
   window.LOST_AT_SEA_CONFIG = {{ config_json | strip }};
-  window.LOST_AT_SEA_RUNTIME_URL = "{{ 'jsx-runtime-lost-at-sea.js' | asset_url }}";
+  window.LOST_AT_SEA_RUNTIME_URL = {{ 'jsx-runtime-lost-at-sea.js' | asset_url | json }};
+  window.LOST_AT_SEA_FONTS = {
+    inter400Woff2: {{ 'inter-latin-400-normal-C38fXH4l.woff2' | asset_url | json }},
+    inter500Woff2: {{ 'inter-latin-500-normal-Cerq10X2.woff2' | asset_url | json }},
+    inter600Woff2: {{ 'inter-latin-600-normal-LgqL8muc.woff2' | asset_url | json }},
+    inter700Woff2: {{ 'inter-latin-700-normal-Yt3aPRUw.woff2' | asset_url | json }},
+    inter700Woff: {{ 'inter-latin-700-normal-BLAVimhd.woff' | asset_url | json }},
+    inter400Woff: {{ 'inter-latin-400-normal-CyCys3Eg.woff' | asset_url | json }},
+    inter500Woff: {{ 'inter-latin-500-normal-BL9OpVg8.woff' | asset_url | json }},
+    inter600Woff: {{ 'inter-latin-600-normal-CiBQ2DWP.woff' | asset_url | json }},
+    instrumentSerif400Woff2: {{ 'instrument-serif-latin-400-normal-DnYpCC2O.woff2' | asset_url | json }},
+    instrumentSerif400ItalicWoff2: {{ 'instrument-serif-latin-400-italic-DKMiL14s.woff2' | asset_url | json }},
+    instrumentSerif400Woff: {{ 'instrument-serif-latin-400-normal-BVbkICAY.woff' | asset_url | json }},
+    instrumentSerif400ItalicWoff: {{ 'instrument-serif-latin-400-italic-u__WvvIK.woff' | asset_url | json }}
+  };
 </script>
  
 <script type="module" src="{{ 'main-lost-at-sea.js' | asset_url }}"></script>
